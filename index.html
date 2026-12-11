@@ -3,40 +3,37 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>Missão PRF Premium — Curso Completo do Zero</title>
+  <title>Missão PRF Premium — Multi-Bancas &amp; Do Zero</title>
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Missão PRF" />
   <meta name="mobile-web-app-capable" content="yes" />
-  <meta name="theme-color" content="#071024" />
+  <meta name="theme-color" content="#0A1628" />
   <link id="apple-touch-icon" rel="apple-touch-icon" href="" />
   <link id="favicon-icon" rel="icon" type="image/png" href="" />
   <link id="pwa-manifest" rel="manifest" href="" />
   <style>
     :root {
-      --bg-outer: #040914;
-      --bg-navy: #071024;
-      --bg-card: #0E1C3A;
-      --bg-card-alt: #152850;
-      --border: #1E3A6E;
+      --bg-outer: #050C18;
+      --bg-navy: #0A1628;
+      --bg-card: #132238;
+      --bg-card-alt: #182C49;
+      --border: #233D63;
       --gold: #F5B82E;
-      --gold-light: #FFD56B;
-      --gold-dark: #C98E10;
+      --gold-light: #FFD66B;
+      --gold-dark: #D4AF37;
       --gold-soft: rgba(245, 184, 46, 0.14);
       --text: #F8FAFC;
       --muted: #94A3B8;
       --green: #10B981;
       --red: #EF4444;
+      --blue: #38BDF8;
     }
 
-    * {
-      box-sizing: border-box;
-      -webkit-tap-highlight-color: transparent;
-    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 
     html, body {
-      margin: 0;
-      padding: 0;
+      margin: 0; padding: 0;
       background: var(--bg-outer);
       color: var(--text);
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
@@ -52,78 +49,50 @@
       display: flex;
       flex-direction: column;
       position: relative;
-      border-left: 1px solid rgba(30, 58, 110, 0.7);
-      border-right: 1px solid rgba(30, 58, 110, 0.7);
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.85);
+      border-left: 1px solid rgba(35, 61, 99, 0.8);
+      border-right: 1px solid rgba(35, 61, 99, 0.8);
+      box-shadow: 0 20px 55px rgba(0, 0, 0, 0.88);
     }
 
     .top-header {
-      position: sticky;
-      top: 0;
-      z-index: 30;
-      background: rgba(7, 16, 36, 0.97);
+      position: sticky; top: 0; z-index: 30;
+      background: rgba(10, 22, 40, 0.97);
       border-bottom: 1px solid var(--border);
       padding: calc(env(safe-area-inset-top, 8px) + 8px) 12px 9px 12px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
+      display: flex; align-items: center; justify-content: space-between; gap: 6px;
     }
 
     .gps-bar {
-      position: sticky;
-      top: 56px;
-      z-index: 28;
-      background: linear-gradient(90deg, #132852 0%, #0C1A36 100%);
+      position: sticky; top: 55px; z-index: 28;
+      background: linear-gradient(90deg, #162B4D 0%, #0E1D36 100%);
       border-bottom: 1px solid rgba(245, 184, 46, 0.45);
-      padding: 8px 12px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
+      padding: 7px 12px;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
     }
 
     .main-scroll {
       flex: 1;
-      padding: 12px 12px 96px 12px;
+      padding: 12px 12px 98px 12px;
       overflow-y: auto;
     }
 
     .bottom-nav {
-      position: fixed;
-      bottom: 0;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 100%;
-      max-width: 480px;
-      z-index: 40;
-      background: rgba(7, 16, 36, 0.98);
+      position: fixed; bottom: 0; left: 50%; transform: translateX(-50%);
+      width: 100%; max-width: 480px; z-index: 40;
+      background: rgba(10, 22, 40, 0.98);
       border-top: 1px solid var(--border);
-      padding: 7px 6px calc(env(safe-area-inset-bottom, 8px) + 7px) 6px;
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 4px;
+      padding: 6px 6px calc(env(safe-area-inset-bottom, 8px) + 6px) 6px;
+      display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px;
     }
 
     .nav-btn {
-      background: transparent;
-      border: none;
-      border-radius: 11px;
-      color: var(--muted);
-      padding: 6px 2px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      font-size: 10.5px;
-      font-weight: 700;
-      cursor: pointer;
+      background: transparent; border: none; border-radius: 11px;
+      color: var(--muted); padding: 6px 2px;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      font-size: 10.5px; font-weight: 700; cursor: pointer;
     }
 
-    .nav-btn.active {
-      background: var(--gold-soft);
-      color: var(--gold);
-    }
+    .nav-btn.active { background: var(--gold-soft); color: var(--gold); }
 
     .card {
       background: var(--bg-card);
@@ -133,202 +102,124 @@
     }
 
     .card-gold {
-      background: linear-gradient(145deg, #152850 0%, #0B1730 100%);
-      border: 1px solid rgba(245, 184, 46, 0.48);
+      background: linear-gradient(145deg, #182D4F 0%, #0E1B33 100%);
+      border: 1px solid rgba(245, 184, 46, 0.52);
       border-radius: 15px;
       padding: 13px;
     }
 
     .btn-gold {
       background: linear-gradient(135deg, var(--gold) 0%, var(--gold-dark) 100%);
-      color: #071024;
-      border: none;
-      border-radius: 11px;
-      padding: 10px 13px;
-      font-size: 12px;
-      font-weight: 800;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
+      color: #0A1628; border: none; border-radius: 11px;
+      padding: 10px 13px; font-size: 12px; font-weight: 800;
+      cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
     }
 
-    .btn-gold:disabled {
-      opacity: 0.45;
-      cursor: not-allowed;
-    }
+    .btn-gold:disabled { opacity: 0.45; cursor: not-allowed; }
 
     .btn-dark {
-      background: var(--bg-navy);
-      color: #E2E8F0;
-      border: 1px solid var(--border);
-      border-radius: 11px;
-      padding: 8px 11px;
-      font-size: 11.5px;
-      font-weight: 700;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 5px;
+      background: var(--bg-navy); color: #E2E8F0;
+      border: 1px solid var(--border); border-radius: 11px;
+      padding: 8px 11px; font-size: 11.5px; font-weight: 700;
+      cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 5px;
     }
 
     .badge-gold {
-      display: inline-block;
-      background: var(--gold-soft);
-      color: var(--gold);
-      border: 1px solid rgba(245, 184, 46, 0.38);
-      font-size: 10px;
-      font-weight: 800;
-      padding: 2px 8px;
-      border-radius: 7px;
-      text-transform: uppercase;
+      display: inline-block; background: var(--gold-soft); color: var(--gold);
+      border: 1px solid rgba(245, 184, 46, 0.4);
+      font-size: 10px; font-weight: 800; padding: 2px 8px; border-radius: 7px; text-transform: uppercase;
     }
 
     .badge-green {
-      display: inline-block;
-      background: rgba(16, 185, 129, 0.15);
-      color: #34D399;
+      display: inline-block; background: rgba(16, 185, 129, 0.16); color: #34D399;
       border: 1px solid rgba(16, 185, 129, 0.4);
-      font-size: 10px;
-      font-weight: 800;
-      padding: 2px 8px;
-      border-radius: 7px;
+      font-size: 10px; font-weight: 800; padding: 2px 8px; border-radius: 7px;
     }
 
     .badge-red {
-      display: inline-block;
-      background: rgba(239, 68, 68, 0.16);
-      color: #FCA5A5;
+      display: inline-block; background: rgba(239, 68, 68, 0.16); color: #FCA5A5;
       border: 1px solid rgba(239, 68, 68, 0.4);
-      font-size: 10px;
-      font-weight: 800;
-      padding: 2px 8px;
-      border-radius: 7px;
+      font-size: 10px; font-weight: 800; padding: 2px 8px; border-radius: 7px;
+    }
+
+    .badge-blue {
+      display: inline-block; background: rgba(56, 189, 248, 0.15); color: #7DD3FC;
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      font-size: 10px; font-weight: 800; padding: 2px 8px; border-radius: 7px;
     }
 
     .input-dark {
-      width: 100%;
-      background: var(--bg-navy);
-      border: 1px solid var(--border);
-      border-radius: 11px;
-      padding: 9px 11px;
-      color: #FFF;
-      font-size: 13px;
-      outline: none;
+      width: 100%; background: var(--bg-navy); border: 1px solid var(--border);
+      border-radius: 11px; padding: 9px 11px; color: #FFF; font-size: 13px; outline: none;
     }
 
-    .input-dark:focus {
-      border-color: var(--gold);
-    }
+    .input-dark:focus { border-color: var(--gold); }
 
-    .grid-2 {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-    }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .stack { display: flex; flex-direction: column; gap: 11px; }
 
-    .grid-3 {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-    }
-
-    .stack {
-      display: flex;
-      flex-direction: column;
-      gap: 11px;
-    }
-
-    .pill-row {
-      display: flex;
-      gap: 6px;
-      overflow-x: auto;
-      padding-bottom: 4px;
-    }
-
-    .pill-row::-webkit-scrollbar {
-      display: none;
-    }
+    .pill-row { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; }
+    .pill-row::-webkit-scrollbar { display: none; }
 
     .pill {
-      white-space: nowrap;
-      padding: 6px 11px;
-      border-radius: 99px;
-      font-size: 11px;
-      font-weight: 700;
-      border: 1px solid var(--border);
-      background: var(--bg-card);
-      color: var(--muted);
-      cursor: pointer;
+      white-space: nowrap; padding: 6px 11px; border-radius: 99px;
+      font-size: 11px; font-weight: 700;
+      border: 1px solid var(--border); background: var(--bg-card); color: var(--muted); cursor: pointer;
     }
 
-    .pill.active {
-      background: var(--gold);
-      color: #071024;
-      border-color: var(--gold);
+    .pill.active { background: var(--gold); color: #0A1628; border-color: var(--gold); }
+
+    .locked-step { opacity: 0.72; background: #0D192E; border-color: #1C3152; }
+
+    .opt-card {
+      width: 100%; text-align: left; background: #0A1628;
+      border: 1px solid var(--border); border-radius: 11px;
+      padding: 9px 11px; color: #E2E8F0; font-size: 12px; line-height: 1.4;
+      cursor: pointer; display: flex; align-items: flex-start; gap: 8px;
     }
 
-    .locked-step {
-      opacity: 0.58;
-      background: #0A142B;
-      border-color: #172B52;
-    }
+    .opt-card.selected { border-color: var(--gold); background: rgba(245, 184, 46, 0.14); color: #FFF; }
+    .opt-card.correct { border-color: var(--green); background: rgba(16, 185, 129, 0.18); color: #ECFDF5; }
+    .opt-card.wrong { border-color: var(--red); background: rgba(239, 68, 68, 0.18); color: #FEF2F2; }
 
     .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      z-index: 60;
-      background: rgba(2, 6, 18, 0.85);
-      display: none;
-      align-items: flex-end;
-      justify-content: center;
-      padding: 12px;
+      position: fixed; inset: 0; z-index: 60;
+      background: rgba(3, 8, 20, 0.86);
+      display: none; align-items: flex-end; justify-content: center; padding: 12px;
     }
-
-    .modal-backdrop.open {
-      display: flex;
-    }
-
-    @media (min-width: 480px) {
-      .modal-backdrop {
-        align-items: center;
-      }
-    }
+    .modal-backdrop.open { display: flex; }
+    @media (min-width: 480px) { .modal-backdrop { align-items: center; } }
 
     .toast {
-      position: fixed;
-      top: 104px;
-      left: 50%;
-      transform: translateX(-50%);
-      z-index: 80;
-      background: #152850;
-      border: 1px solid var(--gold);
-      color: #FFF;
-      padding: 10px 14px;
-      border-radius: 12px;
-      font-size: 12px;
-      font-weight: 700;
-      box-shadow: 0 10px 25px rgba(0,0,0,0.6);
-      display: none;
-      max-width: 90%;
+      position: fixed; top: 102px; left: 50%; transform: translateX(-50%); z-index: 80;
+      background: #182C49; border: 1px solid var(--gold); color: #FFF;
+      padding: 9px 14px; border-radius: 12px; font-size: 12px; font-weight: 700;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.65); display: none; max-width: 92%; text-align: center;
+    }
+
+    .fab-ia {
+      position: fixed; bottom: 72px; right: max(14px, calc(50% - 226px)); z-index: 35;
+      background: linear-gradient(135deg, #F5B82E, #D4AF37); color: #0A1628;
+      border: 2px solid #0A1628; border-radius: 99px;
+      padding: 9px 13px; font-size: 11.5px; font-weight: 900;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.6); cursor: pointer;
     }
   </style>
 </head>
 <body>
   <div class="app-shell">
-    <!-- HEADER PRÉ-RENDERIZADO (ABRE INSTANTANEAMENTE) -->
+    <!-- HEADER -->
     <header class="top-header">
-      <div style="display:flex; align-items:center; gap:9px; min-width:0;">
-        <div style="width:36px; height:36px; border-radius:10px; background:linear-gradient(135deg,#F5B82E,#C98E10); color:#071024; display:flex; align-items:center; justify-content:center; font-weight:900; font-size:13px; flex-shrink:0;">
+      <div style="display:flex; align-items:center; gap:8px; min-width:0;">
+        <div style="width:36px; height:36px; border-radius:10px; background:linear-gradient(135deg,#F5B82E,#D4AF37); color:#0A1628; display:flex; align-items:center; justify-content:center; font-weight:900; font-size:13px; flex-shrink:0;">
           PRF
         </div>
         <div style="min-width:0;">
-          <div style="font-weight:900; font-size:14px; color:#FFF; letter-spacing:0.02em;">
-            MISSÃO <span style="color:#F5B82E;">PRF</span> <span style="background:#F5B82E; color:#071024; font-size:9px; padding:1px 5px; border-radius:4px;">DO ZERO</span>
+          <div style="font-weight:900; font-size:13.5px; color:#FFF; letter-spacing:0.02em;">
+            MISSÃO <span style="color:#F5B82E;">PRF</span> <span style="background:#F5B82E; color:#0A1628; font-size:9px; padding:1px 5px; border-radius:4px;">PRO</span>
           </div>
-          <div style="font-size:10.5px; color:#94A3B8; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">Método Gafanhoto • 13 Matérias</div>
+          <div id="conn-badge" style="font-size:10px; color:#34D399; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">● Multi-Bancas • 13 Matérias</div>
         </div>
       </div>
       <div style="display:flex; align-items:center; gap:5px; flex-shrink:0;">
@@ -338,62 +229,56 @@
       </div>
     </header>
 
-    <!-- BARRA GPS FIXA DE LEMBRETE DA FASE -->
+    <!-- GPS BAR -->
     <div id="gps-bar" class="gps-bar">
       <div onclick="openModal('reminder-modal')" style="cursor:pointer; min-width:0; flex:1;">
         <div style="font-size:10.5px; font-weight:800; color:#F5B82E; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">
-          📍 Fase 1 • Passo 1.1: <span style="color:#FFF;">Leitura do Guia Primeiro Passo</span>
+          📍 Fase 1 • Passo 1.1: <span style="color:#FFF;">Guia Primeiro Passo &amp; Regras</span>
         </div>
       </div>
-      <button class="btn-gold" onclick="goToCurrentStep()" style="padding:5px 9px; font-size:10.5px; flex-shrink:0;">Ir para passo →</button>
+      <button class="btn-gold" onclick="goToCurrentStep()" style="padding:5px 9px; font-size:10.5px; flex-shrink:0;">Ir →</button>
     </div>
 
     <div id="toast" class="toast"></div>
 
-    <!-- ÁREA PRINCIPAL (JÁ VEM COM CONTEÚDO INICIAL VISÍVEL ANTES MESMO DO JS) -->
+    <!-- MAIN CONTENT -->
     <main id="main-content" class="main-scroll">
-      <div class="stack">
-        <div class="card-gold">
-          <span class="badge-gold">🚀 Comece por aqui • Passo 1.1</span>
-          <h2 style="margin:7px 0 4px 0; font-size:16px; color:#FFF;">Trilha Guiada PRF do Zero (18 Passos)</h2>
-          <p style="margin:0 0 10px 0; font-size:12px; color:#CBD5E1; line-height:1.45;">
-            Siga a ordem exata das 6 Fases sem pular etapas. Conclua o Passo 1.1 para desbloquear o próximo nível.
-          </p>
-          <button class="btn-gold" onclick="goToCurrentStep()" style="width:100%;">COMEÇAR PELO PASSO 1.1 →</button>
-        </div>
+      <div class="card-gold">
+        <span class="badge-gold">🚀 Comece por aqui • Passo 1.1</span>
+        <h2 style="margin:7px 0 4px 0; font-size:16px; color:#FFF;">Missão PRF Multi-Bancas &amp; Do Zero</h2>
+        <p style="margin:0 0 10px 0; font-size:12px; color:#CBD5E1;">Carregando trilha personalizada...</p>
+        <button class="btn-gold" onclick="goToCurrentStep()" style="width:100%;">INICIAR ESTUDOS →</button>
       </div>
     </main>
 
-    <!-- NAVEGAÇÃO INFERIOR FIXA -->
+    <!-- FLOATING AI TUTOR BUTTON -->
+    <button class="fab-ia" onclick="openModal('ia-modal')">🤖 Tutor IA</button>
+
+    <!-- BOTTOM NAV -->
     <nav class="bottom-nav">
       <button class="nav-btn active" data-tab="inicio" onclick="switchTab('inicio')">
-        <span>🏠</span>
-        <span style="margin-top:2px;">Início</span>
+        <span>🏠</span><span style="margin-top:2px;">Início</span>
       </button>
       <button class="nav-btn" data-tab="dozero" onclick="switchTab('dozero')">
-        <span>🧭</span>
-        <span style="margin-top:2px;">Do Zero</span>
+        <span>🧭</span><span style="margin-top:2px;">Do Zero</span>
       </button>
       <button class="nav-btn" data-tab="questoes" onclick="switchTab('questoes')">
-        <span>✅</span>
-        <span style="margin-top:2px;">Questões</span>
+        <span>✅</span><span style="margin-top:2px;">Questões</span>
       </button>
       <button class="nav-btn" data-tab="teoria" onclick="switchTab('teoria')">
-        <span>📚</span>
-        <span style="margin-top:2px;">Teoria</span>
+        <span>📚</span><span style="margin-top:2px;">Teoria</span>
       </button>
       <button class="nav-btn" data-tab="mais" onclick="switchTab('mais')">
-        <span>☰</span>
-        <span style="margin-top:2px;">Mais</span>
+        <span>☰</span><span style="margin-top:2px;">Mais</span>
       </button>
     </nav>
   </div>
 
-  <!-- MODAL: LEMBRETE DE FASE & POR ONDE COMEÇAR -->
+  <!-- MODAL: LEMBRETE DE FASE -->
   <div id="reminder-modal" class="modal-backdrop">
     <div class="card-gold" style="width:100%; max-width:440px; max-height:88vh; overflow-y:auto;">
       <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid var(--border); padding-bottom:9px; margin-bottom:11px;">
-        <strong style="color:#F5B82E; font-size:14px;">📍 LEMBRETE: ONDE VOCÊ ESTÁ HOJE</strong>
+        <strong style="color:#F5B82E; font-size:14px;">📍 GPS DE ESTUDO: SUA ETAPA ATUAL</strong>
         <button class="btn-dark" onclick="closeModal('reminder-modal')">✕</button>
       </div>
       <div id="reminder-body" class="stack"></div>
@@ -402,12 +287,43 @@
 
   <!-- MODAL: ETAPA BLOQUEADA -->
   <div id="lock-modal" class="modal-backdrop">
-    <div class="card-gold" style="width:100%; max-width:430px; border-color:#EF4444;">
+    <div class="card-gold" style="width:100%; max-width:430px; border-color:#F5B82E;">
       <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid var(--border); padding-bottom:9px; margin-bottom:11px;">
-        <strong style="color:#FCA5A5; font-size:14px;">🔒 ETAPA BLOQUEADA</strong>
+        <strong style="color:#F5B82E; font-size:14px;">🔒 ETAPA FUTURA DA TRILHA GUIADA</strong>
         <button class="btn-dark" onclick="closeModal('lock-modal')">✕</button>
       </div>
       <div id="lock-body" class="stack"></div>
+    </div>
+  </div>
+
+  <!-- MODAL: TUTOR IA HÍBRIDO -->
+  <div id="ia-modal" class="modal-backdrop">
+    <div class="card-gold" style="width:100%; max-width:450px; max-height:88vh; display:flex; flex-direction:column;">
+      <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid var(--border); padding-bottom:8px; margin-bottom:9px;">
+        <div>
+          <strong style="color:#F5B82E; font-size:14px;">🤖 TUTOR IA PRF (OFFLINE + ONLINE)</strong>
+          <div style="font-size:10px; color:#94A3B8;">Tire dúvidas de leis, bancas, macetes e redação</div>
+        </div>
+        <button class="btn-dark" onclick="closeModal('ia-modal')">✕</button>
+      </div>
+      <div id="ia-chat-box" style="flex:1; min-height:190px; max-height:46vh; overflow-y:auto; display:flex; flex-direction:column; gap:8px; padding-right:2px; margin-bottom:9px;"></div>
+      <div class="pill-row" style="margin-bottom:7px;">
+        <button class="pill" onclick="askIaQuick('Velocidades nas rodovias CTB')">Velocidades CTB</button>
+        <button class="pill" onclick="askIaQuick('Diferença entre Cebraspe e FGV')">Cebraspe vs FGV</button>
+        <button class="pill" onclick="askIaQuick('Negação do Se então MANÉ')">Negação MANÉ</button>
+        <button class="pill" onclick="askIaQuick('Competência da PRF Art 144')">Art. 144 PRF</button>
+      </div>
+      <div style="display:flex; gap:6px;">
+        <input id="ia-input" class="input-dark" placeholder="Pergunte qualquer tema do edital PRF..." onkeydown="if(event.key==='Enter') sendIaQuestion()" />
+        <button class="btn-gold" onclick="sendIaQuestion()">Enviar</button>
+      </div>
+      <details style="margin-top:8px; font-size:11px; color:#94A3B8;">
+        <summary style="cursor:pointer; color:#F5B82E; font-weight:700;">⚙️ Configurar Chave API Gemini Online (Opcional)</summary>
+        <div style="display:flex; gap:6px; margin-top:6px;">
+          <input id="ia-api-key" type="password" class="input-dark" placeholder="Cole sua Gemini API Key..." />
+          <button class="btn-dark" onclick="saveIaKey()">Salvar</button>
+        </div>
+      </details>
     </div>
   </div>
 
@@ -415,27 +331,25 @@
   <div id="install-modal" class="modal-backdrop">
     <div class="card-gold" style="width:100%; max-width:440px; max-height:88vh; overflow-y:auto;">
       <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid var(--border); padding-bottom:9px; margin-bottom:11px;">
-        <strong style="color:#F5B82E; font-size:14px;">📲 ADICIONAR ÍCONE NA TELA INICIAL</strong>
+        <strong style="color:#F5B82E; font-size:14px;">📲 INSTALAR COMO APP NO CELULAR</strong>
         <button class="btn-dark" onclick="closeModal('install-modal')">✕</button>
       </div>
       <div class="stack" style="font-size:12px; color:#E2E8F0; line-height:1.5;">
         <div class="card">
           <div style="font-weight:800; color:#F5B82E; margin-bottom:4px;">🍎 iPhone (Safari):</div>
           <ol style="margin:0; padding-left:18px; color:#CBD5E1;">
-            <li>Abra este arquivo no navegador <strong>Safari</strong>.</li>
-            <li>Toque no ícone <strong>Compartilhar</strong> (quadrado com seta para cima).</li>
-            <li>Escolha <strong>Adicionar à Tela de Início</strong> e toque em <strong>Adicionar</strong>.</li>
+            <li>Com o site aberto no <strong>Safari</strong>, toque no botão <strong>Compartilhar</strong> (ou menu <strong>≡ → Compartilhar</strong>).</li>
+            <li>Toque em <strong>Adicionar à Tela de Início</strong> e confirme em <strong>Adicionar</strong>.</li>
           </ol>
         </div>
         <div class="card">
           <div style="font-weight:800; color:#34D399; margin-bottom:4px;">🤖 Android (Chrome):</div>
           <ol style="margin:0; padding-left:18px; color:#CBD5E1;">
-            <li>Abra no <strong>Google Chrome</strong>.</li>
             <li>Toque nos <strong>3 pontinhos (⋮)</strong> no canto superior direito.</li>
-            <li>Toque em <strong>Adicionar à tela inicial</strong> ou <strong>Instalar app</strong>.</li>
+            <li>Escolha <strong>Adicionar à tela inicial</strong> / <strong>Instalar app</strong>.</li>
           </ol>
         </div>
-        <button class="btn-gold" onclick="downloadOfflineCopy()" style="width:100%; padding:12px;">⬇ BAIXAR ARQUIVO OFFLINE (.HTML)</button>
+        <button class="btn-gold" onclick="downloadOfflineCopy()" style="width:100%; padding:11px;">⬇ BAIXAR CÓPIA OFFLINE (.HTML)</button>
       </div>
     </div>
   </div>
@@ -463,7 +377,7 @@
             <option>Direito Constitucional</option>
             <option>Direito Penal</option>
             <option>Direito Processual Penal</option>
-            <option>Legislação Especial & Direitos Humanos</option>
+            <option>Legislação Especial &amp; Direitos Humanos</option>
           </select>
         </div>
         <div class="grid-3">
@@ -480,7 +394,7 @@
             <input id="log-c" type="number" value="16" min="0" class="input-dark" />
           </div>
         </div>
-        <button class="btn-gold" onclick="saveStudyLog()" style="width:100%; padding:12px;">SALVAR ESTUDO</button>
+        <button class="btn-gold" onclick="saveStudyLog()" style="width:100%; padding:11px;">SALVAR ESTUDO</button>
       </div>
     </div>
   </div>
@@ -490,13 +404,13 @@
       "use strict";
 
       // =========================================================================
-      // 1. ARMAZENAMENTO SEGURO (BLINDADO CONTRA file:// E MODO PRIVADO iOS)
+      // 1. SAFESTORAGE (100% BLINDADO CONTRA iOS SAFARI / GITHUB PAGES / file://)
       // =========================================================================
       var memStore = {};
       var canUseLocal = false;
       try {
-        window.localStorage.setItem("__prf_test", "1");
-        window.localStorage.removeItem("__prf_test");
+        window.localStorage.setItem("__prf_probe", "1");
+        window.localStorage.removeItem("__prf_probe");
         canUseLocal = true;
       } catch (e) {
         canUseLocal = false;
@@ -532,15 +446,14 @@
         } catch (e2) {}
       }
 
-      // Ícone e Manifesto assíncronos e protegidos
+      // Ícone Escudo PRF + Manifesto PWA assíncrono
       setTimeout(function () {
         try {
           var c = document.createElement("canvas");
-          c.width = 256;
-          c.height = 256;
+          c.width = 256; c.height = 256;
           var ctx = c.getContext("2d");
           if (ctx) {
-            ctx.fillStyle = "#071024";
+            ctx.fillStyle = "#0A1628";
             ctx.fillRect(0, 0, 256, 256);
             ctx.strokeStyle = "#F5B82E";
             ctx.lineWidth = 14;
@@ -552,7 +465,7 @@
             ctx.fillText("PRF", 128, 118);
             ctx.fillStyle = "#FFFFFF";
             ctx.font = "700 22px sans-serif";
-            ctx.fillText("DO ZERO", 128, 174);
+            ctx.fillText("MULTI-BANCAS", 128, 174);
             var url = c.toDataURL("image/png");
             var aIcon = document.getElementById("apple-touch-icon");
             var fIcon = document.getElementById("favicon-icon");
@@ -563,35 +476,38 @@
       }, 150);
 
       // =========================================================================
-      // 2. DADOS ENCICLOPÉDICOS DO CURSO PRF DO ZERO
+      // 2. TRILHA DINÂMICA DE 18 PASSOS (COM AUTO-SYNC DE AÇÕES NO APP)
       // =========================================================================
       var TRACK_PHASES = [
         {
           phase: 1,
           title: "Fase 1: Alicerce & Diagnóstico",
-          subtitle: "Regras do Cebraspe, organização da rotina e diagnóstico inicial",
+          subtitle: "Regras do edital, perfil das bancas e diagnóstico inicial",
           steps: [
             {
-              id: "1.1", code: "Passo 1.1", title: "Guia Primeiro Passo & Regras Cebraspe",
-              desc: "Entenda a pontuação líquida (1 errada anula 1 certa), requisitos de escolaridade/CNH B e estrutura dos 3 Blocos.",
+              id: "1.1", code: "Passo 1.1", title: "Guia Primeiro Passo & Regras do Concurso",
+              desc: "Conheça os requisitos do cargo (nível superior/tecnólogo + CNH B) e a estrutura dos 3 Blocos.",
+              xp: 100,
               tasks: [
-                { id: "t11a", text: "Ler os 5 pilares no Guia Primeiro Passo PRF", goMais: "primeiro-passo" },
-                { id: "t11b", text: "Conferir regras de diploma Tecnólogo e Súmula 266 STJ", goMais: "tecnologo" }
+                { id: "t11a", text: "Ler os pilares no Guia Primeiro Passo PRF", goMais: "primeiro-passo", autoEvent: "open:primeiro-passo" },
+                { id: "t11b", text: "Conferir regras de Tecnólogo e Súmula 266 STJ", goMais: "tecnologo", autoEvent: "open:tecnologo" }
               ]
             },
             {
               id: "1.2", code: "Passo 1.2", title: "Raio X do Edital & Ciclo Semanal",
-              desc: "Veja o peso de cada matéria na prova da PRF e monte sua rotina semanal equilibrada.",
+              desc: "Veja o peso de cada disciplina na prova e ajuste seu ciclo semanal de estudos.",
+              xp: 120,
               tasks: [
-                { id: "t12a", text: "Analisar pesos e incidência no Raio X do Edital PRF", goMais: "raiox" },
-                { id: "t12b", text: "Configurar seu Ciclo Semanal no Planner Digital", goMais: "planner" }
+                { id: "t12a", text: "Analisar pesos no Raio X Estatístico do Edital", goMais: "raiox", autoEvent: "open:raiox" },
+                { id: "t12b", text: "Revisar seu ciclo semanal no Planner Digital", goMais: "planner", autoEvent: "open:planner" }
               ]
             },
             {
-              id: "1.3", code: "Passo 1.3", title: "Simulado Diagnóstico (15 Questões)",
-              desc: "Faça um simulado rápido cronometrado para medir seu ponto de partida.",
+              id: "1.3", code: "Passo 1.3", title: "Simulado Diagnóstico Rápido",
+              desc: "Execute um simulado rápido para testar seu nível inicial.",
+              xp: 150,
               tasks: [
-                { id: "t13a", text: "Executar o Simulado Diagnóstico de 15 itens", goMais: "simulados" }
+                { id: "t13a", text: "Iniciar ou concluir um Simulado Diagnóstico", goMais: "simulados", autoEvent: "sim:start" }
               ]
             }
           ]
@@ -603,23 +519,26 @@
           steps: [
             {
               id: "2.1", code: "Passo 2.1", title: "Teoria CTB: Velocidades, CNH e Penalidades",
-              desc: "Domine os macetes T-A-C-L (velocidades nas rodovias) e A-M-S-C-F (penalidades do Art. 256).",
+              desc: "Domine os macetes de velocidades nas rodovias (110/100/90/60) e Penalidades vs Medidas Adm.",
+              xp: 150,
               tasks: [
-                { id: "t21a", text: "Estudar a ficha completa de Legislação de Trânsito na Teoria", goTab: "teoria", filter: "Legislação de Trânsito (CTB)" }
+                { id: "t21a", text: "Abrir e estudar a ficha de Legislação de Trânsito", goTab: "teoria", filter: "Legislação de Trânsito (CTB)", autoEvent: "teoria:Legislação de Trânsito (CTB)" }
               ]
             },
             {
-              id: "2.2", code: "Passo 2.2", title: "Bateria de Questões Comentadas CTB",
-              desc: "Resolva questões Cebraspe Certo/Errado de Trânsito e salve pegadinhas no Caderno de Erros.",
+              id: "2.2", code: "Passo 2.2", title: "Bateria Multi-Bancas de Trânsito",
+              desc: "Resolva questões de Legislação de Trânsito (Cebraspe, FGV, FCC e Vunesp).",
+              xp: 180,
               tasks: [
-                { id: "t22a", text: "Resolver questões de Legislação de Trânsito na aba Questões", goTab: "questoes", filter: "Legislação de Trânsito (CTB)" }
+                { id: "t22a", text: "Responder questões de Legislação de Trânsito", goTab: "questoes", filter: "Legislação de Trânsito (CTB)", autoEvent: "questao:Legislação de Trânsito (CTB)" }
               ]
             },
             {
               id: "2.3", code: "Passo 2.3", title: "Lei Seca Esquematizada CTB & CONTRAN",
-              desc: "Leia os artigos literais mais cobrados (Arts. 61, 165, 256, 269, 306 e Res. 918).",
+              desc: "Leia os artigos literais mais cobrados nas provas policiais.",
+              xp: 150,
               tasks: [
-                { id: "t23a", text: "Marcar artigos essenciais no módulo Lei Seca Esquematizada", goMais: "leiseca" }
+                { id: "t23a", text: "Marcar artigos no módulo Lei Seca Esquematizada", goMais: "leiseca", autoEvent: "open:leiseca" }
               ]
             }
           ]
@@ -631,23 +550,26 @@
           steps: [
             {
               id: "3.1", code: "Passo 3.1", title: "Constitucional & Administrativo",
-              desc: "Estude Art. 5º, Art. 144 (PRF), princípios LIMPE, Poderes e Atos (COFIFOMOB / PATI).",
+              desc: "Estude Art. 5º, Art. 144 (PRF), princípios LIMPE e Atos Administrativos (COFIFOMOB / PATI).",
+              xp: 160,
               tasks: [
-                { id: "t31a", text: "Estudar Direito Constitucional e Administrativo na aba Teoria", goTab: "teoria", filter: "Direito Constitucional" }
+                { id: "t31a", text: "Estudar Constitucional e Administrativo na Teoria", goTab: "teoria", filter: "Direito Constitucional", autoEvent: "teoria:Direito Constitucional" }
               ]
             },
             {
               id: "3.2", code: "Passo 3.2", title: "Penal, Processual Penal & Legislação Especial",
-              desc: "Domine Inquérito Policial, Flagrante, Busca Pessoal, Crimes contra Adm. Pública e Lei de Drogas.",
+              desc: "Domine Inquérito Policial, Flagrante, Busca Pessoal, Crimes Funcionais e Lei de Drogas.",
+              xp: 180,
               tasks: [
-                { id: "t32a", text: "Estudar Penal, Processo Penal e Legislação Especial na Teoria", goTab: "teoria", filter: "Direito Penal" }
+                { id: "t32a", text: "Estudar Penal, Processo Penal e Legislação Especial", goTab: "teoria", filter: "Direito Penal", autoEvent: "teoria:Direito Penal" }
               ]
             },
             {
-              id: "3.3", code: "Passo 3.3", title: "Questões Jurídicas Cebraspe",
-              desc: "Treine questões jurídicas identificando inversões de texto da banca.",
+              id: "3.3", code: "Passo 3.3", title: "Treino de Questões Jurídicas Multi-Bancas",
+              desc: "Resolva questões de Direito analisando as pegadinhas de cada banca.",
+              xp: 200,
               tasks: [
-                { id: "t33a", text: "Resolver questões do Bloco III na aba Questões", goTab: "questoes", filter: "Direito Constitucional" }
+                { id: "t33a", text: "Responder questões de Direito Constitucional ou Penal", goTab: "questoes", filter: "Direito Constitucional", autoEvent: "questao:Direito" }
               ]
             }
           ]
@@ -659,24 +581,27 @@
           steps: [
             {
               id: "4.1", code: "Passo 4.1", title: "Português & Esqueleto da Redação (20 pts)",
-              desc: "Estude Crase, Pontuação, Reescrita e o modelo pronto de 4 parágrafos da discursiva PRF.",
+              desc: "Estude Crase, Conjunções, Reescrita e o modelo pronto de 4 parágrafos da discursiva PRF.",
+              xp: 180,
               tasks: [
-                { id: "t41a", text: "Estudar Língua Portuguesa na Teoria", goTab: "teoria", filter: "Língua Portuguesa" },
-                { id: "t41b", text: "Estudar o Esqueleto de Redação e Temas Quentes", goMais: "redacao" }
+                { id: "t41a", text: "Estudar Língua Portuguesa na Teoria", goTab: "teoria", filter: "Língua Portuguesa", autoEvent: "teoria:Língua Portuguesa" },
+                { id: "t41b", text: "Conferir Esqueleto e Temas na Oficina de Redação", goMais: "redacao", autoEvent: "open:redacao" }
               ]
             },
             {
               id: "4.2", code: "Passo 4.2", title: "RLM & Física Aplicada à PRF",
               desc: "Domine negações lógicas (MANÉ / VERA FISCHER) e cinemática/frenagem (Torricelli).",
+              xp: 180,
               tasks: [
-                { id: "t42a", text: "Estudar RLM e Física Aplicada na aba Teoria", goTab: "teoria", filter: "Física Aplicada à PRF" }
+                { id: "t42a", text: "Estudar RLM ou Física Aplicada na Teoria", goTab: "teoria", filter: "Física Aplicada à PRF", autoEvent: "teoria:Física Aplicada à PRF" }
               ]
             },
             {
               id: "4.3", code: "Passo 4.3", title: "Informática, Ética, Geopolítica & Estrangeira",
-              desc: "Garanta pontos nas matérias complementares do Bloco I.",
+              desc: "Garanta pontos estratégicos nas matérias complementares do Bloco I.",
+              xp: 160,
               tasks: [
-                { id: "t43a", text: "Estudar Informática, Ética, Geopolítica e Língua Estrangeira", goTab: "teoria", filter: "Informática" }
+                { id: "t43a", text: "Estudar Informática ou Ética na Teoria", goTab: "teoria", filter: "Informática", autoEvent: "teoria:Informática" }
               ]
             }
           ]
@@ -684,27 +609,30 @@
         {
           phase: 5,
           title: "Fase 5: Revisão Espaçada & Memorização",
-          subtitle: "Blindagem da memória com Flashcards e ciclos 24h / 7d / 15d / 30d",
+          subtitle: "Blindagem da memória com Flashcards, Macetes e Simulado Misto",
           steps: [
             {
               id: "5.1", code: "Passo 5.1", title: "Flashcards de Recordação Ativa",
-              desc: "Teste sua memória rápida nos conceitos mais cobrados da PRF.",
+              desc: "Teste sua velocidade de resposta nos conceitos campeões de cobrança.",
+              xp: 150,
               tasks: [
-                { id: "t51a", text: "Praticar os Flashcards interativos no menu Mais", goMais: "flashcards" }
+                { id: "t51a", text: "Praticar Flashcards interativos", goMais: "flashcards", autoEvent: "open:flashcards" }
               ]
             },
             {
-              id: "5.2", code: "Passo 5.2", title: "Ciclos de Revisão 24h / 7d / 15d / 30d",
-              desc: "Registre seus tópicos estudados no rastreador de revisão espaçada.",
+              id: "5.2", code: "Passo 5.2", title: "Central de Macetes & Pegadinhas",
+              desc: "Revise os mnemônicos e armadilhas de todas as 13 disciplinas.",
+              xp: 150,
               tasks: [
-                { id: "t52a", text: "Atualizar seus ciclos no Rastreador de Revisões", goMais: "revisoes" }
+                { id: "t52a", text: "Revisar a Central de Macetes & Pegadinhas", goMais: "macetes", autoEvent: "open:macetes" }
               ]
             },
             {
-              id: "5.3", code: "Passo 5.3", title: "Simulado Intermediário (30 Questões)",
-              desc: "Avalie sua evolução nos 3 Blocos da prova.",
+              id: "5.3", code: "Passo 5.3", title: "Simulado Misto Multi-Bancas",
+              desc: "Enfrente questões misturadas de Cebraspe, FGV, FCC, Vunesp e IBFC.",
+              xp: 220,
               tasks: [
-                { id: "t53a", text: "Concluir o Simulado de 30 questões cronometrado", goMais: "simulados" }
+                { id: "t53a", text: "Executar um Simulado Misto ou Completo", goMais: "simulados", autoEvent: "sim:start" }
               ]
             }
           ]
@@ -712,288 +640,558 @@
         {
           phase: 6,
           title: "Fase 6: Reta Final & Preparação TAF",
-          subtitle: "Simulação completa de prova, índices físicos do edital e revisão turbo",
+          subtitle: "Índices físicos do edital, estatísticas finais e revisão turbo",
           steps: [
             {
-              id: "6.1", code: "Passo 6.1", title: "Simulado Completo (45 Questões)",
-              desc: "Treine estratégia de deixar em branco itens duvidosos para maximizar a nota líquida.",
+              id: "6.1", code: "Passo 6.1", title: "Análise de Estatísticas por Banca",
+              desc: "Identifique suas matérias críticas e ajuste sua meta de acertos.",
+              xp: 180,
               tasks: [
-                { id: "t61a", text: "Executar o Simulado Completo de 45 itens", goMais: "simulados" }
+                { id: "t61a", text: "Conferir seu painel de Estatísticas Detalhadas", goMais: "stats", autoEvent: "open:stats" }
               ]
             },
             {
               id: "6.2", code: "Passo 6.2", title: "Checklist Índices TAF PRF",
-              desc: "Verifique os índices mínimos masculinos e femininos e registre seu treino físico.",
+              desc: "Confira os índices mínimos masculinos e femininos para o Teste de Aptidão Física.",
+              xp: 180,
               tasks: [
-                { id: "t62a", text: "Conferir tabela oficial e registrar treino no Tracker TAF", goMais: "taf" }
+                { id: "t62a", text: "Acessar a tabela oficial no Bônus TAF PRF", goMais: "taf", autoEvent: "open:taf" }
               ]
             },
             {
-              id: "6.3", code: "Passo 6.3", title: "Revisão Turbo de Macetes & Pegadinhas",
-              desc: "Varredura final de todos os mnemônicos e pegadinhas antes da prova.",
+              id: "6.3", code: "Passo 6.3", title: "Simulado Final de Consolidação",
+              desc: "Feche sua preparação com chave de ouro.",
+              xp: 300,
               tasks: [
-                { id: "t63a", text: "Revisar todos os macetes na Central de Macetes", goMais: "macetes" }
+                { id: "t63a", text: "Realizar o Simulado Final de Consolidação", goMais: "simulados", autoEvent: "sim:start" }
               ]
             }
           ]
         }
       ];
 
+      // =========================================================================
+      // 3. ENCICLOPÉDIA TEÓRICA DAS 13 MATÉRIAS
+      // =========================================================================
       var TEORIA_DATA = [
         {
           id: "teo-ctb", bloco: "Bloco II", subject: "Legislação de Trânsito (CTB)", incidence: "ALTO",
-          summary: "Representa 30 questões da prova. O Cebraspe cobra literalidade do Código de Trânsito Brasileiro (Lei 9.503/97) e Resoluções do CONTRAN.",
-          passoAPasso: "1) Memorize a divisão do SNT (normativos x executivos). 2) Decore velocidades máximas onde não houver sinalização (Art. 61). 3) Diferencie Penalidades (Art. 256) de Medidas Administrativas (Art. 269).",
-          macetes: "VELOCIDADES NAS RODOVIAS (Sem sinalização): Pista Dupla = 110 km/h (automóveis, camionetas, motocicletas) e 90 km/h (demais). Pista Simples = 100 km/h (leves) e 90 km/h (demais). Estradas = 60 km/h.\nPENALIDADES (Art. 256) -> 'A-M-S-C-F': Advertência por escrito, Multa, Suspensão do direito de dirigir, Cassação da CNH/PPD, Frequência obrigatória em curso de reciclagem.",
-          pegadinha: "ARMADILHA: Dizer que 'Remoção do veículo' ou 'Recolhimento da CNH' são penalidades. VERDADE: Tudo que começa com 'R' ou 'T' (Retenção, Remoção, Recolhimento, Transbordo) é MEDIDA ADMINISTRATIVA (aplicada pelo agente na via), nunca penalidade!"
+          summary: "Representa 30 questões da prova da PRF. Cobra literalidade do CTB (Lei 9.503/97) e Resoluções do CONTRAN.",
+          passoAPasso: "1) Memorize os órgãos do SNT (normativos x executivos). 2) Decore velocidades máximas sem sinalização (Art. 61). 3) Diferencie Penalidades (Art. 256) de Medidas Administrativas (Art. 269).",
+          macetes: "VELOCIDADES NAS RODOVIAS (Sem sinalização): Pista Dupla = 110 km/h (automóveis, camionetas, motocicletas) e 90 km/h (demais). Pista Simples = 100 km/h (leves) e 90 km/h (demais). Estradas = 60 km/h.\nPENALIDADES (Art. 256) -> 'A-M-S-C-F': Advertência por escrito, Multa, Suspensão, Cassação, Frequência em reciclagem.",
+          pegadinha: "ARMADILHA: Dizer que 'Remoção do veículo' ou 'Recolhimento da CNH' são penalidades. VERDADE: Tudo que começa com 'R' ou 'T' (Retenção, Remoção, Recolhimento, Transbordo) é MEDIDA ADMINISTRATIVA!"
         },
         {
           id: "teo-port", bloco: "Bloco I", subject: "Língua Portuguesa", incidence: "ALTO",
-          summary: "Base da nota no Bloco I (cerca de 18 a 20 itens). Foco total em interpretação textual, reescrita mantendo sentido e correção gramatical, crase, pontuação e conjunções.",
-          passoAPasso: "1) Leia o comando antes do texto. 2) Em reescrita, cheque primeiro a gramática (crase, concordância, vírgula) e depois se o sentido original foi preservado. 3) Domine conjunções adversativas, concessivas e conclusivas.",
-          macetes: "CRASE PROIBIDA: Antes de verbo, palavra masculina, pronome pessoal/tratamento (exceto senhora/senhorita/dona) e singular antes de plural ('a pessoas').\nCONCESSIVAS ('Embora, conquanto, ainda que, posto que, malgrado'): Indicam exceção/contraste e exigem modo subjuntivo.",
-          pegadinha: "ARMADILHA: Trocar 'portanto' (conclusão) por 'porquanto' (causa/explicação) dizendo que mantém o sentido. VERDADE: Porquanto = Porque (explicativo/causal)!"
+          summary: "Base da nota no Bloco I. Foco em interpretação textual, reescrita mantendo sentido e correção, crase, pontuação e conjunções.",
+          passoAPasso: "1) Leia o comando antes do texto. 2) Em reescrita, cheque primeiro a gramática (crase, concordância, vírgula) e depois o sentido. 3) Domine conjunções adversativas, concessivas e conclusivas.",
+          macetes: "CRASE PROIBIDA: Antes de verbo, palavra masculina, pronome pessoal/tratamento (exceto senhora/senhorita/dona) e singular antes de plural ('a pessoas').\nCONCESSIVAS ('Embora, conquanto, ainda que, posto que, malgrado'): Indicam exceção/contraste e exigem subjuntivo.",
+          pegadinha: "ARMADILHA: Trocar 'portanto' (conclusão) por 'porquanto' (causa/explicação). VERDADE: Porquanto = Porque!"
         },
         {
           id: "teo-rlm", bloco: "Bloco I", subject: "Raciocínio Lógico-Matemático", incidence: "ALTO",
-          summary: "Cobra proposições lógicas, tabelas-verdade, negações, equivalências, análise combinatória, probabilidade e funções.",
-          passoAPasso: "1) Identifique os conectivos (e, ou, se...então, se e somente se). 2) Aplique as regras mecânicas de negação e equivalência sem tentar 'interpretar filosoficamente'.",
-          macetes: "NEGAÇÃO DO 'SE... ENTÃO' -> Regra do MANÉ: MAntém a primeira, NÉga a segunda e troca pelo 'E' (~(P→Q) ≡ P ∧ ~Q).\nVERA FISCHER: No 'Se... então', só é FALSO quando a 1ª é Verdadeira e a 2ª é Falsa (V → F = F).\nEQUIVALÊNCIA DO 'SE... ENTÃO': 1) Contrapositiva (inverte e nega ambas: ~Q → ~P). 2) Regra do NEYMAR (NÉga a primeira OU MAntém a segunda: ~P ∨ Q).",
-          pegadinha: "ARMADILHA: Negar 'Todo PRF é aprovado' dizendo 'Nenhum PRF é aprovado'. VERDADE: A negação de 'Todo' é 'Pelo menos um não é / Existe algum que não é' (PEA + não)."
+          summary: "Cobra proposições lógicas, tabelas-verdade, negações, equivalências, análise combinatória e probabilidade.",
+          passoAPasso: "1) Identifique os conectivos (e, ou, se...então, se e somente se). 2) Aplique as regras mecânicas de negação e equivalência.",
+          macetes: "NEGAÇÃO DO 'SE... ENTÃO' -> Regra do MANÉ: MAntém a primeira, NÉga a segunda e troca pelo 'E' (~(P→Q) ≡ P ∧ ~Q).\nVERA FISCHER: No 'Se... então', só é FALSO quando V → F = F.\nEQUIVALÊNCIA DO 'SE... ENTÃO': Contrapositiva (~Q → ~P) ou NEYMAR (~P ∨ Q).",
+          pegadinha: "ARMADILHA: Negar 'Todo PRF é aprovado' dizendo 'Nenhum PRF é aprovado'. VERDADE: A negação de 'Todo' é 'Pelo menos um não é / Existe algum que não é'."
         },
         {
           id: "teo-fis", bloco: "Bloco I", subject: "Física Aplicada à PRF", incidence: "MÉDIO",
-          summary: "Física voltada para perícia de acidentes de trânsito: cinemática (MRU/MRUV), leis de Newton, trabalho, energia cinética e conservação da quantidade de movimento (colisões).",
-          passoAPasso: "1) Converta sempre km/h para m/s dividindo por 3,6. 2) Use Torricelli (V² = V0² + 2·a·ΔS) quando o problema não mencionar o tempo. 3) Lembre que na frenagem a aceleração é negativa.",
-          macetes: "CONVERSÃO RÁPIDA: 36 km/h = 10 m/s | 72 km/h = 20 m/s | 108 km/h = 30 m/s.\nDISTÂNCIA DE FRENAGEM: Proporcional ao QUADRADO da velocidade (se dobrar a velocidade, a distância de frenagem quadruplica!).",
+          summary: "Física voltada para perícia de acidentes de trânsito: cinemática (MRU/MRUV), leis de Newton, trabalho, energia e colisões.",
+          passoAPasso: "1) Converta sempre km/h para m/s dividindo por 3,6. 2) Use Torricelli (V² = V0² + 2·a·ΔS) quando não houver tempo. 3) Na frenagem, a aceleração é negativa.",
+          macetes: "CONVERSÃO RÁPIDA: 36 km/h = 10 m/s | 72 km/h = 20 m/s | 108 km/h = 30 m/s.\nDISTÂNCIA DE FRENAGEM: Proporcional ao QUADRADO da velocidade (dobrou a velocidade = 4× a distância de frenagem!).",
           pegadinha: "ARMADILHA: Esquecer de dividir km/h por 3,6 antes de jogar na fórmula com aceleração em m/s²."
         },
         {
           id: "teo-info", bloco: "Bloco I", subject: "Informática", incidence: "MÉDIO",
-          summary: "Redes de computadores, protocolos TCP/IP, segurança da informação (malwares, phishing, criptografia), computação em nuvem e Linux/Windows.",
-          passoAPasso: "1) Diferencie cada tipo de malware pelo modo de propagação. 2) Memorize portas e protocolos padrão (HTTPS, DNS, SMTP, POP3, IMAP). 3) Entenda modelos de nuvem (IaaS, PaaS, SaaS).",
-          macetes: "MALWARES: Worm (se autorreplica pela rede sem precisar de arquivo hospedeiro) | Trojan/Cavalo de Troia (presente de grego, NÃO se autorreplica) | Ransomware (sequestra dados e pede resgate) | Phishing (pesca dados via e-mail/site falso).",
-          pegadinha: "ARMADILHA: Afirmar que o Cavalo de Troia (Trojan) se autorreplica automaticamente pela rede. VERDADE: Quem se autorreplica é o WORM!"
+          summary: "Redes de computadores, protocolos TCP/IP, segurança da informação (malwares, phishing, criptografia), nuvem e Linux/Windows.",
+          passoAPasso: "1) Diferencie cada malware pelo modo de propagação. 2) Memorize protocolos padrão (HTTPS, DNS, SMTP, POP3, IMAP). 3) Entenda IaaS, PaaS e SaaS.",
+          macetes: "MALWARES: Worm (se autorreplica pela rede sem arquivo hospedeiro) | Trojan (presente de grego, NÃO se autorreplica) | Ransomware (sequestra dados e pede resgate) | Phishing (site/e-mail falso).",
+          pegadinha: "ARMADILHA: Afirmar que o Cavalo de Troia (Trojan) se autorreplica pela rede. VERDADE: Quem se autorreplica é o WORM!"
         },
         {
           id: "teo-etica", bloco: "Bloco I", subject: "Ética e Cidadania", incidence: "BAIXO",
-          summary: "Decreto 1.171/1994 (Código de Ética Profissional do Servidor Público) e noções de Improbidade Administrativa (Lei 8.429/92 atualizada pela Lei 14.230/21).",
-          passoAPasso: "1) Foque na Comissão de Ética (só aplica CENSURA). 2) Na Lei de Improbidade atualizada, lembre que hoje exige-se DOLO específico (não existe mais improbidade culposa).",
-          macetes: "COMISSÃO DE ÉTICA -> Só aplica CENSURA (fundamentada e assinada por todos os integrantes). Não demite nem suspende.\nIMPROBIDADE (Lei 14.230/21) -> Exige DOLO (vontade livre e consciente). Mera voluntariedade ou culpa não basta!",
-          pegadinha: "ARMADILHA: Dizer que ato de improbidade que causa prejuízo ao erário admite modalidade culposa. VERDADE: Após a Lei 14.230/21, NENHUM ato de improbidade admite culpa!"
+          summary: "Decreto 1.171/1994 (Código de Ética do Servidor Público) e Improbidade Administrativa (Lei 8.429/92 atualizada pela Lei 14.230/21).",
+          passoAPasso: "1) Foque na Comissão de Ética (só aplica CENSURA). 2) Na Lei de Improbidade atualizada, lembre que hoje exige-se DOLO específico.",
+          macetes: "COMISSÃO DE ÉTICA -> Só aplica CENSURA (assinada por todos os integrantes).\nIMPROBIDADE (Lei 14.230/21) -> Exige DOLO específico. Não existe mais improbidade culposa!",
+          pegadinha: "ARMADILHA: Dizer que ato de improbidade que causa prejuízo ao erário admite modalidade culposa."
         },
         {
           id: "teo-geo", bloco: "Bloco I", subject: "Geopolítica Brasileira", incidence: "BAIXO",
           summary: "Integração logística e modais de transporte no Brasil, faixas de fronteira (150 km), matriz energética e dinâmica populacional.",
-          passoAPasso: "1) Entenda o predomínio histórico do modal rodoviário no Brasil (mais de 60% das cargas). 2) Memorize a largura da faixa de fronteira (150 km).",
-          macetes: "FAIXA DE FRONTEIRA: 150 km de largura ao longo das fronteiras terrestres (faixa indispensável à defesa do território nacional).",
+          passoAPasso: "1) Entenda o predomínio histórico do modal rodoviário no Brasil (+60% das cargas). 2) Memorize a largura da faixa de fronteira (150 km).",
+          macetes: "FAIXA DE FRONTEIRA: 150 km de largura ao longo das fronteiras terrestres (indispensável à defesa do território nacional).",
           pegadinha: "ARMADILHA: Trocar 150 km por 100 km ou 200 km na faixa de fronteira."
         },
         {
           id: "teo-est", bloco: "Bloco I", subject: "Língua Estrangeira (Inglês/Espanhol)", incidence: "BAIXO",
-          summary: "Compreensão de textos atuais sobre segurança pública, transporte, meio ambiente e tecnologia (5 questões).",
-          passoAPasso: "1) Identifique palavras cognatas e falsos cognatos. 2) Leia o item Cebraspe e localize exatamente o parágrafo correspondente no texto.",
-          macetes: "FALSOS COGNATOS CLÁSSICOS: Actually (na verdade) | Eventually (finalmente) | Pretend (fingir) | Policy (política/diretriz) | Embarazada (grávida, em espanhol).",
-          pegadinha: "ARMADILHA: Extrapolar o texto com opiniões gerais verdadeiras no mundo real, mas não escritas pelo autor."
+          summary: "Compreensão de textos atuais sobre segurança pública, transporte, meio ambiente e tecnologia.",
+          passoAPasso: "1) Identifique cognatos e falsos cognatos. 2) Localize a afirmação da questão diretamente no parágrafo do texto.",
+          macetes: "FALSOS COGNATOS: Actually (na verdade) | Eventually (finalmente) | Pretend (fingir) | Policy (política/diretriz) | Embarazada (grávida, em espanhol).",
+          pegadinha: "ARMADILHA: Extrapolar o texto com opiniões gerais verdadeiras no mundo real, mas ausentes no texto."
         },
         {
           id: "teo-const", bloco: "Bloco III", subject: "Direito Constitucional", incidence: "ALTO",
-          summary: "Direitos e Garantias Fundamentais (Art. 5º), Remédios Constitucionais, Administração Pública (Art. 37) e Segurança Pública (Art. 144).",
-          passoAPasso: "1) Decore o Art. 144 completo (órgãos, competências da PRF: patrulhamento ostensivo das rodovias federais). 2) Domine inviolabilidade domiciliar e remédios constitucionais.",
-          macetes: "COMPETÊNCIA DA PRF (Art. 144, § 2º): Patrulhamento OSTENSIVO das RODOVIAS FEDERAIS. A PRF NÃO exerce função de polícia judiciária (que é da PF/PC).\nINVIOLABILIDADE DO DOMICÍLIO: Entra SEM mandado a qualquer hora: Flagrante delito, Desastre, Prestar socorro ('FLA-DE-PRE'). Com mandado judicial: APENAS durante o DIA.",
-          pegadinha: "ARMADILHA: Dizer que a PRF apura infrações penais como polícia judiciária da União. VERDADE: Polícia judiciária da União é a Polícia Federal; a PRF faz patrulhamento ostensivo das rodovias federais!"
+          summary: "Direitos Fundamentais (Art. 5º), Remédios Constitucionais, Administração Pública (Art. 37) e Segurança Pública (Art. 144).",
+          passoAPasso: "1) Decore o Art. 144 completo (competência da PRF: patrulhamento ostensivo das rodovias federais). 2) Domine inviolabilidade domiciliar.",
+          macetes: "COMPETÊNCIA DA PRF (Art. 144, § 2º): Patrulhamento OSTENSIVO das RODOVIAS FEDERAIS. A PRF NÃO exerce polícia judiciária.\nDOMICÍLIO: Entra SEM mandado a qualquer hora: Flagrante delito, Desastre, Prestar socorro ('FLA-DE-PRE'). Com mandado: APENAS durante o DIA.",
+          pegadinha: "ARMADILHA: Dizer que a PRF exerce polícia judiciária da União. VERDADE: Polícia judiciária da União é da Polícia Federal!"
         },
         {
           id: "teo-adm", bloco: "Bloco III", subject: "Direito Administrativo", incidence: "ALTO",
-          summary: "Princípios (LIMPE), Poderes Administrativos, Atos Administrativos (requisitos e atributos), Agentes Públicos, Licitações (Lei 14.133/21) e Responsabilidade Civil do Estado.",
-          passoAPasso: "1) Domine os 5 requisitos e os 4 atributos do ato administrativo. 2) Diferencie Anulação x Revogação. 3) Entenda a Responsabilidade Objetiva do Estado (Art. 37, § 6º).",
-          macetes: "PRINCÍPIOS EXPRESSOS: L-I-M-P-E (Legalidade, Impessoalidade, Moralidade, Publicidade, Eficiência).\nREQUISITOS DO ATO -> 'CO-FI-FO-M-OB': Competência, Finalidade, Forma, Motivo, Objeto (CO-FI-FO são sempre vinculados!).\nATRIBUTOS DO ATO -> 'P-A-T-I': Presunção de legitimidade, Autoexecutoriedade, Tipicidade, Imperatividade.",
-          pegadinha: "ARMADILHA: Afirmar que a multa de trânsito possui autoexecutoriedade para cobrança forçada sem o Judiciário. VERDADE: A aplicação da multa tem imperatividade, mas a COBRANÇA forçada exige execução fiscal (não é autoexecutória)!"
+          summary: "Princípios (LIMPE), Poderes, Atos Administrativos (requisitos e atributos), Agentes, Licitações (Lei 14.133/21) e Responsabilidade Civil.",
+          passoAPasso: "1) Domine os 5 requisitos e os 4 atributos do ato administrativo. 2) Diferencie Anulação x Revogação. 3) Entenda a Responsabilidade Objetiva do Estado.",
+          macetes: "PRINCÍPIOS: L-I-M-P-E.\nREQUISITOS -> 'CO-FI-FO-M-OB': Competência, Finalidade, Forma, Motivo, Objeto (CO-FI-FO são vinculados!).\nATRIBUTOS -> 'P-A-T-I': Presunção de legitimidade, Autoexecutoriedade, Tipicidade, Imperatividade.",
+          pegadinha: "ARMADILHA: Afirmar que a cobrança forçada da multa de trânsito é autoexecutória. VERDADE: Exige execução fiscal!"
         },
         {
           id: "teo-penal", bloco: "Bloco III", subject: "Direito Penal", incidence: "ALTO",
-          summary: "Teoria do Crime (Fato Típico, Ilícito e Culpável), Excludentes de Ilicitude, Crimes contra a Pessoa, Patrimônio, Fé Pública e Administração Pública.",
+          summary: "Teoria do Crime, Excludentes de Ilicitude, Crimes contra a Pessoa, Patrimônio, Fé Pública e Administração Pública.",
           passoAPasso: "1) Memorize as excludentes de ilicitude (Art. 23 CP). 2) Diferencie Peculato, Concussão, Corrupção Passiva e Prevaricação.",
-          macetes: "EXCLUDENTES DE ILICITUDE (Art. 23 CP) -> 'E-L-E-E': Estado de necessidade, Legítima defesa, Estrito cumprimento do dever legal, Exercício regular de direito.\nCRIMES FUNCIONAIS: Concussão = EXIGIR vantagem | Corrupção Passiva = SOLICITAR, RECEBER ou ACEITAR promessa | Prevaricação = Retardar/deixar de praticar ato por SENTIMENTO PESSOAL.",
-          pegadinha: "ARMADILHA: Confundir Concussão (exigir) com Corrupção Passiva (solicitar/receber). Se o policial EXIGE dinheiro para não multar = Concussão!"
+          macetes: "EXCLUDENTES (Art. 23 CP) -> 'E-L-E-E': Estado de necessidade, Legítima defesa, Estrito cumprimento do dever legal, Exercício regular de direito.\nCRIMES FUNCIONAIS: Concussão = EXIGIR | Corrupção Passiva = SOLICITAR, RECEBER ou ACEITAR promessa.",
+          pegadinha: "ARMADILHA: Confundir Concussão (exigir) com Corrupção Passiva (solicitar/receber)."
         },
         {
           id: "teo-cpp", bloco: "Bloco III", subject: "Direito Processual Penal", incidence: "ALTO",
-          summary: "Inquérito Policial (características), Prisão em Flagrante, Prisão Preventiva, Temporária e Provas (Busca Pessoal e Domiciliar).",
-          passoAPasso: "1) Decore as características do Inquérito Policial. 2) Saiba as hipóteses de flagrante (próprio, impróprio e presumido) e quando a busca pessoal dispensa mandado.",
-          macetes: "CARACTERÍSTICAS DO INQUÉRITO POLICIAL -> 'E-S-I-D-O-D-I': Escrito, Sigiloso (não atinge o advogado nos autos já documentados - SV 14), Inquisitivo, Dispensável, Oficial, Discricionário, Indisponível (delegado NÃO pode arquivar IP!).\nBUSCA PESSOAL (Art. 244 CPP): Independe de mandado quando houver fundada suspeita de posse de arma proibida ou objetos/papéis que constituam corpo de delito.",
-          pegadinha: "ARMADILHA: Dizer que o Delegado de Polícia pode mandar arquivar autos de Inquérito Policial. VERDADE: Art. 17 CPP — a autoridade policial NÃO poderá mandar arquivar autos de inquérito!"
+          summary: "Inquérito Policial, Prisão em Flagrante, Prisão Preventiva, Temporária e Provas (Busca Pessoal e Domiciliar).",
+          passoAPasso: "1) Decore as características do Inquérito Policial. 2) Saiba as hipóteses de flagrante e busca pessoal sem mandado.",
+          macetes: "INQUÉRITO POLICIAL -> 'E-S-I-D-O-D-I': Escrito, Sigiloso, Inquisitivo, Dispensável, Oficial, Discricionário, Indisponível (delegado NÃO pode arquivar IP!).\nBUSCA PESSOAL (Art. 244 CPP): Dispensa mandado na prisão ou fundada suspeita de arma proibida/corpo de delito.",
+          pegadinha: "ARMADILHA: Dizer que o Delegado pode arquivar Inquérito Policial (Art. 17 CPP proíbe)."
         },
         {
           id: "teo-esp", bloco: "Bloco III", subject: "Legislação Especial & Direitos Humanos", incidence: "ALTO",
-          summary: "Lei de Drogas (11.343/06), Estatuto do Desarmamento (10.826/03), Abuso de Autoridade (13.869/19), Crimes Hediondos (8.072/90), Tortura (9.455/97) e Pacto de San José da Costa Rica.",
-          passoAPasso: "1) Estude os crimes da Lei de Abuso de Autoridade (exigem finalidade específica). 2) Na Lei de Drogas, memorize os 18 verbos do tráfico (Art. 33) e a causa de diminuição do tráfico privilegiado.",
-          macetes: "TRÁFICO PRIVILEGIADO (Art. 33, § 4º) -> Agente Primário + Bons antecedentes + Não se dedica a atividades criminosas + Não integra organização criminosa = Redução de 1/6 a 2/3 (NÃO é hediondo!).\nABUSO DE AUTORIDADE: Exige dolo específico (prejudicar outrem, beneficiar a si/terceiro ou mero capricho). Divergência na interpretação da lei NÃO configura abuso!",
-          pegadinha: "ARMADILHA: Dizer que o tráfico privilegiado é crime equiparado a hediondo. VERDADE: STF e Pacote Anticrime definiram que o tráfico privilegiado NÃO tem natureza hedionda!"
+          summary: "Lei de Drogas (11.343/06), Desarmamento (10.826/03), Abuso de Autoridade (13.869/19), Hediondos, Tortura e Pacto de San José.",
+          passoAPasso: "1) Estude o dolo específico na Lei de Abuso de Autoridade. 2) Memorize os requisitos do tráfico privilegiado (Art. 33, § 4º).",
+          macetes: "TRÁFICO PRIVILEGIADO -> Primário + Bons antecedentes + Não se dedica a atividades criminosas + Não integra ORCRIM = Redução de 1/6 a 2/3 (NÃO é hediondo!).\nABUSO DE AUTORIDADE: Divergência na interpretação da lei NÃO configura abuso!",
+          pegadinha: "ARMADILHA: Dizer que o tráfico privilegiado é equiparado a hediondo."
         }
       ];
 
+      // =========================================================================
+      // 4. BANCO MULTI-BANCAS (CEBRASPE CERTO/ERRADO + FGV, FCC, VUNESP, IBFC/AOCP A-E)
+      // =========================================================================
       var QBANK_DATA = [
+        // --- CEBRASPE (Certo / Errado) ---
         {
-          id: "q1", subject: "Legislação de Trânsito (CTB)", incidence: "ALTO",
+          id: "q-ceb-1", banca: "CEBRASPE", type: "CE", subject: "Legislação de Trânsito (CTB)", incidence: "ALTO",
           text: "(CEBRASPE / PRF) Em rodovia de pista simples não dotada de sinalização regulamentadora de velocidade, a velocidade máxima permitida para automóveis e camionetas é de 110 km/h.",
           answer: "E",
           explanation: "ERRADO. Conforme o Art. 61, § 1º, II, 'a' do CTB, onde não existir sinalização regulamentadora, a velocidade máxima nas rodovias de PISTA SIMPLES é de 100 km/h para automóveis, camionetas e motocicletas. Os 110 km/h aplicam-se apenas às rodovias de PISTA DUPLA.",
           trap: "Inversão clássica entre rodovia de pista dupla (110 km/h) e pista simples (100 km/h)."
         },
         {
-          id: "q2", subject: "Legislação de Trânsito (CTB)", incidence: "ALTO",
+          id: "q-ceb-2", banca: "CEBRASPE", type: "CE", subject: "Legislação de Trânsito (CTB)", incidence: "ALTO",
           text: "(CEBRASPE / PRF) A remoção do veículo e o recolhimento do Certificado de Licenciamento Anual constituem medidas administrativas que podem ser adotadas pela autoridade de trânsito ou seus agentes.",
           answer: "C",
-          explanation: "CERTO. Conforme o Art. 269 do CTB, a remoção do veículo (inciso II) e o recolhimento do Certificado de Licenciamento Anual (inciso IV) são medidas administrativas de caráter preventivo/acautelatório.",
-          trap: "Lembre do bizu: medidas administrativas começam com R ou T (Retenção, Remoção, Recolhimento, Transbordo)."
+          explanation: "CERTO. Conforme o Art. 269 do CTB, a remoção do veículo (inciso II) e o recolhimento do Certificado de Licenciamento Anual (inciso IV) são medidas administrativas preventivas aplicadas no ato da fiscalização.",
+          trap: "Bizu: medidas administrativas começam com R ou T (Retenção, Remoção, Recolhimento, Transbordo)."
         },
         {
-          id: "q3", subject: "Direito Constitucional", incidence: "ALTO",
-          text: "(CEBRASPE / PRF) À Polícia Rodoviária Federal, órgão permanente organizado e mantido pela União e estruturado em carreira, cabe exercer as funções de polícia judiciária da União nas rodovias federais.",
+          id: "q-ceb-3", banca: "CEBRASPE", type: "CE", subject: "Direito Constitucional", incidence: "ALTO",
+          text: "(CEBRASPE / PRF) À Polícia Rodoviária Federal, órgão permanente organizado e mantido pela União, cabe exercer as funções de polícia judiciária da União nas rodovias federais.",
           answer: "E",
-          explanation: "ERRADO. Conforme o Art. 144, § 2º da CF/88, a PRF destina-se ao patrulhamento ostensivo das rodovias federais. Exercer com exclusividade as funções de polícia judiciária da União é atribuição da Polícia Federal (Art. 144, § 1º, IV).",
-          trap: "A banca atribui à PRF a função de polícia judiciária que pertence à Polícia Federal."
+          explanation: "ERRADO. Conforme o Art. 144, § 2º da CF/88, a PRF destina-se ao patrulhamento ostensivo das rodovias federais. Exercer com exclusividade as funções de polícia judiciária da União compete à Polícia Federal (Art. 144, § 1º, IV).",
+          trap: "A banca atribui à PRF a função de polícia judiciária pertencente à PF."
         },
         {
-          id: "q4", subject: "Direito Administrativo", incidence: "ALTO",
+          id: "q-ceb-4", banca: "CEBRASPE", type: "CE", subject: "Direito Administrativo", incidence: "ALTO",
           text: "(CEBRASPE / PRF) A revogação de um ato administrativo válido e discricionário, por razões de conveniência e oportunidade, produz efeitos retroativos (ex tunc).",
           answer: "E",
-          explanation: "ERRADO. A revogação incide sobre ato legal/válido por motivo de mérito (conveniência e oportunidade) e produz efeitos prospectivos, ou seja, EX NUNC (não retroage). Quem produz efeitos ex tunc (retroativos) é a ANULAÇÃO (ato ilegal).",
-          trap: "Troca de efeitos: Revogação = Ex Nunc (Nunca retroage) | Anulação = Ex Tunc (Tudo retroage)."
+          explanation: "ERRADO. A revogação incide sobre ato válido por mérito e produz efeitos prospectivos — EX NUNC (não retroage). Efeitos ex tunc pertencem à ANULAÇÃO.",
+          trap: "Revogação = Ex Nunc (Nunca retroage) | Anulação = Ex Tunc (Tudo retroage)."
         },
         {
-          id: "q5", subject: "Direito Processual Penal", incidence: "ALTO",
+          id: "q-ceb-5", banca: "CEBRASPE", type: "CE", subject: "Direito Processual Penal", incidence: "ALTO",
           text: "(CEBRASPE / PRF) A busca pessoal independerá de mandado judicial quando houver fundada suspeita de que a pessoa esteja na posse de arma proibida ou de objetos ou papéis que constituam corpo de delito.",
           answer: "C",
-          explanation: "CERTO. Literalidade do Art. 244 do Código de Processo Penal (CPP). A busca pessoal dispensa mandado no caso de prisão, quando houver fundada suspeita de posse de arma proibida/corpo de delito, ou no curso de busca domiciliar.",
-          trap: "Questão literal do Art. 244 do CPP."
+          explanation: "CERTO. Literalidade do Art. 244 do CPP.",
+          trap: "Cobrança literal do Art. 244 do CPP."
         },
         {
-          id: "q6", subject: "Direito Penal", incidence: "ALTO",
-          text: "(CEBRASPE / PRF) O policial rodoviário federal que exige para si vantagem indevida, em razão da função, para deixar de lavrar auto de infração de trânsito pratica o crime de corrupção passiva.",
+          id: "q-ceb-6", banca: "CEBRASPE", type: "CE", subject: "Direito Penal", incidence: "ALTO",
+          text: "(CEBRASPE / PRF) O policial rodoviário federal que exige para si vantagem indevida, em razão da função, para deixar de lavrar auto de infração pratica o crime de corrupção passiva.",
           answer: "E",
-          explanation: "ERRADO. O verbo nuclear 'EXIGIR' caracteriza o crime de CONCUSSÃO (Art. 316 do CP). A corrupção passiva (Art. 317 do CP) tem como verbos 'solicitar', 'receber' ou 'aceitar promessa'.",
-          trap: "Verbo EXIGIR = Concussão; verbos SOLICITAR/RECEBER = Corrupção Passiva."
+          explanation: "ERRADO. O verbo nuclear 'EXIGIR' caracteriza CONCUSSÃO (Art. 316 CP), e não corrupção passiva (Art. 317 CP).",
+          trap: "Verbo EXIGIR = Concussão; SOLICITAR/RECEBER = Corrupção Passiva."
         },
         {
-          id: "q7", subject: "Língua Portuguesa", incidence: "ALTO",
-          text: "(CEBRASPE / PRF) No trecho 'O motorista reduziu a velocidade, porquanto avistou a fiscalização', a substituição de 'porquanto' por 'portanto' preserva a correção gramatical e o sentido original do período.",
+          id: "q-ceb-7", banca: "CEBRASPE", type: "CE", subject: "Língua Portuguesa", incidence: "ALTO",
+          text: "(CEBRASPE / PRF) No período 'O motorista reduziu a velocidade, porquanto avistou a fiscalização', a substituição de 'porquanto' por 'portanto' preserva o sentido original do texto.",
           answer: "E",
-          explanation: "ERRADO. 'Porquanto' é conjunção explicativa/causal (equivale a 'porque'), indicando o motivo da redução de velocidade. Já 'portanto' é conjunção conclusiva (equivale a 'logo'), alterando completamente o sentido lógico.",
-          trap: "Parônimo clássico do Cebraspe: porquanto (causa/explicação) x portanto (conclusão)."
+          explanation: "ERRADO. 'Porquanto' é conjunção causal/explicativa (= porque), enquanto 'portanto' é conclusiva (= logo).",
+          trap: "Confusão parônima entre porquanto e portanto."
         },
         {
-          id: "q8", subject: "Raciocínio Lógico-Matemático", incidence: "ALTO",
+          id: "q-ceb-8", banca: "CEBRASPE", type: "CE", subject: "Raciocínio Lógico-Matemático", incidence: "ALTO",
           text: "(CEBRASPE / PRF) A negação lógica da proposição 'Se o condutor dirigir alcoolizado, então terá a CNH suspensa' é 'O condutor dirige alcoolizado e não terá a CNH suspensa'.",
           answer: "C",
-          explanation: "CERTO. Aplicando a regra do MANÉ para negar a condicional (P → Q): mantém-se a primeira parte ('O condutor dirige alcoolizado'), troca-se o conectivo por 'e', e nega-se a segunda parte ('não terá a CNH suspensa').",
-          trap: "Nunca negue 'Se... então' usando outro 'Se... então'."
+          explanation: "CERTO. Regra do MANÉ: MAntém a 1ª (P), troca por 'e' (∧) e NÉga a 2ª (~Q).",
+          trap: "Aplicação direta de ~(P → Q) ≡ P ∧ ~Q."
         },
         {
-          id: "q9", subject: "Física Aplicada à PRF", incidence: "MÉDIO",
+          id: "q-ceb-9", banca: "CEBRASPE", type: "CE", subject: "Física Aplicada à PRF", incidence: "MÉDIO",
           text: "(CEBRASPE / PRF) Em uma frenagem com desaceleração constante até a parada completa em pista plana, se a velocidade inicial de um veículo dobrar, a distância percorrida durante a frenagem também dobrará.",
           answer: "E",
-          explanation: "ERRADO. Pela equação de Torricelli (0 = V0² - 2·a·ΔS), temos ΔS = V0² / (2a). Como a velocidade inicial está elevada ao quadrado, dobrar a velocidade (2·V0) faz a distância de frenagem QUADRUPLICAR (4×).",
-          trap: "Relação quadrática (V0²): dobrou a velocidade = 4x a distância de frenagem."
+          explanation: "ERRADO. Pela equação de Torricelli (ΔS = V0² / 2a), dobrar V0 faz a distância de frenagem QUADRUPLICAR (4×).",
+          trap: "Relação quadrática da velocidade na energia cinética/Torricelli."
         },
         {
-          id: "q10", subject: "Informática", incidence: "MÉDIO",
-          text: "(CEBRASPE / PRF) Diferentemente dos worms, os programas maliciosos do tipo cavalo de Troia (trojans) não se autorreplicam automaticamente pela rede, necessitando ser executados explicitamente pela vítima.",
-          answer: "C",
-          explanation: "CERTO. O Cavalo de Troia disfarça-se como um programa legítimo/útil, mas não possui rotina de autorreplicação automática como ocorre com os worms.",
-          trap: "Worm = autorreplicação pela rede; Trojan = disfarce sem autorreplicação."
-        },
-        {
-          id: "q11", subject: "Ética e Cidadania", incidence: "BAIXO",
-          text: "(CEBRASPE / PRF) A pena aplicável ao servidor público pela Comissão de Ética é a de censura, devendo sua fundamentação constar do respectivo parecer, assinado por todos os seus integrantes.",
-          answer: "C",
-          explanation: "CERTO. Literalidade do inciso XXII do Decreto nº 1.171/1994 (Código de Ética Profissional do Servidor Público Civil do Poder Executivo Federal).",
-          trap: "Comissão de Ética só aplica censura."
-        },
-        {
-          id: "q12", subject: "Legislação Especial & Direitos Humanos", incidence: "ALTO",
+          id: "q-ceb-10", banca: "CEBRASPE", type: "CE", subject: "Legislação Especial & Direitos Humanos", incidence: "ALTO",
           text: "(CEBRASPE / PRF) Configura crime de abuso de autoridade a divergência na interpretação de lei ou na avaliação de fatos e provas pelo agente público no exercício de suas funções.",
           answer: "E",
-          explanation: "ERRADO. Conforme o Art. 1º, § 2º da Lei nº 13.869/2019 (Lei de Abuso de Autoridade), a divergência na interpretação de lei ou na avaliação de fatos e provas NÃO configura abuso de autoridade (vedação ao crime de hermenêutica).",
-          trap: "Pegadinha frequente sobre o Art. 1º, § 2º da Lei 13.869/2019."
+          explanation: "ERRADO. Art. 1º, § 2º da Lei 13.869/2019 veda expressamente o chamado crime de hermenêutica.",
+          trap: "Art. 1º, § 2º da Lei de Abuso de Autoridade."
+        },
+
+        // --- FGV (Múltipla Escolha A-E • Casos Práticos e Jurisprudência) ---
+        {
+          id: "q-fgv-1", banca: "FGV", type: "MC", subject: "Legislação de Trânsito (CTB)", incidence: "ALTO",
+          text: "(FGV / Carreiras Policiais) Durante fiscalização na BR-101, um policial rodoviário aborda um motorista que apresenta sinais notórios de alteração da capacidade psicomotora em razão da ingestão de álcool, recusando-se a realizar o teste do etilômetro. Conforme o CTB e a jurisprudência do STF, assinale a alternativa correta:",
+          options: [
+            "A) A recusa ao teste do etilômetro impede qualquer autuação administrativa por força do princípio da não autoincriminação.",
+            "B) A recusa ao teste do etilômetro configura infração autônoma gravíssima prevista no Art. 165-A do CTB, sujeita a multa (10x) e suspensão do direito de dirigir por 12 meses.",
+            "C) O agente deverá aplicar a penalidade de cassação imediata da CNH no local da abordagem.",
+            "D) A embriaguez ao volante somente pode ser comprovada mediante exame de sangue.",
+            "E) O veículo deverá ser removido ao depósito mesmo se houver condutor habilitado e sóbrio no local para retirá-lo."
+          ],
+          answer: "B",
+          explanation: "ALTERNATIVA B. O STF (Tema 1079) declarou constitucional o Art. 165-A do CTB: recusar-se a ser submetido a teste/exame que permita certificar influência de álcool é infração gravíssima autônoma (multa 10x + suspensão por 12 meses). O veículo é retido até apresentação de condutor habilitado (não removido se houver condutor).",
+          trap: "A FGV tenta misturar a penalidade do Art. 165-A (suspensão por 12 meses) com cassação ou remoção obrigatória."
+        },
+        {
+          id: "q-fgv-2", banca: "FGV", type: "MC", subject: "Direito Constitucional", incidence: "ALTO",
+          text: "(FGV / Polícia) À luz da jurisprudência do Supremo Tribunal Federal sobre a inviolabilidade domiciliar (Art. 5º, XI, da CF/88), equipe policial em patrulhamento ostensivo recebe denúncia anônima desacompanhada de outros elementos concretos de que há drogas armazenadas no interior de uma residência. Nesse cenário, o ingresso forçado no domicílio sem mandado judicial durante o período noturno é:",
+          options: [
+            "A) Lícito, pois o tráfico de drogas é crime permanente, dispensando qualquer justa causa prévia.",
+            "B) Lícito, desde que o morador assine termo de autorização após o término da busca.",
+            "C) Ilícito, pois a entrada forçada em domicílio sem mandado judicial só é lícita quando amparada em fundadas razões, devidamente justificadas a posteriori, que indiquem situação de flagrante delito.",
+            "D) Lícito apenas se a denúncia anônima tiver sido registrada em boletim de ocorrência.",
+            "E) Ilícito exclusivamente porque ocorreu no período noturno, sendo permitido durante o dia sem mandado."
+          ],
+          answer: "C",
+          explanation: "ALTERNATIVA C. Tese fixada pelo STF no Tema 280 (RE 603.616): a entrada forçada em domicílio sem mandado judicial só é lícita, mesmo em período noturno, quando amparada em fundadas razões (justa causa) que indiquem que dentro da casa ocorre situação de flagrante delito — denúncia anônima isolada não basta.",
+          trap: "A FGV adora cobrar o Tema 280 do STF: denúncia anônima isolada não autoriza invasão domiciliar."
+        },
+        {
+          id: "q-fgv-3", banca: "FGV", type: "MC", subject: "Direito Penal", incidence: "ALTO",
+          text: "(FGV / Polícia) João, motorista abordado em blitz rodoviária por conduzir veículo com licenciamento vencido, oferece R$ 500,00 ao policial rodoviário para que este não efetue a remoção do automóvel. O policial recusa imediatamente a oferta e dá voz de prisão a João. Nessa situação hipotética, João praticou o crime de:",
+          options: [
+            "A) Corrupção ativa consumada, independentemente da aceitação do policial.",
+            "B) Tentativa de corrupção ativa, pois o policial recusou a vantagem.",
+            "C) Concussão na modalidade tentada.",
+            "D) Prevaricação imprópria.",
+            "E) Desacato qualificado pela oferta pecuniária."
+          ],
+          answer: "A",
+          explanation: "ALTERNATIVA A. A corrupção ativa (Art. 333 do CP) é crime FORMAL: consuma-se no exato instante em que o particular oferece ou promete vantagem indevida a funcionário público para determiná-lo a praticar, omitir ou retardar ato de ofício, ainda que o funcionário recuse.",
+          trap: "Crime formal: a recusa do funcionário público NÃO torna a corrupção ativa tentada!"
+        },
+        {
+          id: "q-fgv-4", banca: "FGV", type: "MC", subject: "Língua Portuguesa", incidence: "ALTO",
+          text: "(FGV) Assinale a frase em que o emprego do acento grave indicativo de crase está plenamente de acordo com a norma culta:",
+          options: [
+            "A) A equipe dirigiu-se à Brasília para participar da operação integrada.",
+            "B) O agente entregou a notificação à condutora do veículo abordado.",
+            "C) Os policiais permaneceram à distância de cinquenta metros do bloqueio.",
+            "D) O relatório foi submetido à apreciação de Vossa Excelência ontem à tarde.",
+            "E) O motorista começou à acelerar assim que avistou a viatura."
+          ],
+          answer: "B",
+          explanation: "ALTERNATIVA B. Quem entrega algo, entrega A alguém (preposição 'a') + artigo feminino 'a' antes de 'condutora' = à condutora. Em A, Brasília não admite artigo ('vou a Brasília, volto de Brasília'); em C, 'a distância' sem especificação numérica é facultativa/proibida conforme contexto; em D, antes de Vossa Excelência não há crase (mas houve erro proposital na construção se houvesse artigo); em E, antes de verbo ('acelerar') nunca há crase.",
+          trap: "Regra clássica FGV: antes de verbo ('à acelerar') e de cidade sem especificativo ('à Brasília') não ocorre crase."
+        },
+        {
+          id: "q-fgv-5", banca: "FGV", type: "MC", subject: "Direito Administrativo", incidence: "ALTO",
+          text: "(FGV) Determinado agente público praticou ato administrativo com vício sanável de competência (não exclusiva) e vício de forma (não essencial à validade do ato). Visando preservar os efeitos já produzidos perante terceiros de boa-fé, a Administração Pública decide corrigir o ato com efeitos retroativos. Esse instituto denomina-se:",
+          options: [
+            "A) Revogação.",
+            "B) Cassação.",
+            "C) Convalidação.",
+            "D) Caducidade.",
+            "E) Contraposição."
+          ],
+          answer: "C",
+          explanation: "ALTERNATIVA C. A convalidação (ou saneamento) é o ato administrativo pelo qual se supre vício sanável existente em ato ilegal, com efeitos retroativos (ex tunc), desde que não acarrete lesão ao interesse público nem prejuízo a terceiros (Art. 55 da Lei 9.784/99). Vícios sanáveis: Competência (não exclusiva) e Forma (não essencial) — bizu 'FO-CO'.",
+          trap: "Bizu FGV: Vícios convalidáveis = FO-CO (Forma e Competência)."
+        },
+
+        // --- FCC (Múltipla Escolha A-E • Literalidade & Distinções Doutrinárias) ---
+        {
+          id: "q-fcc-1", banca: "FCC", type: "MC", subject: "Direito Administrativo", incidence: "ALTO",
+          text: "(FCC) No que concerne aos atributos dos atos administrativos, a qualidade pela qual os atos administrativos se impõem a terceiros, independentemente de sua concordância, constituindo obrigações unilateralmente, denomina-se:",
+          options: [
+            "A) Tipicidade.",
+            "B) Presunção de veracidade.",
+            "C) Autoexecutoriedade.",
+            "D) Imperatividade.",
+            "E) Exigibilidade."
+          ],
+          answer: "D",
+          explanation: "ALTERNATIVA D. Imperatividade (poder extroverso) é o atributo pelo qual o ato administrativo se impõe unilateralmente a terceiros, independentemente de sua aquiescência.",
+          trap: "A FCC cobra a definição exata de cada letra do PATI (Presunção, Autoexecutoriedade, Tipicidade, Imperatividade)."
+        },
+        {
+          id: "q-fcc-2", banca: "FCC", type: "MC", subject: "Direito Processual Penal", incidence: "ALTO",
+          text: "(FCC) De acordo com o Código de Processo Penal, sobre o inquérito policial, é correto afirmar que:",
+          options: [
+            "A) A autoridade policial poderá mandar arquivar autos de inquérito quando verificar a atipicidade do fato.",
+            "B) Nos crimes de ação penal privada, a autoridade policial somente poderá proceder a inquérito a requerimento de quem tenha qualidade para intentá-la.",
+            "C) O inquérito policial é peça indispensável ao oferecimento da denúncia pelo Ministério Público.",
+            "D) O sigilo do inquérito policial impede o defensor constituído de ter acesso aos elementos de prova já documentados nos autos.",
+            "E) Do despacho que indeferir o requerimento de abertura de inquérito não caberá qualquer recurso administrativo."
+          ],
+          answer: "B",
+          explanation: "ALTERNATIVA B. Literalidade do Art. 5º, § 5º do CPP. O delegado não pode arquivar IP (Art. 17); o IP é dispensável se houver outras provas; a Súmula Vinculante 14 garante acesso do advogado aos elementos já documentados; e do indeferimento cabe recurso ao Chefe de Polícia (Art. 5º, § 2º).",
+          trap: "Art. 5º, § 5º do CPP é clássico de literalidade da FCC."
+        },
+        {
+          id: "q-fcc-3", banca: "FCC", type: "MC", subject: "Legislação de Trânsito (CTB)", incidence: "ALTO",
+          text: "(FCC) Segundo o Código de Trânsito Brasileiro, conduzir motocicleta, motoneta ou ciclomotor sem usar capacete de segurança ou vestuário de acordo com as normas e especificações aprovadas pelo CONTRAN acarreta, além da multa gravíssima:",
+          options: [
+            "A) Suspensão do direito de dirigir e retenção do veículo até regularização.",
+            "B) Cassação imediata da CNH e remoção do veículo ao depósito.",
+            "C) Apenas advertência por escrito se o condutor for primário.",
+            "D) Suspensão do direito de dirigir por 24 meses e apreensão definitiva do veículo.",
+            "E) Frequência obrigatória em curso de reciclagem sem retenção do veículo."
+          ],
+          answer: "A",
+          explanation: "ALTERNATIVA A. Conforme o Art. 244, I do CTB (atualizado pela Lei 14.071/2020), conduzir motocicleta sem capacete é infração gravíssima, com penalidade de multa e suspensão do direito de dirigir, além da medida administrativa de retenção do veículo até regularização e recolhimento do documento de habilitação.",
+          trap: "Atenção: Art. 244, I gera suspensão do direito de dirigir + retenção do veículo (e não cassação)."
+        },
+        {
+          id: "q-fcc-4", banca: "FCC", type: "MC", subject: "Informática", incidence: "MÉDIO",
+          text: "(FCC) Na arquitetura de redes TCP/IP, o protocolo responsável pela tradução de nomes de domínio legíveis por humanos (como www.prf.gov.br) para seus respectivos endereços IP numéricos é o:",
+          options: [
+            "A) DHCP.",
+            "B) SMTP.",
+            "C) DNS.",
+            "D) SNMP.",
+            "E) FTP."
+          ],
+          answer: "C",
+          explanation: "ALTERNATIVA C. DNS (Domain Name System) traduz nomes de domínio em endereços IP. DHCP atribui IP automaticamente; SMTP envia e-mails; SNMP gerencia dispositivos de rede; FTP transfere arquivos.",
+          trap: "Não confundir DNS (resolução de nomes) com DHCP (distribuição automática de IP)."
+        },
+
+        // --- VUNESP (Múltipla Escolha A-E • Aplicação Normativa Objetiva) ---
+        {
+          id: "q-vun-1", banca: "VUNESP", type: "MC", subject: "Direito Penal", incidence: "ALTO",
+          text: "(VUNESP / Polícia) Nos termos do Art. 23 do Código Penal Brasileiro, NÃO há crime quando o agente pratica o fato:",
+          options: [
+            "A) Sob coação moral irresistível ou em estrita obediência a ordem não manifestamente ilegal.",
+            "B) Em estado de necessidade, em legítima defesa, em estrito cumprimento de dever legal ou no exercício regular de direito.",
+            "C) Em razão de emoção ou paixão violenta provocada por injusta provocação da vítima.",
+            "D) Sob embriaguez voluntária ou culposa pelo álcool ou substância de efeitos análogos.",
+            "E) Em erro de proibição inevitável, excluindo-se a tipicidade da conduta."
+          ],
+          answer: "B",
+          explanation: "ALTERNATIVA B. São exatamente as 4 excludentes de ilicitude do Art. 23 do CP (bizu E-L-E-E). Coação moral irresistível e erro de proibição inevitável excluem a CULPABILIDADE (não a ilicitude). Emoção/paixão e embriaguez voluntária não excluem imputabilidade.",
+          trap: "A VUNESP mistura excludentes de ilicitude (Art. 23) com excludentes de culpabilidade."
+        },
+        {
+          id: "q-vun-2", banca: "VUNESP", type: "MC", subject: "Raciocínio Lógico-Matemático", incidence: "ALTO",
+          text: "(VUNESP) Uma afirmação logicamente equivalente à proposição 'Se o motorista respeita a sinalização, então a viagem é segura' é:",
+          options: [
+            "A) Se a viagem é segura, então o motorista respeita a sinalização.",
+            "B) O motorista respeita a sinalização e a viagem não é segura.",
+            "C) Se a viagem não é segura, então o motorista não respeita a sinalização.",
+            "D) O motorista não respeita a sinalização e a viagem é segura.",
+            "E) Se o motorista não respeita a sinalização, então a viagem não é segura."
+          ],
+          answer: "C",
+          explanation: "ALTERNATIVA C. Equivalência da contrapositiva de P → Q: inverte-se as duas proposições e negam-se ambas (~Q → ~P): 'Se a viagem NÃO é segura, então o motorista NÃO respeita a sinalização'.",
+          trap: "Inverter sem negar (A) ou negar sem inverter (E) NÃO gera proposição equivalente!"
+        },
+        {
+          id: "q-vun-3", banca: "VUNESP", type: "MC", subject: "Legislação Especial & Direitos Humanos", incidence: "ALTO",
+          text: "(VUNESP) De acordo com a Lei nº 10.826/2003 (Estatuto do Desarmamento), o porte de arma de fogo de uso permitido, sem autorização e em desacordo com determinação legal ou regulamentar, caracteriza crime:",
+          options: [
+            "A) De posse irregular de arma de fogo de uso permitido (Art. 12), com pena de detenção.",
+            "B) De porte ilegal de arma de fogo de uso permitido (Art. 14), com pena de reclusão de 2 a 4 anos e multa.",
+            "C) Hediondo inafiançável, independentemente do calibre da arma.",
+            "D) De disparo de arma de fogo em via pública.",
+            "E) Meramente administrativo, sujeito apenas à apreensão do armamento."
+          ],
+          answer: "B",
+          explanation: "ALTERNATIVA B. Manter arma dentro de casa/trabalho (Art. 12) é POSSE irregular (detenção). Portar/transportar fora de casa sem autorização (Art. 14) é PORTE ilegal de arma de fogo de uso permitido (reclusão de 2 a 4 anos e multa). Apenas posse/porte de uso PROIBIDO é hediondo.",
+          trap: "Distinção clássica: Posse (dentro de casa = Art. 12) vs Porte (fora de casa = Art. 14)."
+        },
+        {
+          id: "q-vun-4", banca: "VUNESP", type: "MC", subject: "Física Aplicada à PRF", incidence: "MÉDIO",
+          text: "(VUNESP) Um automóvel trafega em uma rodovia retilínea com velocidade constante de 108 km/h. Em um dado instante, o condutor avista um obstáculo e aciona os freios, imprimindo ao veículo uma desaceleração escalar constante de 5 m/s² até parar completamente. A distância percorrida pelo veículo durante a frenagem é igual a:",
+          options: [
+            "A) 45 m.",
+            "B) 60 m.",
+            "C) 90 m.",
+            "D) 108 m.",
+            "E) 180 m."
+          ],
+          answer: "C",
+          explanation: "ALTERNATIVA C. Primeiro converte-se 108 km/h ÷ 3,6 = 30 m/s. Aplicando Torricelli (V² = V0² + 2·a·ΔS): 0 = 30² + 2·(-5)·ΔS → 10·ΔS = 900 → ΔS = 90 metros.",
+          trap: "Passo obrigatório: converter 108 km/h para 30 m/s antes de aplicar Torricelli."
+        },
+
+        // --- IBFC / AOCP (Múltipla Escolha A-E • Carreiras Policiais) ---
+        {
+          id: "q-ibfc-1", banca: "IBFC/AOCP", type: "MC", subject: "Legislação de Trânsito (CTB)", incidence: "ALTO",
+          text: "(IBFC / Polícia) De acordo com o Art. 143 do Código de Trânsito Brasileiro, o candidato à habilitação na categoria 'D' (transporte de passageiros com mais de 8 lugares, excluído o motorista) deve estar habilitado no mínimo há:",
+          options: [
+            "A) 1 ano na categoria A.",
+            "B) 2 anos na categoria B, ou no mínimo há 1 ano na categoria C.",
+            "C) 3 anos na categoria B, sem necessidade de curso especializado.",
+            "D) 1 ano na categoria B, independentemente da idade.",
+            "E) 2 anos na categoria A ou B."
+          ],
+          answer: "B",
+          explanation: "ALTERNATIVA B. Conforme o Art. 143, § 2º do CTB, para habilitar-se na categoria D exige-se ser maior de 21 anos e estar habilitado no mínimo há 2 anos na categoria B, ou no mínimo há 1 ano na categoria C.",
+          trap: "Prazos da categoria D: 2 anos na B ou 1 ano na C (e idade mínima de 21 anos)."
+        },
+        {
+          id: "q-ibfc-2", banca: "IBFC/AOCP", type: "MC", subject: "Direito Constitucional", incidence: "ALTO",
+          text: "(AOCP / Polícia) Sobre os remédios constitucionais previstos no Art. 5º da Constituição Federal de 1988, assinale a alternativa correta:",
+          options: [
+            "A) O Habeas Corpus exige pagamento de custas judiciais e representação obrigatória por advogado.",
+            "B) O Habeas Data destina-se a proteger direito líquido e certo não amparado por Habeas Corpus ou Mandado de Segurança.",
+            "C) O Mandado de Segurança coletivo pode ser impetrado por partido político com representação no Congresso Nacional.",
+            "D) A Ação Popular pode ser proposta por qualquer pessoa jurídica com sede no Brasil.",
+            "E) O Mandado de Injunção serve para anular ato lesivo ao patrimônio público e histórico."
+          ],
+          answer: "C",
+          explanation: "ALTERNATIVA C. Literalidade do Art. 5º, LXX, 'a' da CF/88. Habeas Corpus e Habeas Data são gratuitos (LXXVII); Habeas Data assegura acesso/retificação de informações pessoais; Ação Popular é privativa de CIDADÃO (eleitor).",
+          trap: "Ação Popular exige cidadão (título de eleitor), nunca pessoa jurídica."
+        },
+        {
+          id: "q-ibfc-3", banca: "IBFC/AOCP", type: "MC", subject: "Ética e Cidadania", incidence: "BAIXO",
+          text: "(IBFC) Segundo o Decreto nº 1.171/1994 (Código de Ética Profissional do Servidor Público Civil do Poder Executivo Federal), a pena aplicável ao servidor público pela Comissão de Ética é exclusivamente a de:",
+          options: [
+            "A) Advertência verbal reservada.",
+            "B) Suspensão de até 30 dias.",
+            "C) Censura.",
+            "D) Demissão a bem do serviço público.",
+            "E) Multa pecuniária."
+          ],
+          answer: "C",
+          explanation: "ALTERNATIVA C. Inciso XXII do Decreto 1.171/1994: a pena aplicável ao servidor público pela Comissão de Ética é a de CENSURA, fundamentada em parecer assinado por todos os seus integrantes.",
+          trap: "Questão clássica de concursos federais: Comissão de Ética = apenas CENSURA."
+        },
+        {
+          id: "q-ibfc-4", banca: "IBFC/AOCP", type: "MC", subject: "Geopolítica Brasileira", incidence: "BAIXO",
+          text: "(AOCP) Considerando a organização espacial e a segurança das fronteiras brasileiras prevista na Constituição Federal (Art. 20, § 2º), a faixa considerada fundamental para a defesa do território nacional tem largura de até:",
+          options: [
+            "A) 50 quilômetros ao longo das fronteiras terrestres.",
+            "B) 100 quilômetros ao longo das fronteiras terrestres e marítimas.",
+            "C) 150 quilômetros de largura, ao longo das fronteiras terrestres.",
+            "D) 200 quilômetros ao longo dos rios navegáveis.",
+            "E) 12 milhas náuticas a partir da linha de base."
+          ],
+          answer: "C",
+          explanation: "ALTERNATIVA C. Art. 20, § 2º da CF/88: A faixa de até 150 km de largura, ao longo das fronteiras terrestres, designada como faixa de fronteira, é considerada fundamental para defesa do território nacional.",
+          trap: "150 km ao longo das fronteiras TERRESTRES."
+        },
+        {
+          id: "q-ibfc-5", banca: "IBFC/AOCP", type: "MC", subject: "Língua Estrangeira (Inglês/Espanhol)", incidence: "BAIXO",
+          text: "(IBFC / Reading Comprehension) In the sentence 'Highway patrol officers eventually seized the illicit cargo after a thorough inspection', the adverb 'eventually' means:",
+          options: [
+            "A) Eventualmente / por acaso.",
+            "B) Finalmente / por fim.",
+            "C) Imediatamente / sem demora.",
+            "D) Aparentemente / supostamente.",
+            "E) Raramente / dificilmente."
+          ],
+          answer: "B",
+          explanation: "ALTERNATIVA B. Falso cognato clássico em inglês: 'eventually' significa 'finalmente / por fim / no fim das contas' (e não 'eventualmente', que em inglês é 'occasionally').",
+          trap: "Falso cognato #1 em provas de inglês: eventually = finalmente."
         }
       ];
 
+      // =========================================================================
+      // 5. DADOS COMPLEMENTARES (REDAÇÃO, LEI SECA, FLASHCARDS, BASE TUTOR IA)
+      // =========================================================================
       var REDACAO_TEMAS = [
         {
-          title: "1. Segurança Viária, Imprudência e Redução de Mortes nas Rodovias Federais",
+          title: "1. Segurança Viária, Álcool-Direção e Redução de Mortes nas Rodovias",
           tese: "A persistência de sinistros graves nas rodovias federais decorre tanto da impunidade percebida diante da combinação álcool-direção quanto da necessidade de integração tecnológica na fiscalização ostensiva.",
-          arg1: "Fator comportamental: excesso de velocidade e ultrapassagens proibidas lideram as causas de óbitos (PNATRANS).",
-          arg2: "Atuação estatal: cerco eletrônico, etilômetro passivo e educação para o trânsito nas escolas."
+          arg1: "Fator comportamental: excesso de velocidade e ultrapassagens proibidas lideram os óbitos (PNATRANS).",
+          arg2: "Atuação estatal: cerco eletrônico, etilômetro passivo e educação contínua para o trânsito."
         },
         {
-          title: "2. Combate ao Crime Organizado e Tráfico Transnacional nas Fronteiras",
-          tese: "O enfrentamento eficaz às facções criminosas exige o fortalecimento do policiamento ostensivo rodoviário integrado à inteligência policial nos 150 km da faixa de fronteira.",
+          title: "2. Combate ao Crime Organizado Transnacional nas Fronteiras",
+          tese: "O enfrentamento eficaz às organizações criminosas exige o fortalecimento do policiamento ostensivo rodoviário integrado à inteligência policial nos 150 km da faixa de fronteira.",
           arg1: "Logística criminal: rodovias federais funcionam como corredores de escoamento de ilícitos e armas.",
-          arg2: "Resposta institucional: operações conjuntas PRF-PF-Forças Armadas e monitoramento por reconhecimento óptico de placas."
+          arg2: "Resposta institucional: operações conjuntas PRF-PF-Forças Armadas e monitoramento OCR."
         },
         {
-          title: "3. Direitos Humanos e Uso Diferenciado da Força na Atividade Policial",
+          title: "3. Direitos Humanos e Uso Diferenciado da Força Policial",
           tese: "A legitimidade da atuação policial democrática fundamenta-se na estrita observância da legalidade, da proporcionalidade no uso da força e na proteção da dignidade humana.",
-          arg1: "Marco legal: Lei 13.060/2014 e Pacto de San José da Costa Rica orientam o emprego gradual de instrumentos de menor potencial ofensivo.",
+          arg1: "Marco legal: Lei 13.060/2014 e Pacto de San José orientam o emprego gradual de instrumentos de menor potencial ofensivo.",
           arg2: "Profissionalização: treinamento contínuo, transparência operacional e valorização da vida."
         }
       ];
 
       var LEI_SECA_ARTIGOS = [
         { id: "ls1", ref: "CTB • Art. 61", text: "Velocidades máximas sem sinalização: Rodovia pista dupla: 110 km/h (automóveis, camionetas, motocicletas) e 90 km/h (demais). Rodovia pista simples: 100 km/h (leves) e 90 km/h (demais). Estradas: 60 km/h." },
-        { id: "ls2", ref: "CTB • Art. 165", text: "Dirigir sob influência de álcool ou substância psicoativa: Infração GRAVÍSSIMA, penalidade de multa (10x) e suspensão do direito de dirigir por 12 meses. Medida administrativa: recolhimento da CNH e retenção do veículo." },
-        { id: "ls3", ref: "CTB • Art. 256 vs Art. 269", text: "Art. 256 (Penalidades): Advertência por escrito, Multa, Suspensão, Cassação da CNH/PPD e Curso de Reciclagem. Art. 269 (Medidas Adm.): Retenção, Remoção, Recolhimento CNH/CRLV, Transbordo e Teste de Alcoolemia." },
+        { id: "ls2", ref: "CTB • Art. 165 e 165-A", text: "Dirigir sob influência de álcool ou recusar teste do etilômetro: Infração GRAVÍSSIMA, multa (10x) e suspensão do direito de dirigir por 12 meses. Medida adm.: recolhimento da CNH e retenção do veículo." },
+        { id: "ls3", ref: "CTB • Art. 256 vs Art. 269", text: "Art. 256 (Penalidades): Advertência, Multa, Suspensão, Cassação e Curso de Reciclagem. Art. 269 (Medidas Adm.): Retenção, Remoção, Recolhimento CNH/CRLV, Transbordo e Teste de Alcoolemia." },
         { id: "ls4", ref: "CF/88 • Art. 144, § 2º", text: "A polícia rodoviária federal, órgão permanente, organizado e mantido pela União e estruturado em carreira, destina-se, na forma da lei, ao patrulhamento ostensivo das rodovias federais." },
-        { id: "ls5", ref: "CPP • Art. 302 (Flagrante)", text: "Considera-se em flagrante delito quem: I - está cometendo a infração penal; II - acaba de cometê-la; III - é perseguido logo após (impróprio); IV - é encontrado logo depois com instrumentos/armas/objetos que façam presumir ser o autor (presumido)." }
+        { id: "ls5", ref: "CPP • Art. 302 (Flagrante)", text: "Flagrante delito: I - está cometendo; II - acaba de cometer; III - perseguido logo após (impróprio); IV - encontrado logo depois com armas/objetos que façam presumir ser o autor (presumido)." }
       ];
 
       var FLASHCARDS_DATA = [
         { q: "Qual a diferença entre Penalidades (Art. 256 CTB) e Medidas Administrativas (Art. 269 CTB)?", a: "Penalidades (A-M-S-C-F) são aplicadas pela Autoridade de Trânsito após processo. Medidas Administrativas (começam com R ou T: Retenção, Remoção, Recolhimento, Transbordo) são adotadas pelo agente no ato da fiscalização." },
         { q: "Qual a regra do MANÉ na negação lógica?", a: "Nega a condicional 'Se P, então Q': MAntém a 1ª (P), troca pelo 'E' (∧) e NÉga a 2ª (~Q)." },
-        { q: "Quando a polícia pode entrar na casa SEM mandado judicial (Art. 5º, XI CF/88)?", a: "A qualquer hora (dia ou noite) nos casos de: Flagrante delito, Desastre ou para Prestar socorro (FLA-DE-PRE). Com mandado judicial, SOMENTE durante o dia." },
-        { q: "O que significa o mnemônico CO-FI-FO-M-OB nos Atos Administrativos?", a: "São os 5 requisitos/elementos do ato administrativo: Competência, Finalidade, Forma, Motivo e Objeto. Os três primeiros (CO-FI-FO) são sempre vinculados." },
-        { q: "Se a velocidade de um carro dobrar, o que acontece com sua distância mínima de frenagem?", a: "Ela QUADRUPLICA (4×), pois pela equação de Torricelli a distância de frenagem é proporcional ao quadrado da velocidade inicial (ΔS = V0² / 2a)." }
+        { q: "Quando a polícia pode entrar na casa SEM mandado judicial (Art. 5º, XI CF/88)?", a: "A qualquer hora nos casos de: Flagrante delito, Desastre ou Prestar socorro (FLA-DE-PRE). Com mandado judicial, SOMENTE durante o dia." },
+        { q: "Como funciona a pontuação do Cebraspe comparada à FGV/FCC?", a: "No Cebraspe (Certo/Errado), 1 item errado anula 1 certo e em branco vale 0. Na FGV/FCC/VUNESP (Múltipla Escolha A-E), não há penalidade por erro." },
+        { q: "Se a velocidade de um carro dobrar, o que acontece com sua distância mínima de frenagem?", a: "Ela QUADRUPLICA (4×), pois pela equação de Torricelli ΔS = V0² / 2a." }
+      ];
+
+      var IA_OFFLINE_KB = [
+        { keys: ["velocidade", "rodovia", "ctb", "61", "110", "100"], ans: "🚦 **Velocidades Máximas (Art. 61 CTB - sem sinalização):**\n• Rodovia Pista Dupla: **110 km/h** (automóveis, camionetas, motocicletas) e **90 km/h** (demais).\n• Rodovia Pista Simples: **100 km/h** (leves) e **90 km/h** (demais).\n• Estradas (não pavimentadas): **60 km/h**.\n• Vias urbanas: Trânsito rápido (80), Arterial (60), Coletora (40), Local (30)." },
+        { keys: ["banca", "cebraspe", "fgv", "fcc", "vunesp", "diferenca"], ans: "🎯 **Perfil das Bancas no App:**\n• **CEBRASPE:** Certo/Errado (1 errada anula 1 certa). Cobra literalidade da lei com inversão sutil de palavras.\n• **FGV:** Múltipla escolha (A-E) com casos práticos longos, jurisprudência do STF/STJ e português interpretativo.\n• **FCC / VUNESP / IBFC:** Múltipla escolha (A-E) focada em distinções doutrinárias objetivas e texto seco da lei." },
+        { keys: ["mane", "negacao", "logica", "se entao"], ans: "🧠 **Regra do MANÉ (Negação de 'Se P, então Q'):**\n• **MA**ntém a primeira parte (P)\n• Troca o 'Se... então' pelo **E** (∧)\n• **NÉ**ga a segunda parte (~Q).\nEx.: Negação de 'Se beber, não dirija' = 'Bebe **e** dirige'." },
+        { keys: ["144", "competencia", "prf", "judiciaria"], ans: "🚔 **Competência da PRF (Art. 144, § 2º CF/88):**\nPatrulhamento **ostensivo** das **rodovias federais**. Pegadinha clássica: a PRF **não** exerce função de polícia judiciária (atribuição da PF/PC)." },
+        { keys: ["penalidade", "medida", "256", "269", "remocao", "retencao"], ans: "⚖️ **Penalidades (Art. 256) vs Medidas Adm. (Art. 269):**\n• **Penalidades (A-M-S-C-F):** Advertência, Multa, Suspensão, Cassação, Frequência em reciclagem.\n• **Medidas Adm. (R ou T):** Retenção, Remoção, Recolhimento (CNH/CRLV), Transbordo." },
+        { keys: ["redacao", "discursiva", "esqueleto", "paragrafo"], ans: "✍️ **Estrutura Discursiva PRF (20 pontos / 30 linhas):**\n• 1º Parágrafo (6 linhas): Contextualização (Art. 144 CF/88) + Tese com 2 argumentos.\n• 2º Parágrafo (9 linhas): Argumento 1 (causa/fator operacional).\n• 3º Parágrafo (9 linhas): Argumento 2 (atuação estatal/tecnologia).\n• 4º Parágrafo (6 linhas): Conclusão com retomada da tese." }
       ];
 
       // =========================================================================
-      // 3. ESTADO DO APLICATIVO
+      // 6. ESTADO DO APLICATIVO
       // =========================================================================
-      var KEY = "missao_prf_v6_stable";
+      var KEY = "missao_prf_v7_multibanca";
       var defaultState = {
         tab: "inicio",
         maisView: null,
         selectedPhase: 1,
         activeStepId: "1.1",
         lastSavedAt: null,
+        freeMode: false,
+        xp: 100,
         completedSteps: [],
         checkedTasks: {},
         reminderTime: "19:30",
         studyLogs: [
-          { subject: "Legislação de Trânsito (CTB)", min: 60, q: 20, c: 17, date: "Hoje" }
+          { subject: "Legislação de Trânsito (CTB)", min: 60, q: 15, c: 13, date: "Hoje" }
         ],
-        qFilter: "Todas",
+        qBancaFilter: "Todas",
+        qSubjectFilter: "Todas",
         qAnswers: {},
         teoriaFilter: "Todas",
         teoriaRead: [],
         simSession: null,
         simHistory: [],
         cronogramaDone: [1],
-        raioxMastery: { "CTB": 65, "Português": 70, "RLM": 55, "Direito": 60, "Física": 50 },
         cadernoErros: [
           { subject: "CTB • Art. 61", note: "Rodovia pista simples = 100 km/h (leves) | Pista dupla = 110 km/h (leves)." }
         ],
         plannerNotes: "Seg: CTB + Questões | Ter: Português + Redação | Qua: Constitucional + Adm | Qui: RLM + Física | Sex: Penal + CPP | Sáb: Simulado + TAF",
-        primeiroPassoDone: [0],
-        tecnologoDone: [0],
-        tafGender: "M",
-        tafLogs: [],
         leiSecaRead: ["ls1"],
         fcIndex: 0,
         fcFlipped: false,
         revisoes: [
           { id: "r1", topic: "CTB: Velocidades e Penalidades", r24: true, r7: false, r15: false, r30: false }
+        ],
+        iaApiKey: "",
+        iaMessages: [
+          { role: "bot", text: "Olá, futuro PRF! 🚔 Estou pronto no modo **Offline** (100% sem internet) e **Online**. Pergunte sobre CTB, diferenças entre Cebraspe/FGV/FCC, macetes ou redação!" }
         ]
       };
 
@@ -1026,33 +1224,17 @@
         } catch (e) {}
       }
 
-      window.manualSaveStep = function (stepId) {
-        if (stepId) {
-          state.activeStepId = stepId;
-          for (var i = 0; i < TRACK_PHASES.length; i++) {
-            for (var j = 0; j < TRACK_PHASES[i].steps.length; j++) {
-              if (TRACK_PHASES[i].steps[j].id === stepId) {
-                state.selectedPhase = TRACK_PHASES[i].phase;
-              }
-            }
-          }
-        }
-        saveState();
-        toast("Passo " + state.activeStepId + " salvo com sucesso!");
-        render();
-      };
-
       function toast(msg) {
         var el = document.getElementById("toast");
         if (!el) return;
-        el.textContent = "✔ " + msg;
+        el.textContent = msg;
         el.style.display = "block";
         clearTimeout(window.__tTimer);
-        window.__tTimer = setTimeout(function () { el.style.display = "none"; }, 2400);
+        window.__tTimer = setTimeout(function () { el.style.display = "none"; }, 2500);
       }
 
       // =========================================================================
-      // 4. LÓGICA DA TRILHA SEQUENCIAL COM BLOQUEIO DE ETAPAS
+      // 7. MOTOR DE SINCRONIZAÇÃO DINÂMICA DE PASSOS (AUTO-TRACKING)
       // =========================================================================
       function flatSteps() {
         var arr = [];
@@ -1077,7 +1259,7 @@
       }
 
       function isPhaseUnlocked(phaseNum) {
-        if (phaseNum === 1) return true;
+        if (state.freeMode || phaseNum === 1) return true;
         var prev = TRACK_PHASES[phaseNum - 2];
         if (!prev) return true;
         for (var i = 0; i < prev.steps.length; i++) {
@@ -1086,13 +1268,31 @@
         return true;
       }
 
+      function trackAutoProgress(eventTag) {
+        var cur = getCurrentStep();
+        if (cur.doneAll) return;
+        var changed = false;
+        for (var i = 0; i < cur.step.tasks.length; i++) {
+          var tk = cur.step.tasks[i];
+          if (!state.checkedTasks[tk.id] && tk.autoEvent && eventTag.indexOf(tk.autoEvent) === 0) {
+            state.checkedTasks[tk.id] = true;
+            state.xp = (state.xp || 0) + 25;
+            changed = true;
+          }
+        }
+        if (changed) {
+          saveState();
+          toast("⚡ Missão do " + cur.step.code + " concluída automaticamente (+25 XP)!");
+        }
+      }
+
       function updateGpsBar() {
         var bar = document.getElementById("gps-bar");
         if (!bar) return;
         var cur = getCurrentStep();
         if (cur.doneAll) {
           bar.innerHTML =
-            '<div style="font-size:11px; font-weight:800; color:#34D399;">🏆 TRILHA 100% CONCLUÍDA! PRONTO PARA A PROVA</div>' +
+            '<div style="font-size:11px; font-weight:800; color:#34D399;">🏆 TRILHA 100% CONCLUÍDA • ' + state.xp + ' XP</div>' +
             '<button class="btn-gold" onclick="goToCurrentStep()" style="padding:5px 9px; font-size:10px;">Revisar</button>';
           return;
         }
@@ -1102,11 +1302,11 @@
               '📍 Fase ' + cur.phase + ' • ' + cur.step.code + ': <span style="color:#FFF;">' + cur.step.title + '</span>' +
             '</div>' +
           '</div>' +
-          '<button class="btn-gold" onclick="goToCurrentStep()" style="padding:5px 9px; font-size:10.5px; flex-shrink:0;">Ir para passo →</button>';
+          '<button class="btn-gold" onclick="goToCurrentStep()" style="padding:5px 9px; font-size:10.5px; flex-shrink:0;">Ir →</button>';
       }
 
       // =========================================================================
-      // 5. AÇÕES GLOBAIS EXPOSTAS NO WINDOW
+      // 8. AÇÕES DE NAVEGAÇÃO & PROGRESSÃO DINÂMICA
       // =========================================================================
       window.switchTab = function (tabName) {
         state.tab = tabName;
@@ -1120,6 +1320,7 @@
       window.openMais = function (viewName) {
         state.tab = "mais";
         state.maisView = viewName;
+        if (viewName) trackAutoProgress("open:" + viewName);
         saveState();
         render();
         var mc = document.getElementById("main-content");
@@ -1137,6 +1338,13 @@
         render();
       };
 
+      window.toggleFreeMode = function () {
+        state.freeMode = !state.freeMode;
+        saveState();
+        toast(state.freeMode ? "🔓 Modo Livre ativado: todas as fases abertas!" : "🔒 Modo Guiado Sequencial ativado!");
+        render();
+      };
+
       window.selectPhase = function (pNum) {
         if (!isPhaseUnlocked(pNum)) {
           showLockAlert("Fase " + pNum);
@@ -1149,7 +1357,7 @@
 
       window.toggleTask = function (taskId, stepId) {
         var cur = getCurrentStep();
-        if (state.completedSteps.indexOf(stepId) === -1 && cur.step.id !== stepId) {
+        if (!state.freeMode && state.completedSteps.indexOf(stepId) === -1 && cur.step.id !== stepId) {
           showLockAlert("Passo " + stepId);
           return;
         }
@@ -1167,24 +1375,32 @@
           openMais(task.goMais);
         } else if (task.goTab) {
           if (task.goTab === "teoria" && task.filter) state.teoriaFilter = task.filter;
-          if (task.goTab === "questoes" && task.filter) state.qFilter = task.filter;
+          if (task.goTab === "questoes" && task.filter) state.qSubjectFilter = task.filter;
           switchTab(task.goTab);
         }
       };
 
-      window.completeStep = function (stepId) {
+      window.completeStep = function (stepId, xpBonus) {
         var cur = getCurrentStep();
-        if (cur.step.id !== stepId) {
+        if (!state.freeMode && cur.step.id !== stepId) {
           showLockAlert("Passo " + stepId);
           return;
         }
         if (state.completedSteps.indexOf(stepId) === -1) {
           state.completedSteps.push(stepId);
+          state.xp = (state.xp || 0) + (xpBonus || 150);
         }
         var next = getCurrentStep();
         state.selectedPhase = next.phase;
         saveState();
-        toast("Passo " + stepId + " concluído! Próxima etapa desbloqueada.");
+        toast("🎉 Passo " + stepId + " concluído! +" + (xpBonus || 150) + " XP");
+        render();
+      };
+
+      window.manualSaveStep = function (stepId) {
+        if (stepId) state.activeStepId = stepId;
+        saveState();
+        toast("💾 Passo " + state.activeStepId + " salvo (" + state.lastSavedAt + ")!");
         render();
       };
 
@@ -1193,20 +1409,22 @@
         var body = document.getElementById("lock-body");
         if (body) {
           body.innerHTML =
-            '<div class="card" style="border-color:rgba(239,68,68,0.5); font-size:12px; color:#E2E8F0; line-height:1.5;">' +
-              'Você tocou em <strong style="color:#FCA5A5;">' + targetName + '</strong>, mas ela está bloqueada para você não pular conteúdo.' +
+            '<div class="card" style="font-size:12px; color:#E2E8F0; line-height:1.5;">' +
+              'A etapa <strong style="color:#F5B82E;">' + targetName + '</strong> faz parte da sequência futura. Você pode voltar ao seu passo oficial ou ativar o <strong>Modo Livre</strong> para explorar.' +
             '</div>' +
-            '<div class="card" style="font-size:12px; color:#CBD5E1; line-height:1.5;">' +
-              '<div style="color:#F5B82E; font-weight:800; margin-bottom:4px;">📌 CONCLUA PRIMEIRO:</div>' +
+            '<div class="card" style="font-size:12px; color:#CBD5E1;">' +
+              '<div style="color:#34D399; font-weight:800; margin-bottom:3px;">📍 SEU PASSO OFICIAL AGORA:</div>' +
               'Fase ' + cur.phase + ' • <strong style="color:#FFF;">' + cur.step.code + ': ' + cur.step.title + '</strong>' +
             '</div>' +
-            '<button class="btn-gold" onclick="goToCurrentStep()" style="width:100%; padding:12px;">IR PARA MEU PASSO ATUAL →</button>';
+            '<button class="btn-gold" onclick="goToCurrentStep()" style="width:100%; padding:11px;">CONTINUAR MEU PASSO OFICIAL →</button>' +
+            '<button class="btn-dark" onclick="toggleFreeMode(); closeModal(\'lock-modal\');" style="width:100%; border-color:rgba(245,184,46,0.45); color:#F5B82E;">🔓 Ativar Modo Livre / Revisão Rápida</button>';
         }
         openModal("lock-modal");
       };
 
       window.openModal = function (id) {
         if (id === "reminder-modal") renderReminderModal();
+        if (id === "ia-modal") renderIaChat();
         var m = document.getElementById(id);
         if (m) m.classList.add("open");
       };
@@ -1219,28 +1437,28 @@
       function renderReminderModal() {
         var cur = getCurrentStep();
         var pct = Math.round((state.completedSteps.length / cur.total) * 100);
-        var savedTxt = state.lastSavedAt ? "Salvo automaticamente às " + state.lastSavedAt : "Salvo neste aparelho";
+        var savedTxt = state.lastSavedAt ? "Salvo às " + state.lastSavedAt : "Salvo automaticamente no aparelho";
         var body = document.getElementById("reminder-body");
         if (!body) return;
         body.innerHTML =
           '<div class="card" style="font-size:12px; line-height:1.5;">' +
             '<div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:5px;">' +
-              '<span class="badge-gold">' + (state.completedSteps.length === 0 ? 'POR ONDE COMEÇAR' : 'ONDE VOCÊ PAROU') + '</span>' +
-              '<span style="color:#34D399; font-weight:800; font-size:11px;">' + state.completedSteps.length + '/' + cur.total + ' (' + pct + '%)</span>' +
+              '<span class="badge-gold">FASE ' + cur.phase + ' • ' + cur.step.code + '</span>' +
+              '<span style="color:#34D399; font-weight:800; font-size:11px;">' + pct + '% concluído</span>' +
             '</div>' +
-            '<div style="font-size:14px; font-weight:800; color:#FFF;">Fase ' + cur.phase + ' • ' + cur.step.code + ': ' + cur.step.title + '</div>' +
+            '<div style="font-size:14px; font-weight:800; color:#FFF;">' + cur.step.title + '</div>' +
             '<div style="color:#CBD5E1; margin-top:4px;">' + cur.step.desc + '</div>' +
             '<div style="color:#34D399; font-size:10.5px; margin-top:6px;">💾 ' + savedTxt + '</div>' +
           '</div>' +
-          '<button class="btn-gold" onclick="goToCurrentStep()" style="width:100%; padding:12px;">▶ CONTINUAR ' + cur.step.code.toUpperCase() + '</button>' +
-          '<button class="btn-dark" onclick="manualSaveStep(\'' + cur.step.id + '\')" style="width:100%; border-color:rgba(16,185,129,0.5); color:#34D399;">💾 SALVAR PONTO DE PARADA AGORA</button>' +
+          '<button class="btn-gold" onclick="goToCurrentStep()" style="width:100%; padding:11px;">▶ CONTINUAR ' + cur.step.code.toUpperCase() + '</button>' +
+          '<button class="btn-dark" onclick="manualSaveStep(\'' + cur.step.id + '\')" style="width:100%; border-color:rgba(16,185,129,0.5); color:#34D399;">💾 Salvar Ponto de Parada Agora</button>' +
           '<div class="card" style="font-size:12px;">' +
             '<div style="font-weight:800; color:#F5B82E; margin-bottom:6px;">⏰ LEMBRETE DIÁRIO NO CELULAR</div>' +
             '<div style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:8px;">' +
               '<span style="color:#CBD5E1;">Horário de estudo:</span>' +
               '<input type="time" value="' + state.reminderTime + '" onchange="setReminderTime(this.value)" class="input-dark" style="width:125px; padding:6px 8px;" />' +
             '</div>' +
-            '<button class="btn-dark" onclick="exportIcs()" style="width:100%; border-color:rgba(245,184,46,0.45); color:#F5B82E;">📅 Salvar Lembrete na Agenda do Celular (.ics)</button>' +
+            '<button class="btn-dark" onclick="exportIcs()" style="width:100%; border-color:rgba(245,184,46,0.45); color:#F5B82E;">📅 Salvar na Agenda do Celular (.ics)</button>' +
           '</div>';
       }
 
@@ -1248,7 +1466,7 @@
         if (!v) return;
         state.reminderTime = v;
         saveState();
-        toast("Horário de lembrete salvo: " + v);
+        toast("⏰ Horário salvo: " + v);
       };
 
       window.exportIcs = function () {
@@ -1261,16 +1479,11 @@
           var d = (now.getDate() < 10 ? "0" : "") + now.getDate();
           var dt = "" + y + m + d + "T" + (p[0] || "19") + (p[1] || "30") + "00";
           var ics = [
-            "BEGIN:VCALENDAR",
-            "VERSION:2.0",
-            "BEGIN:VEVENT",
-            "DTSTART:" + dt,
-            "DTEND:" + dt,
-            "RRULE:FREQ=DAILY",
+            "BEGIN:VCALENDAR", "VERSION:2.0", "BEGIN:VEVENT",
+            "DTSTART:" + dt, "DTEND:" + dt, "RRULE:FREQ=DAILY",
             "SUMMARY:Missao PRF - Estudo Diario (" + cur.step.code + ")",
             "DESCRIPTION:Continue sua trilha PRF: Fase " + cur.phase + " - " + cur.step.title,
-            "END:VEVENT",
-            "END:VCALENDAR"
+            "END:VEVENT", "END:VCALENDAR"
           ].join("\r\n");
           var blob = new Blob([ics], { type: "text/calendar;charset=utf-8" });
           var a = document.createElement("a");
@@ -1279,9 +1492,9 @@
           document.body.appendChild(a);
           a.click();
           document.body.removeChild(a);
-          toast("Evento de agenda (.ics) baixado!");
+          toast("📅 Evento .ics baixado!");
         } catch (e) {
-          toast("Horário registrado no app!");
+          toast("⏰ Horário registrado!");
         }
       };
 
@@ -1291,11 +1504,11 @@
           var blob = new Blob([html], { type: "text/html;charset=utf-8" });
           var a = document.createElement("a");
           a.href = URL.createObjectURL(blob);
-          a.download = "Missao_PRF_App.html";
+          a.download = "Missao_PRF_MultiBancas.html";
           document.body.appendChild(a);
           a.click();
           document.body.removeChild(a);
-          toast("Arquivo Missao_PRF_App.html baixado!");
+          toast("⬇ Cópia offline baixada!");
         } catch (e) {
           toast("Use Compartilhar -> Adicionar à Tela de Início.");
         }
@@ -1308,14 +1521,24 @@
         var c = parseInt(document.getElementById("log-c").value, 10) || 0;
         if (c > q) c = q;
         state.studyLogs.unshift({ subject: subj, min: min, q: q, c: c, date: "Hoje" });
+        state.xp = (state.xp || 0) + 40;
         saveState();
         closeModal("log-modal");
-        toast("Estudo registrado!");
+        toast("✅ Sessão salva (+40 XP)!");
+        render();
+      };
+
+      window.resetSafeCache = function () {
+        state.tab = "inicio";
+        state.maisView = null;
+        state.simSession = null;
+        saveState();
+        toast("✔ Cache reparado com segurança!");
         render();
       };
 
       // =========================================================================
-      // 6. RENDERIZADORES DE CADA TELA
+      // 9. TELA INICIAL (DASHBOARD)
       // =========================================================================
       function renderInicio() {
         var totalMin = 0, totalQ = 0, totalC = 0;
@@ -1333,34 +1556,35 @@
           '<div class="stack">' +
             '<div class="card-gold">' +
               '<div style="display:flex; justify-content:space-between; align-items:center;">' +
-                '<span class="badge-gold">' + (state.completedSteps.length === 0 ? '🚀 COMECE POR AQUI • PASSO 1.1' : '📍 SUA ETAPA ATUAL • FASE ' + cur.phase) + '</span>' +
-                '<span style="font-size:11px; font-weight:800; color:#34D399;">' + state.completedSteps.length + '/' + cur.total + ' (' + trackPct + '%)</span>' +
+                '<span class="badge-gold">📍 FASE ' + cur.phase + ' • ' + cur.step.code.toUpperCase() + '</span>' +
+                '<span style="font-size:11px; font-weight:800; color:#34D399;">⚡ ' + (state.xp || 100) + ' XP • ' + trackPct + '%</span>' +
               '</div>' +
-              '<h2 style="margin:7px 0 4px 0; font-size:15.5px; color:#FFF;">' + cur.step.code + ': ' + cur.step.title + '</h2>' +
+              '<h2 style="margin:7px 0 4px 0; font-size:15.5px; color:#FFF;">' + cur.step.title + '</h2>' +
               '<p style="margin:0 0 10px 0; font-size:11.5px; color:#CBD5E1; line-height:1.45;">' + cur.step.desc + '</p>' +
-              '<div style="width:100%; height:7px; background:#071024; border-radius:99px; overflow:hidden; margin-bottom:10px;">' +
+              '<div style="width:100%; height:7px; background:#0A1628; border-radius:99px; overflow:hidden; margin-bottom:10px;">' +
                 '<div style="width:' + trackPct + '%; height:100%; background:linear-gradient(90deg,#F5B82E,#10B981);"></div>' +
               '</div>' +
               '<div style="display:grid; grid-template-columns:1fr auto; gap:7px;">' +
-                '<button class="btn-gold" onclick="goToCurrentStep()" style="width:100%;">' +
-                  (state.completedSteps.length === 0 ? 'COMEÇAR PELO PASSO 1.1 →' : 'CONTINUAR ' + cur.step.code.toUpperCase() + ' →') +
-                '</button>' +
+                '<button class="btn-gold" onclick="goToCurrentStep()" style="width:100%;">CONTINUAR ' + cur.step.code.toUpperCase() + ' →</button>' +
                 '<button class="btn-dark" onclick="openModal(\'reminder-modal\')" style="border-color:rgba(245,184,46,0.5); color:#F5B82E;">🔔</button>' +
               '</div>' +
             '</div>' +
 
             '<div class="card">' +
-              '<div style="font-size:11px; font-weight:800; color:#F5B82E; margin-bottom:8px;">📊 SEU DESEMPENHO GERAL</div>' +
+              '<div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">' +
+                '<span style="font-size:11px; font-weight:800; color:#F5B82E;">📊 DESEMPENHO ACUMULADO</span>' +
+                '<button class="btn-dark" onclick="openMais(\'stats\')" style="padding:3px 8px; font-size:10px; color:#F5B82E;">Por Banca →</button>' +
+              '</div>' +
               '<div class="grid-3">' +
-                '<div style="background:#071024; border:1px solid var(--border); border-radius:11px; padding:9px; text-align:center;">' +
+                '<div style="background:#0A1628; border:1px solid var(--border); border-radius:11px; padding:9px; text-align:center;">' +
                   '<div style="font-size:16px; font-weight:900; color:#FFF;">' + hrs + 'h</div>' +
                   '<div style="font-size:10px; color:#94A3B8;">Horas Líquidas</div>' +
                 '</div>' +
-                '<div style="background:#071024; border:1px solid var(--border); border-radius:11px; padding:9px; text-align:center;">' +
+                '<div style="background:#0A1628; border:1px solid var(--border); border-radius:11px; padding:9px; text-align:center;">' +
                   '<div style="font-size:16px; font-weight:900; color:#F5B82E;">' + totalQ + '</div>' +
                   '<div style="font-size:10px; color:#94A3B8;">Questões</div>' +
                 '</div>' +
-                '<div style="background:#071024; border:1px solid var(--border); border-radius:11px; padding:9px; text-align:center;">' +
+                '<div style="background:#0A1628; border:1px solid var(--border); border-radius:11px; padding:9px; text-align:center;">' +
                   '<div style="font-size:16px; font-weight:900; color:#34D399;">' + acc + '%</div>' +
                   '<div style="font-size:10px; color:#94A3B8;">Acertos</div>' +
                 '</div>' +
@@ -1369,19 +1593,19 @@
 
             '<div style="font-size:11px; font-weight:800; color:#F5B82E; text-transform:uppercase;">⚡ Acesso Rápido aos Módulos</div>' +
             '<div class="grid-2">' +
-              '<button class="card" onclick="switchTab(\'dozero\')" style="text-align:left; cursor:pointer; border-color:rgba(245,184,46,0.4);">' +
-                '<div style="font-size:17px;">🧭</div>' +
-                '<div style="font-size:12.5px; font-weight:800; color:#F5B82E; margin-top:4px;">Trilha 18 Passos</div>' +
-                '<div style="font-size:10.5px; color:#94A3B8;">Curso sequencial sem pular</div>' +
+              '<button class="card" onclick="switchTab(\'questoes\')" style="text-align:left; cursor:pointer; border-color:rgba(245,184,46,0.45);">' +
+                '<div style="font-size:17px;">✅</div>' +
+                '<div style="font-size:12.5px; font-weight:800; color:#F5B82E; margin-top:4px;">Questões Multi-Bancas</div>' +
+                '<div style="font-size:10.5px; color:#94A3B8;">Cebraspe, FGV, FCC, Vunesp</div>' +
               '</button>' +
               '<button class="card" onclick="openMais(\'simulados\')" style="text-align:left; cursor:pointer;">' +
                 '<div style="font-size:17px;">🎯</div>' +
-                '<div style="font-size:12.5px; font-weight:800; color:#FFF; margin-top:4px;">Simulados Cebraspe</div>' +
-                '<div style="font-size:10.5px; color:#94A3B8;">15, 30 ou 45 questões</div>' +
+                '<div style="font-size:12.5px; font-weight:800; color:#FFF; margin-top:4px;">Simulados Mistos</div>' +
+                '<div style="font-size:10.5px; color:#94A3B8;">Oficial Cebraspe ou Misto</div>' +
               '</button>' +
               '<button class="card" onclick="openMais(\'macetes\')" style="text-align:left; cursor:pointer;">' +
                 '<div style="font-size:17px;">🧠</div>' +
-                '<div style="font-size:12.5px; font-weight:800; color:#FFF; margin-top:4px;">Macetes & Pegadinhas</div>' +
+                '<div style="font-size:12.5px; font-weight:800; color:#FFF; margin-top:4px;">Macetes &amp; Pegadinhas</div>' +
                 '<div style="font-size:10.5px; color:#94A3B8;">Mnemônicos das 13 matérias</div>' +
               '</button>' +
               '<button class="card" onclick="openMais(\'redacao\')" style="text-align:left; cursor:pointer;">' +
@@ -1404,6 +1628,9 @@
         );
       }
 
+      // =========================================================================
+      // 10. TELA DO ZERO (PASSOS DINÂMICOS + MODO GUIADO / LIVRE)
+      // =========================================================================
       function renderDoZero() {
         var cur = getCurrentStep();
         var phaseObj = TRACK_PHASES[state.selectedPhase - 1] || TRACK_PHASES[0];
@@ -1424,7 +1651,7 @@
           var st = phaseObj.steps[s];
           var isDone = state.completedSteps.indexOf(st.id) > -1;
           var isCurrent = !cur.doneAll && cur.step.id === st.id;
-          var isLocked = !isDone && !isCurrent;
+          var isLocked = !state.freeMode && !isDone && !isCurrent;
 
           var allTasksChecked = true;
           var tasksHtml = "";
@@ -1433,20 +1660,20 @@
             var checked = !!state.checkedTasks[tk.id];
             if (!checked) allTasksChecked = false;
             tasksHtml +=
-              '<div style="display:flex; align-items:flex-start; justify-content:space-between; gap:8px; background:#071024; border:1px solid var(--border); border-radius:10px; padding:8px; margin-top:6px;">' +
+              '<div style="display:flex; align-items:center; justify-content:space-between; gap:8px; background:#0A1628; border:1px solid var(--border); border-radius:10px; padding:8px; margin-top:6px;">' +
                 '<label style="display:flex; align-items:flex-start; gap:7px; font-size:11.5px; color:#E2E8F0; cursor:pointer; flex:1;">' +
                   '<input type="checkbox" ' + (checked ? 'checked' : '') + ' ' + (isLocked ? 'disabled' : '') + ' onchange="toggleTask(\'' + tk.id + '\', \'' + st.id + '\')" style="margin-top:2px; accent-color:#F5B82E;" />' +
                   '<span style="' + (checked ? 'text-decoration:line-through; color:#94A3B8;' : '') + '">' + tk.text + '</span>' +
                 '</label>' +
                 (!isLocked
-                  ? '<button class="btn-dark" onclick="executeTaskLink(' + phaseIdx + ',' + s + ',' + t + ')" style="padding:5px 8px; font-size:10px; color:#F5B82E; border-color:rgba(245,184,46,0.4); flex-shrink:0;">Abrir →</button>'
+                  ? '<button class="btn-gold" onclick="executeTaskLink(' + phaseIdx + ',' + s + ',' + t + ')" style="padding:5px 9px; font-size:10px; flex-shrink:0;">Praticar →</button>'
                   : '') +
               '</div>';
           }
 
           var statusBadge = isDone
-            ? '<span class="badge-green">✔ CONCLUÍDO</span>'
-            : (isCurrent ? '<span class="badge-gold">▶ PASSO ATUAL</span>' : '<span class="badge-red">🔒 BLOQUEADO</span>');
+            ? '<span class="badge-green">✔ CONCLUÍDO (+' + st.xp + ' XP)</span>'
+            : (isCurrent ? '<span class="badge-gold">▶ PASSO ATUAL (+' + st.xp + ' XP)</span>' : (state.freeMode ? '<span class="badge-blue">🔓 MODO LIVRE</span>' : '<span class="badge-red">🔒 FUTURO</span>'));
 
           stepsHtml +=
             '<div class="' + (isCurrent ? 'card-gold' : (isLocked ? 'card locked-step' : 'card')) + '" onclick="' + (isLocked ? 'showLockAlert(\'' + st.code + '\')' : '') + '">' +
@@ -1457,14 +1684,12 @@
               '<div style="font-size:14px; font-weight:800; color:#FFF; margin:4px 0;">' + st.title + '</div>' +
               '<div style="font-size:11.5px; color:#CBD5E1; line-height:1.45;">' + st.desc + '</div>' +
               tasksHtml +
-              (isCurrent
-                ? '<div style="display:flex; flex-direction:column; gap:6px; margin-top:10px;">' +
-                    '<button class="btn-dark" onclick="manualSaveStep(\'' + st.id + '\')" style="width:100%; border-color:rgba(16,185,129,0.5); color:#34D399; font-size:11px;">' +
-                      '💾 Salvar que estou estudando o ' + st.code + (state.lastSavedAt ? ' (Salvo às ' + state.lastSavedAt + ')' : '') +
+              ((isCurrent || (state.freeMode && !isDone))
+                ? '<div style="display:grid; grid-template-columns:1fr auto; gap:6px; margin-top:10px;">' +
+                    '<button class="btn-gold" onclick="completeStep(\'' + st.id + '\', ' + st.xp + ')" style="width:100%; padding:10px;">' +
+                      (allTasksChecked ? '✅ CONCLUIR ' + st.code.toUpperCase() + ' E AVANÇAR →' : '⚡ CONCLUIR ' + st.code.toUpperCase() + ' AGORA →') +
                     '</button>' +
-                    '<button class="btn-gold" ' + (!allTasksChecked ? 'disabled' : '') + ' onclick="completeStep(\'' + st.id + '\')" style="width:100%; padding:11px;">' +
-                      (allTasksChecked ? '✅ CONCLUIR ' + st.code.toUpperCase() + ' E DESBLOQUEAR PRÓXIMO' : 'Marque todas as tarefas acima para concluir') +
-                    '</button>' +
+                    '<button class="btn-dark" onclick="manualSaveStep(\'' + st.id + '\')" style="border-color:rgba(16,185,129,0.5); color:#34D399;" title="Salvar ponto de parada">💾</button>' +
                   '</div>'
                 : '') +
             '</div>';
@@ -1472,31 +1697,214 @@
 
         return (
           '<div class="stack">' +
+            '<div class="card">' +
+              '<div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">' +
+                '<div>' +
+                  '<span class="badge-gold">Trilha Dinâmica • 18 Passos</span>' +
+                  '<div style="font-size:11px; color:#94A3B8; margin-top:4px;">Progresso: <strong style="color:#34D399;">' + state.completedSteps.length + '/18</strong> • <strong style="color:#F5B82E;">' + (state.xp || 100) + ' XP</strong></div>' +
+                '</div>' +
+                '<button class="btn-dark" onclick="toggleFreeMode()" style="font-size:10.5px; border-color:rgba(245,184,46,0.45); color:#F5B82E;">' +
+                  (state.freeMode ? '🔓 Modo Livre' : '🔒 Modo Guiado') +
+                '</button>' +
+              '</div>' +
+            '</div>' +
+            '<div class="pill-row">' + pillsHtml + '</div>' +
+            '<div class="card" style="padding:10px 12px;">' +
+              '<div style="font-size:13px; font-weight:800; color:#F5B82E;">' + phaseObj.title + '</div>' +
+              '<div style="font-size:11px; color:#CBD5E1; margin-top:2px;">' + phaseObj.subtitle + '</div>' +
+            '</div>' +
+            stepsHtml +
+          '</div>'
+        );
+      }
+
+      // =========================================================================
+      // 11. TELA DE QUESTÕES MULTI-BANCAS (CEBRASPE + FGV + FCC + VUNESP + IBFC)
+      // =========================================================================
+      window.setQBanca = function (b) {
+        state.qBancaFilter = b;
+        saveState();
+        render();
+      };
+
+      window.setQSubject = function (s) {
+        state.qSubjectFilter = s;
+        saveState();
+        render();
+      };
+
+      window.answerQuestion = function (qid, choice) {
+        var found = null;
+        for (var i = 0; i < QBANK_DATA.length; i++) {
+          if (QBANK_DATA[i].id === qid) { found = QBANK_DATA[i]; break; }
+        }
+        state.qAnswers[qid] = choice;
+        if (found) {
+          var isCorrect = choice === found.answer;
+          if (choice !== "B") {
+            state.studyLogs.unshift({ subject: found.subject, min: 3, q: 1, c: isCorrect ? 1 : 0, date: "Hoje" });
+            if (isCorrect) state.xp = (state.xp || 0) + 15;
+          }
+          trackAutoProgress("questao:" + found.subject);
+          trackAutoProgress("questao:Direito");
+        }
+        saveState();
+        render();
+      };
+
+      window.saveErrorToNotebook = function (qid) {
+        for (var i = 0; i < QBANK_DATA.length; i++) {
+          if (QBANK_DATA[i].id === qid) {
+            var q = QBANK_DATA[i];
+            state.cadernoErros.unshift({ subject: q.banca + " • " + q.subject, note: q.trap + " | " + q.explanation });
+            saveState();
+            toast("📓 Pegadinha salva no Caderno de Erros!");
+            return;
+          }
+        }
+      };
+
+      function renderQuestoes() {
+        var bancas = ["Todas", "CEBRASPE", "FGV", "FCC", "VUNESP", "IBFC/AOCP"];
+        var bPills = "";
+        for (var b = 0; b < bancas.length; b++) {
+          var bn = bancas[b];
+          bPills += '<button class="pill ' + (state.qBancaFilter === bn ? 'active' : '') + '" onclick="setQBanca(\'' + bn + '\')">' + bn + '</button>';
+        }
+
+        var subjects = ["Todas"];
+        for (var i = 0; i < QBANK_DATA.length; i++) {
+          if (subjects.indexOf(QBANK_DATA[i].subject) === -1) subjects.push(QBANK_DATA[i].subject);
+        }
+        var sPills = "";
+        for (var s = 0; s < subjects.length; s++) {
+          var sub = subjects[s];
+          sPills += '<button class="pill ' + (state.qSubjectFilter === sub ? 'active' : '') + '" onclick="setQSubject(\'' + sub + '\')">' + sub + '</button>';
+        }
+
+        var certas = 0, erradas = 0, cebNet = 0;
+        var cardsHtml = "";
+        for (var k = 0; k < QBANK_DATA.length; k++) {
+          var q = QBANK_DATA[k];
+          var userAns = state.qAnswers[q.id];
+          if (userAns && userAns !== "B") {
+            if (userAns === q.answer) {
+              certas++;
+              if (q.banca === "CEBRASPE") cebNet++;
+            } else {
+              erradas++;
+              if (q.banca === "CEBRASPE") cebNet--;
+            }
+          }
+
+          if (state.qBancaFilter !== "Todas" && q.banca !== state.qBancaFilter) continue;
+          if (state.qSubjectFilter !== "Todas" && q.subject !== state.qSubjectFilter) continue;
+
+          var bancaBadgeClass = q.banca === "CEBRASPE" ? "badge-gold" : "badge-blue";
+          var interactionHtml = "";
+
+          if (q.type === "CE") {
+            interactionHtml =
+              '<div class="grid-3">' +
+                '<button class="btn-dark" onclick="answerQuestion(\'' + q.id + '\', \'C\')" style="' + (userAns === 'C' ? 'border-color:#F5B82E; color:#F5B82E;' : '') + '">Certo</button>' +
+                '<button class="btn-dark" onclick="answerQuestion(\'' + q.id + '\', \'E\')" style="' + (userAns === 'E' ? 'border-color:#F5B82E; color:#F5B82E;' : '') + '">Errado</button>' +
+                '<button class="btn-dark" onclick="answerQuestion(\'' + q.id + '\', \'B\')" style="' + (userAns === 'B' ? 'border-color:#94A3B8;' : '') + '">Em Branco</button>' +
+              '</div>';
+          } else {
+            var letters = ["A", "B", "C", "D", "E"];
+            interactionHtml = '<div class="stack" style="gap:6px;">';
+            for (var o = 0; o < q.options.length; o++) {
+              var ltr = letters[o];
+              var cls = "opt-card";
+              if (userAns) {
+                if (ltr === q.answer) cls += " correct";
+                else if (ltr === userAns) cls += " wrong";
+              }
+              interactionHtml +=
+                '<button class="' + cls + '" onclick="answerQuestion(\'' + q.id + '\', \'' + ltr + '\')">' +
+                  '<span>' + q.options[o] + '</span>' +
+                '</button>';
+            }
+            interactionHtml += '</div>';
+          }
+
+          var feedbackHtml = "";
+          if (userAns) {
+            var ok = userAns === q.answer;
+            var gabaritoLabel = q.type === "CE" ? (q.answer === "C" ? "CERTO" : "ERRADO") : "LETRA " + q.answer;
+            feedbackHtml =
+              '<div style="margin-top:10px; background:#0A1628; border:1px solid ' + (ok ? '#10B981' : '#EF4444') + '; border-radius:11px; padding:10px; font-size:11.5px; line-height:1.45;">' +
+                '<div style="font-weight:800; color:' + (ok ? '#34D399' : '#FCA5A5') + '; margin-bottom:4px;">' +
+                  (userAns === "B" ? "⚪ Item deixado em branco" : (ok ? "✅ VOCÊ ACERTOU! (" + gabaritoLabel + ")" : "❌ VOCÊ ERROU! Gabarito: " + gabaritoLabel)) +
+                '</div>' +
+                '<div style="color:#E2E8F0; margin-bottom:6px;">' + q.explanation + '</div>' +
+                '<div style="color:#FDE047; font-size:11px; margin-bottom:8px;">⚠️ <strong>Radar ' + q.banca + ':</strong> ' + q.trap + '</div>' +
+                '<button class="btn-dark" onclick="saveErrorToNotebook(\'' + q.id + '\')" style="width:100%; font-size:11px; border-color:rgba(245,184,46,0.45); color:#F5B82E;">📓 Salvar no Caderno de Erros</button>' +
+              '</div>';
+          }
+
+          cardsHtml +=
+            '<div class="card">' +
+              '<div style="display:flex; justify-content:space-between; align-items:center; gap:6px; margin-bottom:6px;">' +
+                '<span class="' + bancaBadgeClass + '">' + q.banca + ' • ' + (q.type === 'CE' ? 'Certo/Errado' : 'Múltipla Escolha') + '</span>' +
+                '<span style="font-size:10px; color:#94A3B8; font-weight:700;">' + q.subject + '</span>' +
+              '</div>' +
+              '<div style="font-size:12.5px; color:#FFF; line-height:1.5; margin-bottom:10px;">' + q.text + '</div>' +
+              interactionHtml +
+              feedbackHtml +
+            '</div>';
+        }
+
+        if (!cardsHtml) {
+          cardsHtml =
+            '<div class="card" style="text-align:center; font-size:12px; color:#CBD5E1;">' +
+              'Nenhuma questão encontrada para essa combinação exata de banca e matéria.<br><br>' +
+              '<button class="btn-gold" onclick="setQBanca(\'Todas\'); setQSubject(\'Todas\');">Mostrar Todas as Questões</button>' +
+            '</div>';
+        }
+
+        return (
+          '<div class="stack">' +
             '<div class="card-gold" style="display:flex; justify-content:space-between; align-items:center;">' +
               '<div>' +
-                '<div style="font-size:11px; color:#CBD5E1; font-weight:700;">Placar Líquido Cebraspe</div>' +
-                '<div style="font-size:11px; color:#94A3B8;">Certas: ' + certas + ' • Erradas: ' + erradas + '</div>' +
+                '<div style="font-size:11px; color:#F5B82E; font-weight:800;">BANCO MULTI-BANCAS PRF</div>' +
+                '<div style="font-size:11px; color:#CBD5E1;">Certas: ' + certas + ' • Erradas: ' + erradas + ' • Líq. Cebraspe: ' + cebNet + '</div>' +
               '</div>' +
-              '<div style="font-size:18px; font-weight:900; color:' + (net >= 0 ? '#34D399' : '#FCA5A5') + ';">' + net + ' pts</div>' +
+              '<span class="badge-green">' + QBANK_DATA.length + ' Itens</span>' +
             '</div>' +
-            '<div class="pill-row">' + pills + '</div>' +
+            '<div>' +
+              '<div style="font-size:10px; font-weight:800; color:#94A3B8; margin-bottom:4px;">FILTRAR POR BANCA:</div>' +
+              '<div class="pill-row">' + bPills + '</div>' +
+            '</div>' +
+            '<div>' +
+              '<div style="font-size:10px; font-weight:800; color:#94A3B8; margin-bottom:4px;">FILTRAR POR MATÉRIA:</div>' +
+              '<div class="pill-row">' + sPills + '</div>' +
+            '</div>' +
             cardsHtml +
           '</div>'
         );
       }
 
+      // =========================================================================
+      // 12. TELA DE TEORIA ENCICLOPÉDICA (13 MATÉRIAS)
+      // =========================================================================
       window.setTeoriaFilter = function (f) {
         state.teoriaFilter = f;
         saveState();
         render();
       };
 
-      window.toggleTeoriaRead = function (id) {
+      window.toggleTeoriaRead = function (id, subj) {
         var idx = state.teoriaRead.indexOf(id);
-        if (idx > -1) state.teoriaRead.splice(idx, 1);
-        else state.teoriaRead.push(id);
+        if (idx > -1) {
+          state.teoriaRead.splice(idx, 1);
+        } else {
+          state.teoriaRead.push(id);
+          state.xp = (state.xp || 0) + 30;
+          if (subj) trackAutoProgress("teoria:" + subj);
+        }
         saveState();
-        toast("Progresso teórico atualizado!");
+        toast("📚 Progresso teórico atualizado!");
         render();
       };
 
@@ -1520,20 +1928,20 @@
               '</div>' +
               '<h3 style="margin:0 0 6px 0; font-size:15px; color:#FFF;">' + t.subject + '</h3>' +
               '<p style="margin:0 0 8px 0; font-size:12px; color:#CBD5E1; line-height:1.45;">' + t.summary + '</p>' +
-              '<div style="background:#071024; border:1px solid var(--border); border-radius:10px; padding:9px; margin-bottom:8px; font-size:11.5px; color:#E2E8F0; line-height:1.45;">' +
+              '<div style="background:#0A1628; border:1px solid var(--border); border-radius:10px; padding:9px; margin-bottom:8px; font-size:11.5px; color:#E2E8F0; line-height:1.45;">' +
                 '<div style="color:#34D399; font-weight:800; margin-bottom:3px;">🧭 PASSO A PASSO DO ZERO:</div>' +
                 t.passoAPasso +
               '</div>' +
               '<div style="background:rgba(245,184,46,0.1); border:1px solid rgba(245,184,46,0.35); border-radius:10px; padding:9px; margin-bottom:8px; font-size:11.5px; color:#FEF08A; line-height:1.45; white-space:pre-line;">' +
-                '<div style="color:#F5B82E; font-weight:800; margin-bottom:3px;">🧠 MACETES & MNEMÔNICOS:</div>' +
+                '<div style="color:#F5B82E; font-weight:800; margin-bottom:3px;">🧠 MACETES &amp; MNEMÔNICOS:</div>' +
                 t.macetes +
               '</div>' +
               '<div style="background:rgba(239,68,68,0.12); border:1px solid rgba(239,68,68,0.35); border-radius:10px; padding:9px; margin-bottom:9px; font-size:11.5px; color:#FECACA; line-height:1.45;">' +
-                '<div style="color:#FCA5A5; font-weight:800; margin-bottom:3px;">⚠️ RADAR PEGADINHA CEBRASPE:</div>' +
+                '<div style="color:#FCA5A5; font-weight:800; margin-bottom:3px;">⚠️ RADAR PEGADINHA DE BANCA:</div>' +
                 t.pegadinha +
               '</div>' +
-              '<button class="' + (isRead ? 'btn-dark' : 'btn-gold') + '" onclick="toggleTeoriaRead(\'' + t.id + '\')" style="width:100%;">' +
-                (isRead ? '✔ Matéria Concluída (Desmarcar)' : 'Marcar Matéria como Estudada') +
+              '<button class="' + (isRead ? 'btn-dark' : 'btn-gold') + '" onclick="toggleTeoriaRead(\'' + t.id + '\', \'' + t.subject + '\')" style="width:100%;">' +
+                (isRead ? '✔ Matéria Concluída (Desmarcar)' : 'Marcar Matéria como Estudada (+30 XP)') +
               '</button>' +
             '</div>';
         }
@@ -1552,14 +1960,21 @@
       }
 
       // =========================================================================
-      // 7. MENU MAIS & SUB-MÓDULOS COMPLETOS
+      // 13. SIMULADOS (OFICIAL CEBRASPE OU MISTO MULTI-BANCAS)
       // =========================================================================
-      window.startSimulado = function (count) {
-        var qs = [];
-        for (var i = 0; i < count; i++) {
-          qs.push(QBANK_DATA[i % QBANK_DATA.length]);
+      window.startSimulado = function (mode, count) {
+        var pool = [];
+        for (var i = 0; i < QBANK_DATA.length; i++) {
+          if (mode === "cebraspe" && QBANK_DATA[i].banca !== "CEBRASPE") continue;
+          pool.push(QBANK_DATA[i]);
         }
-        state.simSession = { count: count, items: qs, answers: {}, finished: false };
+        if (pool.length === 0) pool = QBANK_DATA.slice();
+        var qs = [];
+        for (var j = 0; j < count; j++) {
+          qs.push(pool[j % pool.length]);
+        }
+        state.simSession = { mode: mode, count: count, items: qs, answers: {}, finished: false };
+        trackAutoProgress("sim:start");
         saveState();
         render();
       };
@@ -1574,16 +1989,23 @@
       window.finishSimulado = function () {
         if (!state.simSession) return;
         state.simSession.finished = true;
-        var c = 0, e = 0;
+        var c = 0, e = 0, net = 0;
         for (var i = 0; i < state.simSession.items.length; i++) {
+          var item = state.simSession.items[i];
           var a = state.simSession.answers[i];
           if (!a || a === "B") continue;
-          if (a === state.simSession.items[i].answer) c++;
-          else e++;
+          if (a === item.answer) {
+            c++;
+            net++;
+          } else {
+            e++;
+            if (item.type === "CE") net--;
+          }
         }
-        state.simHistory.unshift({ count: state.simSession.count, certas: c, erradas: e, net: c - e });
+        state.simHistory.unshift({ mode: state.simSession.mode, count: state.simSession.count, certas: c, erradas: e, net: net });
+        state.xp = (state.xp || 0) + 100;
         saveState();
-        toast("Simulado corrigido!");
+        toast("🎯 Simulado corrigido! +100 XP");
         render();
       };
 
@@ -1599,40 +2021,65 @@
           var html =
             '<div class="stack">' +
               '<div style="display:flex; justify-content:space-between; align-items:center;">' +
-                '<button class="btn-dark" onclick="closeSimulado()">← Sair do Simulado</button>' +
-                '<span class="badge-gold">Simulado ' + sim.count + ' Itens</span>' +
+                '<button class="btn-dark" onclick="closeSimulado()">← Sair</button>' +
+                '<span class="badge-gold">' + (sim.mode === 'cebraspe' ? 'Oficial Cebraspe' : 'Misto Multi-Bancas') + ' • ' + sim.count + ' Itens</span>' +
               '</div>';
 
           if (sim.finished) {
-            var c = 0, e = 0, b = 0;
+            var c = 0, e = 0, b = 0, net = 0;
             for (var i = 0; i < sim.items.length; i++) {
               var ans = sim.answers[i];
+              var it = sim.items[i];
               if (!ans || ans === "B") b++;
-              else if (ans === sim.items[i].answer) c++;
-              else e++;
+              else if (ans === it.answer) { c++; net++; }
+              else { e++; if (it.type === "CE") net--; }
             }
             html +=
               '<div class="card-gold" style="text-align:center;">' +
-                '<div style="font-size:12px; color:#F5B82E; font-weight:800;">RESULTADO LÍQUIDO CEBRASPE</div>' +
-                '<div style="font-size:28px; font-weight:900; color:#FFF; margin:6px 0;">' + (c - e) + ' pts</div>' +
-                '<div style="font-size:12px; color:#CBD5E1;">Certas: ' + c + ' • Erradas: ' + e + ' • Em Branco: ' + b + '</div>' +
+                '<div style="font-size:11.5px; color:#F5B82E; font-weight:800;">DESEMPENHO NO SIMULADO</div>' +
+                '<div style="font-size:26px; font-weight:900; color:#FFF; margin:5px 0;">' + net + ' pts</div>' +
+                '<div style="font-size:11.5px; color:#CBD5E1;">Certas: ' + c + ' • Erradas: ' + e + ' • Em Branco: ' + b + '</div>' +
               '</div>';
           }
 
           for (var j = 0; j < sim.items.length; j++) {
             var q = sim.items[j];
             var u = sim.answers[j];
-            html +=
-              '<div class="card">' +
-                '<div style="font-size:10.5px; color:#F5B82E; font-weight:800; margin-bottom:4px;">Item ' + (j + 1) + ' • ' + q.subject + '</div>' +
-                '<div style="font-size:12px; color:#FFF; line-height:1.45; margin-bottom:8px;">' + q.text + '</div>' +
+            var optsHtml = "";
+            if (q.type === "CE") {
+              optsHtml =
                 '<div class="grid-3">' +
                   '<button class="btn-dark" onclick="answerSimItem(' + j + ',\'C\')" style="' + (u === 'C' ? 'border-color:#F5B82E; color:#F5B82E;' : '') + '">Certo</button>' +
                   '<button class="btn-dark" onclick="answerSimItem(' + j + ',\'E\')" style="' + (u === 'E' ? 'border-color:#F5B82E; color:#F5B82E;' : '') + '">Errado</button>' +
                   '<button class="btn-dark" onclick="answerSimItem(' + j + ',\'B\')" style="' + (u === 'B' ? 'border-color:#94A3B8;' : '') + '">Branco</button>' +
+                '</div>';
+            } else {
+              var letters = ["A", "B", "C", "D", "E"];
+              optsHtml = '<div class="stack" style="gap:5px;">';
+              for (var o = 0; o < q.options.length; o++) {
+                var l = letters[o];
+                var cls = "opt-card";
+                if (sim.finished) {
+                  if (l === q.answer) cls += " correct";
+                  else if (l === u) cls += " wrong";
+                } else if (l === u) {
+                  cls += " selected";
+                }
+                optsHtml += '<button class="' + cls + '" onclick="answerSimItem(' + j + ',\'' + l + '\')"><span>' + q.options[o] + '</span></button>';
+              }
+              optsHtml += '</div>';
+            }
+
+            html +=
+              '<div class="card">' +
+                '<div style="display:flex; justify-content:space-between; font-size:10.5px; color:#F5B82E; font-weight:800; margin-bottom:4px;">' +
+                  '<span>Item ' + (j + 1) + ' • ' + q.banca + '</span>' +
+                  '<span style="color:#94A3B8;">' + q.subject + '</span>' +
                 '</div>' +
+                '<div style="font-size:12px; color:#FFF; line-height:1.45; margin-bottom:8px;">' + q.text + '</div>' +
+                optsHtml +
                 (sim.finished
-                  ? '<div style="margin-top:8px; font-size:11px; color:#34D399;">Gabarito: ' + (q.answer === 'C' ? 'CERTO' : 'ERRADO') + ' — ' + q.explanation + '</div>'
+                  ? '<div style="margin-top:8px; font-size:11px; color:#34D399;">Gabarito: ' + (q.type === 'CE' ? (q.answer === 'C' ? 'CERTO' : 'ERRADO') : 'Letra ' + q.answer) + ' — ' + q.explanation + '</div>'
                   : '') +
               '</div>';
           }
@@ -1648,15 +2095,65 @@
           '<div class="stack">' +
             '<button class="btn-dark" onclick="openMais(null)" style="align-self:flex-start;">← Voltar ao Menu</button>' +
             '<div class="card-gold">' +
-              '<span class="badge-gold">Banca Cebraspe • 1 Errada Anula 1 Certa</span>' +
-              '<h2 style="margin:6px 0 4px 0; font-size:16px; color:#FFF;">Simulados Completos Cronometrados</h2>' +
-              '<p style="margin:0 0 10px 0; font-size:11.5px; color:#CBD5E1;">Escolha o tamanho da bateria para treinar sua nota líquida:</p>' +
-              '<div class="stack">' +
-                '<button class="btn-gold" onclick="startSimulado(15)" style="width:100%;">▶ Simulado Sprint (15 Questões)</button>' +
-                '<button class="btn-dark" onclick="startSimulado(30)" style="width:100%; border-color:rgba(245,184,46,0.5); color:#F5B82E;">▶ Simulado Meio-Edital (30 Questões)</button>' +
-                '<button class="btn-dark" onclick="startSimulado(45)" style="width:100%;">▶ Simulado Completo (45 Questões)</button>' +
+              '<span class="badge-gold">Modo 1 • Padrão Oficial PRF</span>' +
+              '<h2 style="margin:6px 0 4px 0; font-size:15.5px; color:#FFF;">Simulado Oficial CEBRASPE (Certo/Errado)</h2>' +
+              '<p style="margin:0 0 10px 0; font-size:11.5px; color:#CBD5E1;">1 errada anula 1 certa. Ideal para treinar gestão de risco.</p>' +
+              '<div class="grid-2">' +
+                '<button class="btn-gold" onclick="startSimulado(\'cebraspe\', 10)">▶ Sprint (10 Itens)</button>' +
+                '<button class="btn-dark" onclick="startSimulado(\'cebraspe\', 20)" style="border-color:rgba(245,184,46,0.5); color:#F5B82E;">▶ Completo (20 Itens)</button>' +
               '</div>' +
             '</div>' +
+            '<div class="card">' +
+              '<span class="badge-blue">Modo 2 • Treino Versátil</span>' +
+              '<h2 style="margin:6px 0 4px 0; font-size:15.5px; color:#FFF;">Simulado Misto Multi-Bancas (CE + A-E)</h2>' +
+              '<p style="margin:0 0 10px 0; font-size:11.5px; color:#CBD5E1;">Mistura questões de Cebraspe, FGV, FCC, Vunesp e IBFC/AOCP.</p>' +
+              '<div class="grid-2">' +
+                '<button class="btn-gold" onclick="startSimulado(\'misto\', 10)">▶ Misto (10 Itens)</button>' +
+                '<button class="btn-dark" onclick="startSimulado(\'misto\', 20)" style="border-color:rgba(56,189,248,0.5); color:#7DD3FC;">▶ Maratona (20 Itens)</button>' +
+              '</div>' +
+            '</div>' +
+          '</div>'
+        );
+      }
+
+      // =========================================================================
+      // 14. ESTATÍSTICAS POR BANCA E MATÉRIA + DEMAIS MÓDULOS DO MENU MAIS
+      // =========================================================================
+      function renderStats() {
+        var bancas = ["CEBRASPE", "FGV", "FCC", "VUNESP", "IBFC/AOCP"];
+        var bRows = "";
+        for (var i = 0; i < bancas.length; i++) {
+          var bn = bancas[i];
+          var tot = 0, ok = 0;
+          for (var j = 0; j < QBANK_DATA.length; j++) {
+            var q = QBANK_DATA[j];
+            if (q.banca !== bn) continue;
+            var ans = state.qAnswers[q.id];
+            if (ans && ans !== "B") {
+              tot++;
+              if (ans === q.answer) ok++;
+            }
+          }
+          var pct = tot > 0 ? Math.round((ok / tot) * 100) : 0;
+          bRows +=
+            '<div style="background:#0A1628; border:1px solid var(--border); border-radius:10px; padding:9px;">' +
+              '<div style="display:flex; justify-content:space-between; font-size:11.5px; margin-bottom:4px;">' +
+                '<strong style="color:#FFF;">' + bn + '</strong>' +
+                '<span style="color:#F5B82E; font-weight:800;">' + ok + '/' + tot + ' (' + pct + '%)</span>' +
+              '</div>' +
+              '<div style="width:100%; height:6px; background:#132238; border-radius:99px; overflow:hidden;">' +
+                '<div style="width:' + pct + '%; height:100%; background:linear-gradient(90deg,#F5B82E,#10B981);"></div>' +
+              '</div>' +
+            '</div>';
+        }
+        return (
+          '<div class="stack">' +
+            '<button class="btn-dark" onclick="openMais(null)" style="align-self:flex-start;">← Voltar ao Menu</button>' +
+            '<div class="card-gold">' +
+              '<h2 style="margin:0 0 3px 0; font-size:16px; color:#FFF;">📈 Estatísticas por Banca Examinadora</h2>' +
+              '<p style="margin:0; font-size:11.5px; color:#CBD5E1;">Acompanhe seu percentual de acertos em cada banca.</p>' +
+            '</div>' +
+            '<div class="stack">' + bRows + '</div>' +
           '</div>'
         );
       }
@@ -1679,11 +2176,11 @@
           "Semana 6: Física Aplicada (Cinemática e Torricelli) + Legislação Especial (Drogas e Abuso)",
           "Semana 7: Informática (Redes e Segurança) + Ética (Decreto 1.171) + Redação 01",
           "Semana 8: Geopolítica + Língua Estrangeira + Revisão Geral Bloco I",
-          "Semana 9: Revisão Intensiva Bloco II (Lei Seca CTB) + Simulado 30 itens",
+          "Semana 9: Revisão Intensiva Bloco II (Lei Seca CTB) + Simulado 20 itens",
           "Semana 10: Revisão Intensiva Bloco III (Direitos Humanos e Legislação Penal)",
           "Semana 11: Oficina de Redação (2 discursivas cronometradas) + Caderno de Erros",
-          "Semana 12: Simulado Completo + Simulação Física TAF PRF",
-          "Semana 13 (Reta Final): Revisão Turbo de Macetes & Pegadinhas Cebraspe"
+          "Semana 12: Simulado Misto Multi-Bancas + Simulação Física TAF PRF",
+          "Semana 13 (Reta Final): Revisão Turbo de Macetes & Pegadinhas"
         ];
         var html =
           '<div class="stack">' +
@@ -1705,18 +2202,14 @@
         return html;
       }
 
-      window.savePlannerNotes = function (val) {
-        state.plannerNotes = val;
-        saveState();
-      };
-
+      window.savePlannerNotes = function (val) { state.plannerNotes = val; saveState(); };
       window.addNewErrorNote = function () {
         var inp = document.getElementById("new-error-inp");
         if (!inp || !inp.value.trim()) return;
         state.cadernoErros.unshift({ subject: "Anotação PRF", note: inp.value.trim() });
         inp.value = "";
         saveState();
-        toast("Anotado no Caderno de Erros!");
+        toast("📓 Anotado no Caderno de Erros!");
         render();
       };
 
@@ -1724,7 +2217,7 @@
         var errs = "";
         for (var i = 0; i < state.cadernoErros.length; i++) {
           errs +=
-            '<div style="background:#071024; border:1px solid var(--border); border-radius:10px; padding:8px; font-size:11.5px; color:#E2E8F0;">' +
+            '<div style="background:#0A1628; border:1px solid var(--border); border-radius:10px; padding:8px; font-size:11.5px; color:#E2E8F0;">' +
               '<strong style="color:#F5B82E;">' + state.cadernoErros[i].subject + ':</strong> ' + state.cadernoErros[i].note +
             '</div>';
         }
@@ -1736,7 +2229,7 @@
               '<textarea rows="3" onchange="savePlannerNotes(this.value)" class="input-dark" style="font-size:12px;">' + state.plannerNotes + '</textarea>' +
             '</div>' +
             '<div class="card">' +
-              '<h3 style="margin:0 0 6px 0; font-size:15px; color:#F5B82E;">📓 Caderno de Erros & Bizus</h3>' +
+              '<h3 style="margin:0 0 6px 0; font-size:15px; color:#F5B82E;">📓 Caderno de Erros &amp; Pegadinhas</h3>' +
               '<div style="display:flex; gap:6px; margin-bottom:8px;">' +
                 '<input id="new-error-inp" class="input-dark" placeholder="Digite uma pegadinha que você errou..." />' +
                 '<button class="btn-gold" onclick="addNewErrorNote()">+</button>' +
@@ -1752,7 +2245,7 @@
           '<div class="stack">' +
             '<button class="btn-dark" onclick="openMais(null)" style="align-self:flex-start;">← Voltar ao Menu</button>' +
             '<div class="card-gold">' +
-              '<h2 style="margin:0 0 3px 0; font-size:16px; color:#FFF;">🧠 Central de Macetes & Pegadinhas</h2>' +
+              '<h2 style="margin:0 0 3px 0; font-size:16px; color:#FFF;">🧠 Central de Macetes &amp; Pegadinhas</h2>' +
               '<p style="margin:0; font-size:11.5px; color:#CBD5E1;">Revisão relâmpago das 13 matérias para véspera de prova.</p>' +
             '</div>';
         for (var i = 0; i < TEORIA_DATA.length; i++) {
@@ -1783,9 +2276,9 @@
           '<div class="stack">' +
             '<button class="btn-dark" onclick="openMais(null)" style="align-self:flex-start;">← Voltar ao Menu</button>' +
             '<div class="card-gold">' +
-              '<span class="badge-gold">Discursiva Cebraspe • 20,00 Pontos • Até 30 Linhas</span>' +
+              '<span class="badge-gold">Discursiva PRF • 20,00 Pontos • Até 30 Linhas</span>' +
               '<h2 style="margin:6px 0 4px 0; font-size:16px; color:#FFF;">✍️ Esqueleto Coringa Nota Máxima</h2>' +
-              '<div style="font-size:11.5px; color:#E2E8F0; line-height:1.5; background:#071024; padding:10px; border-radius:10px; border:1px solid var(--border);">' +
+              '<div style="font-size:11.5px; color:#E2E8F0; line-height:1.5; background:#0A1628; padding:10px; border-radius:10px; border:1px solid var(--border);">' +
                 '<strong>1º Parágrafo (Introdução - 6 linhas):</strong> Contextualização constitucional (Art. 144 CF/88) + apresentação clara da tese e dos 2 eixos.<br><br>' +
                 '<strong>2º Parágrafo (Desenvolvimento 1 - 9 linhas):</strong> <em>"Em primeira análise, observa-se que..."</em> + fundamentação legal/estatística.<br><br>' +
                 '<strong>3º Parágrafo (Desenvolvimento 2 - 9 linhas):</strong> <em>"Outrossim, destaca-se o papel..."</em> + aprofundamento operacional da PRF.<br><br>' +
@@ -1809,7 +2302,7 @@
         var html =
           '<div class="stack">' +
             '<button class="btn-dark" onclick="openMais(null)" style="align-self:flex-start;">← Voltar ao Menu</button>' +
-            '<div class="card-gold"><h2 style="margin:0; font-size:16px; color:#FFF;">⚖️ Lei Seca Esquematizada (CTB & CF/88)</h2></div>';
+            '<div class="card-gold"><h2 style="margin:0; font-size:16px; color:#FFF;">⚖️ Lei Seca Esquematizada (CTB &amp; CF/88)</h2></div>';
         for (var i = 0; i < LEI_SECA_ARTIGOS.length; i++) {
           var a = LEI_SECA_ARTIGOS[i];
           var read = state.leiSecaRead.indexOf(a.id) > -1;
@@ -1826,18 +2319,8 @@
         return html;
       }
 
-      window.flipFlashcard = function () {
-        state.fcFlipped = !state.fcFlipped;
-        saveState();
-        render();
-      };
-
-      window.nextFlashcard = function () {
-        state.fcIndex = (state.fcIndex + 1) % FLASHCARDS_DATA.length;
-        state.fcFlipped = false;
-        saveState();
-        render();
-      };
+      window.flipFlashcard = function () { state.fcFlipped = !state.fcFlipped; saveState(); render(); };
+      window.nextFlashcard = function () { state.fcIndex = (state.fcIndex + 1) % FLASHCARDS_DATA.length; state.fcFlipped = false; saveState(); render(); };
 
       function renderFlashcards() {
         var fc = FLASHCARDS_DATA[state.fcIndex % FLASHCARDS_DATA.length];
@@ -1886,11 +2369,11 @@
                 '<h2 style="margin:0 0 6px 0; font-size:16px; color:#FFF;">🎖️ Guia Primeiro Passo PRF</h2>' +
                 '<div style="font-size:12px; color:#E2E8F0; line-height:1.55;">' +
                   '• <strong>Cargo:</strong> Policial Rodoviário Federal (Nível Superior em qualquer área + CNH categoria B ou superior).<br><br>' +
-                  '• <strong>Estrutura da Prova Objetiva (120 itens Cebraspe):</strong><br>' +
+                  '• <strong>Estrutura da Prova Objetiva (120 itens):</strong><br>' +
                   '  - Bloco I: 55 questões (Português, RLM, Informática, Física, Ética, Geopolítica e Inglês/Espanhol).<br>' +
                   '  - Bloco II: 30 questões (Legislação de Trânsito - CTB + CONTRAN).<br>' +
                   '  - Bloco III: 35 questões (Administrativo, Constitucional, Penal, Processo Penal, Legislação Especial e Direitos Humanos).<br><br>' +
-                  '• <strong>Regra de Ouro Cebraspe:</strong> 1 questão errada anula 1 questão certa. Deixar em branco vale 0.' +
+                  '• <strong>Pontuação Cebraspe:</strong> 1 item errado anula 1 certo; em branco vale 0.' +
                 '</div>' +
               '</div>' +
             '</div>'
@@ -1902,8 +2385,8 @@
             '<div class="card-gold">' +
               '<h2 style="margin:0 0 6px 0; font-size:16px; color:#FFF;">🎓 Guia do Tecnólogo PRF</h2>' +
               '<div style="font-size:12px; color:#E2E8F0; line-height:1.55;">' +
-                '• <strong>Tecnólogo é aceito na PRF?</strong> SIM! Cursos superiores de tecnologia reconhecidos pelo MEC são plenamente aceitos para o cargo de Policial Rodoviário Federal.<br><br>' +
-                '• <strong>Quando preciso apresentar o diploma?</strong> Apenas na POSSE (Súmula 266 do STJ), após todas as etapas (prova objetiva, discursiva, TAF, avaliação psicológica, médica, investigação social e Curso de Formação).' +
+                '• <strong>Tecnólogo é aceito na PRF?</strong> SIM! Cursos superiores de tecnologia reconhecidos pelo MEC são aceitos.<br><br>' +
+                '• <strong>Quando apresentar o diploma?</strong> Apenas na POSSE (Súmula 266 do STJ), após todas as etapas e o Curso de Formação.' +
               '</div>' +
             '</div>' +
           '</div>'
@@ -1935,6 +2418,7 @@
 
       function renderMais() {
         if (state.maisView === "simulados") return renderSimulados();
+        if (state.maisView === "stats") return renderStats();
         if (state.maisView === "cronograma") return renderCronograma();
         if (state.maisView === "planner") return renderPlanner();
         if (state.maisView === "macetes") return renderMacetes();
@@ -1945,10 +2429,10 @@
         if (state.maisView === "primeiro-passo") return renderGuias("primeiro-passo");
         if (state.maisView === "tecnologo") return renderGuias("tecnologo");
         if (state.maisView === "raiox") return renderRaiox();
-        if (state.maisView === "revisoes") return renderFlashcards();
 
         var items = [
-          { id: "simulados", icon: "🎯", title: "Simulados Completos Cebraspe", sub: "15, 30 ou 45 questões cronometradas" },
+          { id: "simulados", icon: "🎯", title: "Simulados (Cebraspe & Multi-Bancas)", sub: "Treine Certo/Errado ou Múltipla Escolha A-E" },
+          { id: "stats", icon: "📈", title: "Estatísticas por Banca Examinadora", sub: "Cebraspe, FGV, FCC, Vunesp e IBFC/AOCP" },
           { id: "cronograma", icon: "📅", title: "Cronograma PRF 90 Dias", sub: "Plano semanal de 13 semanas" },
           { id: "raiox", icon: "📡", title: "Raio X do Edital PRF", sub: "Peso estatístico de cada disciplina" },
           { id: "planner", icon: "📓", title: "Planner & Caderno de Erros", sub: "Ciclo semanal e anotações de pegadinhas" },
@@ -1964,8 +2448,8 @@
         var list =
           '<div class="stack">' +
             '<div class="card-gold">' +
-              '<h2 style="margin:0 0 3px 0; font-size:16px; color:#FFF;">Todos os Recursos Exclusivos</h2>' +
-              '<p style="margin:0; font-size:11.5px; color:#CBD5E1;">Plano Premium + Método Gafanhoto desbloqueados</p>' +
+              '<h2 style="margin:0 0 3px 0; font-size:16px; color:#FFF;">Todos os Módulos Exclusivos</h2>' +
+              '<p style="margin:0; font-size:11.5px; color:#CBD5E1;">Plano Premium + Multi-Bancas + Método Gafanhoto</p>' +
             '</div>';
         for (var i = 0; i < items.length; i++) {
           var it = items[i];
@@ -1981,12 +2465,105 @@
               '<span style="color:#F5B82E; font-weight:900;">→</span>' +
             '</button>';
         }
-        list += '</div>';
+        list +=
+          '<button class="btn-dark" onclick="resetSafeCache()" style="width:100%; margin-top:4px; color:#94A3B8; font-size:11px;">🛠️ Reparar Navegação / Cache Seguro</button>' +
+        '</div>';
         return list;
       }
 
       // =========================================================================
-      // 8. RENDER PRINCIPAL SEGURO
+      // 15. TUTOR IA HÍBRIDO (BUSCA SEMÂNTICA OFFLINE + GEMINI API ONLINE)
+      // =========================================================================
+      function renderIaChat() {
+        var box = document.getElementById("ia-chat-box");
+        if (!box) return;
+        var html = "";
+        for (var i = 0; i < state.iaMessages.length; i++) {
+          var m = state.iaMessages[i];
+          var isUser = m.role === "user";
+          html +=
+            '<div style="align-self:' + (isUser ? 'flex-end' : 'flex-start') + '; max-width:88%; background:' + (isUser ? '#F5B82E' : '#132238') + '; color:' + (isUser ? '#0A1628' : '#F8FAFC') + '; border:1px solid var(--border); border-radius:12px; padding:9px 11px; font-size:11.5px; line-height:1.45; white-space:pre-line;">' +
+              m.text +
+            '</div>';
+        }
+        box.innerHTML = html;
+        box.scrollTop = box.scrollHeight;
+        var keyInp = document.getElementById("ia-api-key");
+        if (keyInp && state.iaApiKey) keyInp.value = state.iaApiKey;
+      }
+
+      window.saveIaKey = function () {
+        var inp = document.getElementById("ia-api-key");
+        if (!inp) return;
+        state.iaApiKey = inp.value.trim();
+        saveState();
+        toast("🔑 Chave Gemini salva!");
+      };
+
+      window.askIaQuick = function (q) {
+        var inp = document.getElementById("ia-input");
+        if (inp) inp.value = q;
+        sendIaQuestion();
+      };
+
+      function offlineAiSearch(query) {
+        var qLower = query.toLowerCase();
+        for (var i = 0; i < IA_OFFLINE_KB.length; i++) {
+          var item = IA_OFFLINE_KB[i];
+          for (var k = 0; k < item.keys.length; k++) {
+            if (qLower.indexOf(item.keys[k]) > -1) return item.ans;
+          }
+        }
+        for (var j = 0; j < TEORIA_DATA.length; j++) {
+          var t = TEORIA_DATA[j];
+          if (qLower.indexOf(t.subject.toLowerCase().split(" ")[0]) > -1) {
+            return "📚 **" + t.subject + ":**\n" + t.summary + "\n\n🧠 **Macete:** " + t.macetes;
+          }
+        }
+        return "🤖 **Resposta Offline PRF:**\nPara esse tema, recomendo revisar a ficha correspondente na aba **Teoria** e treinar questões filtrando por **CEBRASPE** e **FGV** na aba **Questões**.\n\n💡 *Dica:* Se estiver conectado e quiser respostas abertas ilimitadas, insira uma chave gratuita da API do Google Gemini em ⚙️ logo abaixo.";
+      }
+
+      window.sendIaQuestion = function () {
+        var inp = document.getElementById("ia-input");
+        if (!inp || !inp.value.trim()) return;
+        var q = inp.value.trim();
+        inp.value = "";
+        state.iaMessages.push({ role: "user", text: q });
+        renderIaChat();
+
+        if (state.iaApiKey && navigator.onLine) {
+          state.iaMessages.push({ role: "bot", text: "⏳ Consultando Gemini Online..." });
+          renderIaChat();
+          fetch("https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=" + encodeURIComponent(state.iaApiKey), {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              contents: [{ parts: [{ text: "Você é um professor especialista no concurso da Polícia Rodoviária Federal (PRF) e nas bancas Cebraspe, FGV, FCC e Vunesp. Responda de forma objetiva e didática em português: " + q }] }]
+            })
+          })
+            .then(function (r) { return r.json(); })
+            .then(function (data) {
+              state.iaMessages.pop();
+              var txt = (data && data.candidates && data.candidates[0] && data.candidates[0].content && data.candidates[0].content.parts && data.candidates[0].content.parts[0].text) || offlineAiSearch(q);
+              state.iaMessages.push({ role: "bot", text: txt });
+              saveState();
+              renderIaChat();
+            })
+            .catch(function () {
+              state.iaMessages.pop();
+              state.iaMessages.push({ role: "bot", text: offlineAiSearch(q) });
+              saveState();
+              renderIaChat();
+            });
+        } else {
+          state.iaMessages.push({ role: "bot", text: offlineAiSearch(q) });
+          saveState();
+          renderIaChat();
+        }
+      };
+
+      // =========================================================================
+      // 16. RENDER PRINCIPAL SEGURO
       // =========================================================================
       function render() {
         try {
@@ -2011,15 +2588,14 @@
           var m = document.getElementById("main-content");
           if (m) {
             m.innerHTML =
-              '<div class="card" style="border-color:#EF4444; color:#FFF; font-size:12px;">' +
-                '<strong>Recuperando estado do app...</strong><br><br>' +
-                '<button class="btn-gold" onclick="localStorage.clear(); location.reload();">Reiniciar App</button>' +
+              '<div class="card" style="border-color:#F5B82E; color:#FFF; font-size:12px;">' +
+                '<strong>Atualizando interface...</strong><br><br>' +
+                '<button class="btn-gold" onclick="resetSafeCache()">Continuar Estudos</button>' +
               '</div>';
           }
         }
       }
 
-      // Inicializa imediatamente sem depender de window.onload
       if (state.selectedPhase && !isPhaseUnlocked(state.selectedPhase)) {
         state.selectedPhase = getCurrentStep().phase;
       }
