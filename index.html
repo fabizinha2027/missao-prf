@@ -2524,43 +2524,55 @@
       }
 
       window.sendIaQuestion = function () {
-        var inp = document.getElementById("ia-input");
-        if (!inp || !inp.value.trim()) return;
-        var q = inp.value.trim();
-        inp.value = "";
-        state.iaMessages.push({ role: "user", text: q });
-        renderIaChat();
+  var inp = document.getElementById("ia-input");
+  if (!inp || !inp.value.trim()) return;
+  var q = inp.value.trim();
+  inp.value = "";
 
-        if (state.iaApiKey && navigator.onLine) {
-          state.iaMessages.push({ role: "bot", text: "⏳ Consultando Gemini Online..." });
-          renderIaChat();
-          fetch("https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=" + encodeURIComponent(state.iaApiKey), {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({
-              contents: [{ parts: [{ text: "Você é um professor especialista no concurso da Polícia Rodoviária Federal (PRF) e nas bancas Cebraspe, FGV, FCC e Vunesp. Responda de forma objetiva e didática em português: " + q }] }]
-            })
-          })
-            .then(function (r) { return r.json(); })
-            .then(function (data) {
-              state.iaMessages.pop();
-              var txt = (data && data.candidates && data.candidates[0] && data.candidates[0].content && data.candidates[0].content.parts && data.candidates[0].content.parts[0].text) || offlineAiSearch(q);
-              state.iaMessages.push({ role: "bot", text: txt });
-              saveState();
-              renderIaChat();
-            })
-            .catch(function () {
-              state.iaMessages.pop();
-              state.iaMessages.push({ role: "bot", text: offlineAiSearch(q) });
-              saveState();
-              renderIaChat();
-            });
+  var keyInp = document.getElementById("ia-api-key");
+  var apiKey = (state.iaApiKey || (keyInp ? keyInp.value : "")).trim();
+  if (apiKey && !state.iaApiKey) {
+    state.iaApiKey = apiKey;
+    saveState();
+  }
+
+  state.iaMessages.push({ role: "user", text: q });
+  renderIaChat();
+
+  if (apiKey) {
+    state.iaMessages.push({ role: "bot", text: "⏳ Consultando Tutor IA PRF..." });
+    renderIaChat();
+    fetch("https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=" + encodeURIComponent(apiKey), {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        contents: [{ parts: [{ text: "Você é um professor especialista em concursos da Polícia Rodoviária Federal (PRF), banca Cebraspe. Responda de forma objetiva, didática, com base legal e dicas de pegadinhas de prova para: " + q }] }]
+      })
+    })
+      .then(function (r) { return r.json(); })
+      .then(function (data) {
+        state.iaMessages.pop();
+        if (data && data.error) {
+          state.iaMessages.push({ role: "bot", text: "⚠️ Erro da API Google: " + data.error.message });
         } else {
-          state.iaMessages.push({ role: "bot", text: offlineAiSearch(q) });
-          saveState();
-          renderIaChat();
+          var txt = (data && data.candidates && data.candidates[0] && data.candidates[0].content && data.candidates[0].content.parts && data.candidates[0].content.parts[0].text) || offlineAiSearch(q);
+          state.iaMessages.push({ role: "bot", text: txt });
         }
-      };
+        saveState();
+        renderIaChat();
+      })
+      .catch(function (err) {
+        state.iaMessages.pop();
+        state.iaMessages.push({ role: "bot", text: "⚠️ Sem conexão com a API (" + (err && err.message ? err.message : "falha de rede") + ").\n\n" + offlineAiSearch(q) });
+        saveState();
+        renderIaChat();
+      });
+  } else {
+    state.iaMessages.push({ role: "bot", text: offlineAiSearch(q) });
+    saveState();
+    renderIaChat();
+  }
+};
 
       // =========================================================================
       // 16. RENDER PRINCIPAL SEGURO
