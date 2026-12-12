@@ -2548,6 +2548,7 @@
       body: JSON.stringify({
         contents: [{ parts: [{ text: "Você é um professor especialista em concursos da Polícia Rodoviária Federal (PRF), banca Cebraspe. Responda de forma objetiva, didática, com base legal e dicas de pegadinhas de prova para: " + q }] }]
       })
+        })
     })
       .then(function (r) { return r.json(); })
       .then(function (data) {
@@ -2557,6 +2558,7 @@
         } else {
           var txt = (data && data.candidates && data.candidates[0] && data.candidates[0].content && data.candidates[0].content.parts && data.candidates[0].content.parts[0].text) || offlineAiSearch(q);
           state.iaMessages.push({ role: "bot", text: txt });
+          falarTexto(txt);
         }
         saveState();
         renderIaChat();
@@ -2572,6 +2574,35 @@
     saveState();
     renderIaChat();
   }
+};
+      var iaVozAtiva = true, iaRec = null;
+
+window.toggleVoz = function () {
+  iaVozAtiva = !iaVozAtiva;
+  if (!iaVozAtiva && window.speechSynthesis) window.speechSynthesis.cancel();
+  toast(iaVozAtiva ? "🔊 Voz ativada" : "🔇 Voz desativada");
+};
+
+window.falarTexto = function (txt) {
+  if (!iaVozAtiva || !window.speechSynthesis || !txt) return;
+  window.speechSynthesis.cancel();
+  var limpo = txt.replace(/[*#_`>]/g, "").replace(/\n+/g, ". ");
+  var u = new SpeechSynthesisUtterance(limpo);
+  u.lang = "pt-BR";
+  window.speechSynthesis.speak(u);
+};
+
+window.ouvirPergunta = function () {
+  var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!SR) { toast("Use o microfone do teclado do iPhone"); return; }
+  iaRec = new SR();
+  iaRec.lang = "pt-BR";
+  toast("🎙️ Pode falar...");
+  iaRec.onresult = function (e) {
+    var inp = document.getElementById("ia-input");
+    if (inp) { inp.value = e.results[0][0].transcript; sendIaQuestion(); }
+  };
+  iaRec.start();
 };
 
       // =========================================================================
