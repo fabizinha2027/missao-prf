@@ -313,11 +313,12 @@
         <button class="pill" onclick="askIaQuick('Negação do Se então MANÉ')">Negação MANÉ</button>
         <button class="pill" onclick="askIaQuick('Competência da PRF Art 144')">Art. 144 PRF</button>
       </div>
-      <div style="display:flex; gap:6px;">
-        <input id="ia-input" class="input-dark" placeholder="Pergunte qualquer tema do edital PRF..." onkeydown="if(event.key==='Enter') sendIaQuestion()" />
-        <button class="btn-gold" onclick="sendIaQuestion()">Enviar</button>
-      </div>
-      <details style="margin-top:8px; font-size:11px; color:#94A3B8;">
+              <div style="display:flex; gap:6px;">
+          <input id="ia-input" class="input-dark" type="text" placeholder="Pergunte qualquer tema do edital PRF..." onkeydown="if(event.key==='Enter')sendIaQuestion()" />
+          <button type="button" onclick="ouvirPergunta()" class="btn-dark">🎤</button>
+          <button type="button" onclick="toggleVoz()" class="btn-dark">🔊</button>
+          <button class="btn-gold" onclick="sendIaQuestion()">Enviar</button>
+        </div> <details style="margin-top:8px; font-size:11px; color:#94A3B8;">
         <summary style="cursor:pointer; color:#F5B82E; font-weight:700;">⚙️ Configurar Chave API Gemini Online (Opcional)</summary>
         <div style="display:flex; gap:6px; margin-top:6px;">
           <input id="ia-api-key" type="password" class="input-dark" placeholder="Cole sua Gemini API Key..." />
