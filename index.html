@@ -1,198 +1,604 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-<title>Missão PRF PRO — 30 Questões & Tutor Voz IA</title>
-<meta name="apple-mobile-web-app-capable" content="yes" />
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-<meta name="theme-color" content="#0A1628" />
-<style>
-:root{--bg0:#050C18;--bg1:#0A1628;--bg2:#132238;--bg3:#182C49;--bd:#233D63;--gd:#F5B82E;--gdl:#FFD66B;--gdd:#D49B1A;--tx:#F8FAFC;--mt:#94A3B8;--gr:#10B981;--rd:#EF4444}
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{margin:0;background:var(--bg0);color:var(--tx);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;display:flex;justify-content:center;min-height:100vh}
-.app{width:100%;max-width:480px;background:var(--bg1);min-height:100vh;display:flex;flex-direction:column;padding-bottom:76px}
-.top{position:sticky;top:0;z-index:20;background:rgba(10,22,40,.97);border-bottom:1px solid var(--bd);padding:11px 14px;display:flex;justify-content:space-between;align-items:center}
-.bdg{background:linear-gradient(135deg,var(--gd),var(--gdd));color:#0A1628;font-weight:900;font-size:13px;padding:7px 9px;border-radius:10px}
-.gps{background:linear-gradient(90deg,#132238,#1B3152);border-bottom:1px solid var(--bd);padding:8px 14px;display:flex;justify-content:space-between;align-items:center;font-size:12px;gap:8px}
-.gpst{color:var(--gdl);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.main{padding:14px;flex:1;display:flex;flex-direction:column;gap:12px}
-.card{background:var(--bg2);border:1px solid var(--bd);border-radius:14px;padding:14px}
-.cardg{background:linear-gradient(180deg,#162844,#0F1D33);border:1px solid rgba(245,184,46,.5);border-radius:16px;padding:14px}
-.btng{background:linear-gradient(135deg,var(--gd),var(--gdd));color:#0A1628;border:0;border-radius:10px;padding:10px 14px;font-weight:800;font-size:13px;cursor:pointer}
-.btnd{background:var(--bg3);color:var(--tx);border:1px solid var(--bd);border-radius:10px;padding:9px 12px;font-weight:700;font-size:13px;cursor:pointer}
-.btngr{background:var(--gr);color:#052e16;border:0;border-radius:10px;padding:10px 14px;font-weight:800;font-size:13px;cursor:pointer}
-.btnrd{background:var(--rd);color:#fff;border:0;border-radius:10px;padding:10px 14px;font-weight:800;font-size:13px;cursor:pointer}
-.inp{background:#091322;color:var(--tx);border:1px solid var(--bd);border-radius:10px;padding:10px 12px;font-size:14px;width:100%;outline:none}
-.row{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
-.row::-webkit-scrollbar{display:none}
-.pill{background:var(--bg3);color:var(--mt);border:1px solid var(--bd);border-radius:999px;padding:6px 12px;font-size:12px;font-weight:700;white-space:nowrap;cursor:pointer}
-.pill.on{background:var(--gd);color:#0A1628;border-color:var(--gd)}
-.pw{background:#091322;border-radius:999px;height:9px;overflow:hidden;border:1px solid var(--bd);margin-top:8px}
-.pf{background:linear-gradient(90deg,var(--gd),var(--gr));height:100%;transition:width .3s}
-.lk{opacity:.55}
-.nav{position:fixed;bottom:0;width:100%;max-width:480px;background:rgba(10,22,40,.98);border-top:1px solid var(--bd);display:grid;grid-template-columns:repeat(5,1fr);padding:6px 4px 10px;z-index:25}
-.nb{background:none;border:0;color:var(--mt);display:flex;flex-direction:column;align-items:center;gap:2px;font-size:10px;font-weight:700;cursor:pointer}
-.nb.on{color:var(--gd)}
-.mod{position:fixed;inset:0;background:rgba(5,12,24,.9);z-index:50;display:none;justify-content:center;align-items:center;padding:12px}
-.mod.on{display:flex}
-.chat{display:flex;flex-direction:column;gap:8px;max-height:44vh;min-height:180px;overflow-y:auto;margin:8px 0}
-.mu{align-self:flex-end;background:var(--gd);color:#0A1628;font-weight:700;padding:9px 12px;border-radius:14px 14px 4px 14px;max-width:85%;font-size:13px;white-space:pre-wrap}
-.mb{align-self:flex-start;background:#0D1A2F;border:1px solid var(--bd);padding:10px 12px;border-radius:14px 14px 14px 4px;max-width:92%;font-size:13px;line-height:1.45;white-space:pre-wrap}
-.tst{position:fixed;top:64px;left:50%;transform:translateX(-50%);background:#1E293B;color:var(--gdl);border:1px solid var(--gd);padding:8px 15px;border-radius:999px;font-size:12px;font-weight:700;z-index:90;display:none}
-.mic{border-color:var(--rd)!important;background:rgba(239,68,68,.25)!important}
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Missão PRF" />
+  <meta name="theme-color" content="#071024" />
+  <title>Missão PRF Premium • Método Gafanhoto</title>
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='40' fill='%23071024'/%3E%3Cpath d='M90 24L142 46V88C142 122 120 148 90 158C60 148 38 122 38 88V46L90 24Z' fill='%23F5B82E'/%3E%3Ctext x='90' y='103' font-family='Arial,sans-serif' font-weight='900' font-size='34' fill='%23071024' text-anchor='middle'%3EPRF%3C/text%3E%3C/svg%3E" />
+  <style>
+    :root {
+      --bg-outer: #040914; --bg-navy: #071024; --bg-card: #0E1C3A; --bg-card-alt: #152850;
+      --border: #1E3A6E; --gold: #F5B82E; --gold-light: #FFD66B; --gold-soft: rgba(245,184,46,0.14);
+      --text: #F8FAFC; --text-muted: #94A3B8; --green: #10B981; --green-soft: rgba(16,185,129,0.15);
+      --red: #EF4444; --red-soft: rgba(239,68,68,0.15);
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      margin: 0; padding: 0; background: var(--bg-outer); color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      overscroll-behavior-y: none;
+    }
+    .app-shell {
+      max-width: 520px; margin: 0 auto; min-height: 100vh; background: var(--bg-navy);
+      padding-bottom: 92px; position: relative; box-shadow: 0 0 40px rgba(0,0,0,0.65);
+    }
+    .topbar {
+      position: sticky; top: 0; z-index: 40; background: rgba(7,16,36,0.96);
+      backdrop-filter: blur(10px); border-bottom: 1px solid var(--border);
+      padding: calc(env(safe-area-inset-top, 10px) + 8px) 14px 10px;
+    }
+    .topbar-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .brand { display: flex; align-items: center; gap: 9px; }
+    .badge-prf {
+      background: linear-gradient(135deg, var(--gold), #D9920B); color: #071024;
+      font-weight: 900; font-size: 13px; padding: 7px 9px; border-radius: 10px;
+    }
+    .brand-title { font-weight: 800; font-size: 15px; line-height: 1.1; }
+    .brand-sub { font-size: 11px; color: var(--gold-light); margin-top: 2px; }
+    .top-actions { display: flex; align-items: center; gap: 6px; }
+    .icon-btn {
+      background: var(--bg-card); border: 1px solid var(--border); color: var(--text);
+      border-radius: 10px; padding: 7px 10px; font-size: 12px; font-weight: 700; cursor: pointer;
+    }
+    .gold-btn {
+      background: linear-gradient(135deg, var(--gold), #E09F14); color: #071024;
+      border: none; border-radius: 10px; padding: 8px 11px; font-size: 12px; font-weight: 800; cursor: pointer;
+    }
+    .gps-bar {
+      margin-top: 9px; background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: 10px; padding: 7px 10px; display: flex; align-items: center;
+      justify-content: space-between; gap: 8px; font-size: 11.5px;
+    }
+    .gps-text { color: var(--gold-light); font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .gps-go {
+      background: var(--gold-soft); color: var(--gold); border: 1px solid rgba(245,184,46,0.4);
+      border-radius: 7px; padding: 4px 8px; font-size: 11px; font-weight: 800; cursor: pointer; flex-shrink: 0;
+    }
+    .offline-pill {
+      display: inline-flex; align-items: center; font-size: 10px; font-weight: 800;
+      padding: 2px 7px; border-radius: 99px; background: var(--green-soft);
+      color: var(--green); border: 1px solid rgba(16,185,129,0.35);
+    }
+    .content { padding: 14px; }
+    .card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 16px; padding: 14px; margin-bottom: 13px; }
+    .card-highlight { background: linear-gradient(145deg, #112347, #0B1730); border: 1px solid rgba(245,184,46,0.45); }
+    .section-title {
+      font-size: 12px; font-weight: 800; letter-spacing: 0.6px; text-transform: uppercase;
+      color: var(--gold); margin: 0 0 10px; display: flex; align-items: center; justify-content: space-between;
+    }
+    .cta-big {
+      width: 100%; padding: 13px 14px; background: linear-gradient(135deg, var(--gold), #E2A012);
+      color: #071024; font-weight: 900; font-size: 14px; border: none; border-radius: 12px; cursor: pointer;
+    }
+    .save-step-btn {
+      width: 100%; margin-top: 10px; padding: 11px 12px; background: var(--green-soft);
+      color: var(--green); border: 1px solid rgba(16,185,129,0.45); border-radius: 11px;
+      font-weight: 800; font-size: 13px; cursor: pointer;
+    }
+    .stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .stat-box { background: var(--bg-navy); border: 1px solid var(--border); border-radius: 12px; padding: 10px 6px; text-align: center; }
+    .stat-val { font-size: 19px; font-weight: 900; color: var(--gold); }
+    .stat-lbl { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
+    .modules-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 9px; }
+    .mod-btn { background: var(--bg-card); border: 1px solid var(--border); border-radius: 14px; padding: 12px; text-align: left; color: var(--text); cursor: pointer; }
+    .mod-ico { font-size: 20px; margin-bottom: 6px; display: block; }
+    .mod-name { font-weight: 800; font-size: 13px; color: var(--gold-light); }
+    .mod-desc { font-size: 11px; color: var(--text-muted); margin-top: 3px; }
+    .pill-row { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 10px; scrollbar-width: none; }
+    .pill-row::-webkit-scrollbar { display: none; }
+    .pill {
+      background: var(--bg-card); border: 1px solid var(--border); color: var(--text-muted);
+      padding: 7px 12px; border-radius: 999px; font-size: 12px; font-weight: 700; white-space: nowrap; cursor: pointer;
+    }
+    .pill.active { background: var(--gold); color: #071024; border-color: var(--gold); font-weight: 800; }
+    .step-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 14px; padding: 13px; margin-bottom: 10px; }
+    .step-card.current { border: 1.5px solid var(--gold); background: #102145; }
+    .step-card.locked { opacity: 0.58; }
+    .step-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+    .step-tag { font-size: 10.5px; font-weight: 800; padding: 3px 8px; border-radius: 99px; background: var(--gold-soft); color: var(--gold); }
+    .task-item { display: flex; align-items: flex-start; gap: 9px; padding: 8px 0; border-bottom: 1px solid rgba(30,58,110,0.5); font-size: 13px; cursor: pointer; }
+    .task-item:last-child { border-bottom: none; }
+    .chk {
+      width: 20px; height: 20px; border-radius: 6px; flex-shrink: 0; border: 2px solid var(--gold);
+      display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 900; margin-top: 1px;
+    }
+    .chk.done { background: var(--green); border-color: var(--green); color: #fff; }
+    .q-badge {
+      display: inline-block; font-size: 10.5px; font-weight: 800; padding: 3px 8px;
+      border-radius: 6px; margin-right: 5px; margin-bottom: 8px; background: var(--bg-card-alt);
+      color: var(--gold-light); border: 1px solid var(--border);
+    }
+    .q-enunc { font-size: 14px; line-height: 1.52; color: var(--text); margin: 6px 0 12px; }
+    .opt-btn {
+      width: 100%; text-align: left; padding: 11px 12px; margin-bottom: 8px; background: var(--bg-navy);
+      border: 1px solid var(--border); border-radius: 11px; color: var(--text); font-size: 13px; line-height: 1.4; cursor: pointer;
+    }
+    .opt-btn.correct { background: var(--green-soft); border-color: var(--green); color: #A7F3D0; font-weight: 700; }
+    .opt-btn.wrong { background: var(--red-soft); border-color: var(--red); color: #FECACA; }
+    .ce-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin-top: 8px; }
+    .gabarito-box {
+      margin-top: 12px; padding: 12px; border-radius: 12px; background: rgba(15,23,42,0.9);
+      border-left: 4px solid var(--gold); font-size: 13px; line-height: 1.5;
+    }
+    .bottom-nav {
+      position: fixed; bottom: 0; left: 50%; transform: translateX(-50%); width: 100%; max-width: 520px; z-index: 50;
+      background: rgba(7,16,36,0.98); border-top: 1px solid var(--border); display: grid;
+      grid-template-columns: repeat(5, 1fr); padding: 6px 4px calc(env(safe-area-inset-bottom, 6px) + 6px);
+    }
+    .nav-item {
+      background: none; border: none; color: var(--text-muted); display: flex; flex-direction: column;
+      align-items: center; gap: 3px; font-size: 10.5px; font-weight: 700; cursor: pointer; padding: 4px 0;
+    }
+    .nav-item.active { color: var(--gold); }
+    .nav-ico { font-size: 18px; }
+    .input-dark, .textarea-dark {
+      width: 100%; background: var(--bg-navy); border: 1px solid var(--border); color: var(--text);
+      border-radius: 10px; padding: 10px 12px; font-size: 13.5px; font-family: inherit;
+    }
+    .toast {
+      position: fixed; top: 76px; left: 50%; transform: translateX(-50%); background: #10B981;
+      color: #042F2E; font-weight: 800; font-size: 12.5px; padding: 9px 16px; border-radius: 999px;
+      z-index: 99; box-shadow: 0 6px 20px rgba(0,0,0,0.45); display: none;
+    }
+    .modal-bg { position: fixed; inset: 0; background: rgba(2,6,18,0.82); z-index: 80; display: none; align-items: flex-end; justify-content: center; }
+    .modal-box {
+      width: 100%; max-width: 520px; max-height: 85vh; overflow-y: auto; background: var(--bg-card);
+      border-top: 2px solid var(--gold); border-radius: 20px 20px 0 0; padding: 18px 16px 28px;
+    }
+  </style>
 </head>
 <body>
-<div class="app">
-  <header class="top">
-    <div style="display:flex;align-items:center;gap:9px">
-      <div class="bdg">PRF</div>
-      <div>
-        <div style="font-weight:800;font-size:15px">MISSÃO PRF <span style="background:rgba(245,184,46,.18);color:var(--gd);font-size:10px;padding:2px 6px;border-radius:6px">PRO</span></div>
-        <div style="font-size:11px;color:var(--mt)">● 30 Questões • Multi-Bancas • Voz IA</div>
+<div id="toast" class="toast"></div>
+<div class="app-shell">
+  <header class="topbar">
+    <div class="topbar-row">
+      <div class="brand">
+        <div class="badge-prf">PRF</div>
+        <div>
+          <div class="brand-title">Missão PRF <span id="offlineBadge" class="offline-pill">● Offline Pronto</span></div>
+          <div class="brand-sub" id="saveTimestamp">Método Gafanhoto • Progresso Salvo</div>
+        </div>
+      </div>
+      <div class="top-actions">
+        <button class="icon-btn" onclick="openModal('reminderModal')">🔔</button>
+        <button class="icon-btn" onclick="openModal('tutorModal')">🤖 IA</button>
+        <button class="gold-btn" onclick="logStudySession()">+30m</button>
       </div>
     </div>
-    <div style="display:flex;gap:6px">
-      <button class="btnd" onclick="openM('iam')">🤖 IA</button>
-      <button class="btng" onclick="goCur()">+ Estudo</button>
+    <div class="gps-bar">
+      <div class="gps-text" id="gpsBanner">📍 Fase 1 • Passo 1.1: Guia Primeiro Passo</div>
+      <button class="gps-go" onclick="goToSavedStep()">Ir para passo →</button>
     </div>
   </header>
-  <div class="gps">
-    <div class="gpst" id="gps">📍 Iniciando...</div>
-    <button class="btnd" style="padding:4px 10px;font-size:11px" onclick="goCur()">Ir →</button>
-  </div>
-  <main class="main" id="mc"></main>
-  <nav class="nav">
-    <button class="nb on" data-t="ini" onclick="setT('ini')"><span style="font-size:18px">🏠</span>Início</button>
-    <button class="nb" data-t="dz" onclick="setT('dz')"><span style="font-size:18px">🧭</span>Do Zero</button>
-    <button class="nb" data-t="qst" onclick="setT('qst')"><span style="font-size:18px">🎯</span>Questões</button>
-    <button class="nb" data-t="teo" onclick="setT('teo')"><span style="font-size:18px">📚</span>Teoria</button>
-    <button class="nb" data-t="pln" onclick="setT('pln')"><span style="font-size:18px">📅</span>Plano</button>
+  <main class="content" id="mainView"></main>
+  <nav class="bottom-nav">
+    <button class="nav-item active" data-tab="inicio" onclick="switchTab('inicio')"><span class="nav-ico">🏠</span>Início</button>
+    <button class="nav-item" data-tab="dozero" onclick="switchTab('dozero')"><span class="nav-ico">🧭</span>Do Zero</button>
+    <button class="nav-item" data-tab="questoes" onclick="switchTab('questoes')"><span class="nav-ico">✅</span>Questões</button>
+    <button class="nav-item" data-tab="teoria" onclick="switchTab('teoria')"><span class="nav-ico">📚</span>Teoria</button>
+    <button class="nav-item" data-tab="mais" onclick="switchTab('mais')"><span class="nav-ico">☰</span>Mais</button>
   </nav>
 </div>
-<div id="tst" class="tst"></div>
-<div id="iam" class="mod">
-  <div class="cardg" style="width:100%;max-width:450px">
-    <div style="display:flex;justify-content:space-between;align-items:center">
-      <div>
-        <strong style="color:var(--gd);font-size:14px">🤖 TUTOR IA PRF (VOZ + OFFLINE)</strong>
-        <div style="font-size:11px;color:var(--mt)">Toque no 🎤 para falar ou digite</div>
-      </div>
-      <button class="btnd" onclick="closeM('iam')">✕</button>
+
+<div class="modal-bg" id="reminderModal" onclick="if(event.target===this)closeModal('reminderModal')">
+  <div class="modal-box">
+    <div class="section-title"><span>💾 Salvar Passo & Lembrete</span><button class="icon-btn" onclick="closeModal('reminderModal')">✕</button></div>
+    <div class="card" style="background:var(--bg-navy)">
+      <div style="font-size:12px;color:var(--gold)">PASSO ATUAL GRAVADO:</div>
+      <div id="modalCurrentStepText" style="font-weight:800;font-size:14px;margin:4px 0 10px"></div>
+      <button class="save-step-btn" onclick="forceSaveCurrentStep()">💾 Confirmar & Salvar Passo Agora</button>
     </div>
-    <div id="cbox" class="chat"></div>
-    <div class="row" style="margin-bottom:8px">
-      <button class="pill" onclick="qIa('Art 37 LIMPE')">Art 37 LIMPE</button>
-      <button class="pill" onclick="qIa('Casa Art 5 XI')">Casa Art 5 XI</button>
-      <button class="pill" onclick="qIa('Velocidades CTB')">Velocidades CTB</button>
-      <button class="pill" onclick="qIa('Negação MANÉ')">Negação MANÉ</button>
-      <button class="pill" onclick="qIa('PRF Art 144')">PRF Art 144</button>
+    <label style="font-size:12px;font-weight:700;color:var(--gold-light)">Horário diário de estudo:</label>
+    <div style="display:flex;gap:8px;margin-top:6px">
+      <input type="time" id="studyTimeInput" class="input-dark" value="19:00" />
+      <button class="gold-btn" onclick="saveStudyReminder()">Salvar Horário</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-bg" id="tutorModal" onclick="if(event.target===this)closeModal('tutorModal')">
+  <div class="modal-box">
+    <div class="section-title"><span>🤖 Tutor IA PRF (Offline + Voz)</span><button class="icon-btn" onclick="closeModal('tutorModal')">✕</button></div>
+    <div id="aiChatBox" style="background:var(--bg-navy);border:1px solid var(--border);border-radius:12px;padding:10px;max-height:220px;overflow-y:auto;font-size:13px;margin-bottom:10px">
+      <div style="color:var(--gold-light)"><b>Tutor PRF:</b> Olá! Pergunte qualquer dúvida sobre CTB, Constitucional, Administrativo, Penal ou macetes de banca.</div>
     </div>
     <div style="display:flex;gap:6px">
-      <input id="iain" class="inp" placeholder="Pergunte ou toque no 🎤..." onkeydown="if(event.key==='Enter')sendIa()" />
-      <button id="micb" class="btnd" onclick="ouvir()">🎤</button>
-      <button id="vozb" class="btnd" onclick="togVoz()">🔊</button>
-      <button class="btng" onclick="sendIa()">Enviar</button>
+      <button class="icon-btn" onclick="startVoiceTutor()">🎙️</button>
+      <input type="text" id="aiPromptInput" class="input-dark" placeholder="Ex: Velocidade rodovia pista simples..." onkeydown="if(event.key==='Enter')askTutor()" />
+      <button class="gold-btn" onclick="askTutor()">Enviar</button>
     </div>
-    <details style="margin-top:8px;font-size:11px;color:var(--mt)">
-      <summary style="cursor:pointer;color:var(--gd);font-weight:700">⚙️ Chave API Gemini Online (Opcional)</summary>
-      <div style="display:flex;gap:6px;margin-top:6px">
-        <input id="iakey" type="password" class="inp" placeholder="Cole sua API Key (AIza...)" />
-        <button class="btnd" onclick="saveKey()">Salvar</button>
-      </div>
-    </details>
   </div>
 </div>
 <script>
-var STEPS=[
-{id:"1.1",p:1,t:"Guia Primeiro Passo & Edital PRF",d:"Estrutura dos 3 Blocos, peso do CTB (Bloco II) e fator de correção Cebraspe.",tip:"No Cebraspe, 1 errada anula 1 certa. Em branco vale 0."},
-{id:"1.2",p:1,t:"CTB: Sistema Nacional de Trânsito",d:"Competências da PRF (Art. 20 CTB), CONTRAN, CETRAN e normas gerais.",tip:"PRF atua nas rodovias e estradas federais; não autua estacionamento urbano municipal."},
-{id:"1.3",p:1,t:"CTB: Velocidades & Sinalização",d:"Velocidades máximas sem sinalização (Art. 61 CTB) e hierarquia das ordens.",tip:"Ordem do agente prevalece sobre semáforo e placas."},
-{id:"2.1",p:2,t:"CTB: Infrações & Art. 162",d:"Dirigir sem CNH (Art. 162, I) vs categoria diferente (Art. 162, III).",tip:"Categoria diferente (Art. 162, III): Gravíssima (2x) + Retenção do veículo."},
-{id:"2.2",p:2,t:"CTB: Crimes de Trânsito (Arts. 302-312)",d:"Embriaguez (Art. 306), homicídio culposo e omissão de socorro.",tip:"Art. 306: >= 0,34 mg/L no etilômetro ou sinais notórios."},
-{id:"2.3",p:2,t:"Constitucional: Direitos Fundamentais (Art. 5º)",d:"Inviolabilidade domiciliar (Art. 5º, XI), prisões e remédios.",tip:"Mandado judicial só de dia (5h às 21h). Flagrante, desastre e socorro: qualquer hora."},
-{id:"3.1",p:3,t:"Constitucional: Art. 144 & Art. 37",d:"Atribuições da PRF (patrulhamento ostensivo das rodovias federais) e LIMPE.",tip:"PRF não exerce polícia judiciária da União (função da PF)."},
-{id:"3.2",p:3,t:"RLM & Português Cebraspe",d:"Negação do Se...Então (MANÉ), equivalências (NEYMAR) e reescritura.",tip:"Negação de P -> Q: Mantém P E Nega Q."},
-{id:"3.3",p:3,t:"Simulado Multi-Bancas & Caderno de Erros",d:"Bateria mista Cebraspe, FGV, FCC e Vunesp + revisão de erros.",tip:"Refaça todas as questões do Caderno de Erros."}
+const STORAGE_KEY = 'missao_prf_state_v4';
+function setCookie(n, v, d) {
+  try {
+    const dt = new Date(); dt.setTime(dt.getTime() + d * 86400000);
+    document.cookie = n + "=" + encodeURIComponent(v) + ";expires=" + dt.toUTCString() + ";path=/;SameSite=Lax";
+  } catch (e) {}
+}
+function getCookie(n) {
+  try {
+    const v = document.cookie.match('(^|;)\\s*' + n + '\\s*=\\s*([^;]+)');
+    return v ? decodeURIComponent(v.pop()) : null;
+  } catch (e) { return null; }
+}
+
+const DEFAULT_STATE = {
+  tab: 'inicio', savedStepId: '1.1', freeMode: false, completedTasks: {},
+  minutesStudied: 60, xp: 120, answered: {}, wrongIds: [],
+  bancaStats: { CEBRASPE:{c:0,t:0}, FGV:{c:0,t:0}, FCC:{c:0,t:0}, VUNESP:{c:0,t:0}, 'IBFC/AOCP':{c:0,t:0} },
+  filterBanca: 'TODAS', filterMateria: 'TODAS', qIndex: 0,
+  simActive: false, simQuestions: [], simAnswers: {}, simFinished: false,
+  essayTopic: 0, essayDraft: '', flashIdx: 0, flashFlipped: false,
+  studyTime: '19:00', lastSavedAt: 'Agora'
+};
+
+let state = (() => {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY) || getCookie(STORAGE_KEY);
+    if (raw) return Object.assign({}, DEFAULT_STATE, JSON.parse(raw));
+  } catch (e) {}
+  return Object.assign({}, DEFAULT_STATE);
+})();
+
+function persistState(showMsg) {
+  state.lastSavedAt = new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+  const s = JSON.stringify(state);
+  try { localStorage.setItem(STORAGE_KEY, s); } catch (e) {}
+  setCookie(STORAGE_KEY, s, 365);
+  updateHeaderGPS();
+  if (showMsg) showToast('💾 Passo ' + state.savedStepId + ' salvo às ' + state.lastSavedAt + '!');
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.style.display = 'block';
+  clearTimeout(window._tt); window._tt = setTimeout(() => { t.style.display = 'none'; }, 2500);
+}
+
+const STEPS_DATA = [
+  { id:'1.1', fase:'Fase 1 • Fundação', title:'Guia Primeiro Passo & Regras', materia:'CTB', tasks:['Ler o Resumo Estratégico do Edital PRF','Resolver 3 questões diagnósticas na aba Questões','Salvar seu passo atual no botão verde'] },
+  { id:'1.2', fase:'Fase 1 • Fundação', title:'SNT & Competências da PRF (Art. 20)', materia:'CTB', tasks:['Estudar ficha teórica do Art. 20 CTB','Diferenciar PRF, DNIT, DER e DETRAN','Responder 5 questões de SNT'] },
+  { id:'1.3', fase:'Fase 1 • Fundação', title:'Normas de Circulação e Velocidades', materia:'CTB', tasks:['Revisar regras de ultrapassagem e preferência','Memorizar velocidades máximas e mínimas (Arts. 61/62)','Fazer bateria de questões de Circulação'] },
+  { id:'2.1', fase:'Fase 2 • Trânsito Pesado', title:'Sinalização & Resoluções CONTRAN', materia:'CONTRAN', tasks:['Estudar hierarquia: Agente > Semáforo > Placas','Revisar Resoluções CONTRAN 996, 886 e 432','Praticar questões de Sinalização'] },
+  { id:'2.2', fase:'Fase 2 • Trânsito Pesado', title:'Habilitação (CNH) e Categorias', materia:'CTB', tasks:['Memorizar prazos de renovação (10, 5 e 3 anos)','Diferenciar categorias A, B, C, D e E + toxicológico','Resolver questões de Habilitação'] },
+  { id:'2.3', fase:'Fase 2 • Trânsito Pesado', title:'Infrações, Penalidades e Medidas Adm.', materia:'CTB', tasks:['Separar Penalidades (Art. 256) de Medidas Adm. (Art. 269)','Estudar Suspensão vs Cassação da CNH','Treinar pegadinhas Cebraspe e FGV'] },
+  { id:'3.1', fase:'Fase 3 • Direito & Crimes', title:'Crimes de Trânsito (Arts. 302 a 312-B)', materia:'CTB', tasks:['Estudar embriaguez (Art. 306) e racha (Art. 308)','Revisar fuga do local (Art. 305) e velocidade (Art. 311)','Resolver questões de Crimes de Trânsito'] },
+  { id:'3.2', fase:'Fase 3 • Direito & Crimes', title:'Constitucional: Art. 5º e Art. 144', materia:'Constitucional', tasks:['Dominar remédios constitucionais e busca pessoal','Estudar Segurança Pública e PRF (Art. 144, § 2º)','Praticar questões de Constitucional'] },
+  { id:'3.3', fase:'Fase 3 • Direito & Crimes', title:'Administrativo: LIMPE e Atos', materia:'Administrativo', tasks:['Revisar Art. 37 CF (LIMPE e acumulação)','Diferenciar Anulação (ex tunc) de Revogação (ex nunc)','Fazer bateria de Administrativo'] },
+  { id:'4.1', fase:'Fase 4 • Núcleo Básico', title:'Português: Sintaxe, Crase e Conectivos', materia:'Português', tasks:['Revisar conjunções (porquanto/portanto/conquanto)','Praticar concordância verbal e crase','Resolver questões FGV e Cebraspe'] },
+  { id:'4.2', fase:'Fase 4 • Núcleo Básico', title:'Raciocínio Lógico & Matemática PRF', materia:'RLM', tasks:['Dominar negação do Se...Então (MANÉ)','Praticar conjuntos, porcentagem e combinatória','Fazer treino cronometrado de RLM'] },
+  { id:'4.3', fase:'Fase 4 • Núcleo Básico', title:'Informática & Segurança', materia:'Informática', tasks:['Diferenciar Vírus, Worm, Trojan e Ransomware','Revisar redes, cloud e protocolos','Resolver questões de Informática'] },
+  { id:'5.1', fase:'Fase 5 • Específicas', title:'Física Aplicada à Perícia', materia:'Física', tasks:['Revisar MRU, MRUV e frenagem (v²/2a)','Estudar Leis de Newton, impulso e colisões','Resolver questões de Física PRF'] },
+  { id:'5.2', fase:'Fase 5 • Específicas', title:'Direito Penal & Processo Penal', materia:'Penal', tasks:['Estudar excludentes de ilicitude (Art. 23 CP)','Revisar Inquérito Policial e Prisão em Flagrante','Fazer bateria de Penal e Processo Penal'] },
+  { id:'5.3', fase:'Fase 5 • Específicas', title:'Legislação Especial & Direitos Humanos', materia:'Legislação', tasks:['Estudar Lei de Abuso de Autoridade (13.869/19)','Revisar Lei de Drogas e Estatuto do Desarmamento','Resolver questões de Legislação'] },
+  { id:'6.1', fase:'Fase 6 • Reta Final', title:'Ética Pública & Geopolítica', materia:'Ética/Geo', tasks:['Revisar Decreto 1.171/94 (Comissão aplica só censura)','Estudar rodovias federais e fronteiras','Fazer questões de Ética e Geopolítica'] },
+  { id:'6.2', fase:'Fase 6 • Reta Final', title:'Oficina de Redação Dissertativa', materia:'Redação', tasks:['Montar esqueleto de 30 linhas','Escrever 1 redação completa sobre segurança viária','Revisar conectivos e coesão'] },
+  { id:'6.3', fase:'Fase 6 • Reta Final', title:'Simulado Geral & Revisão Final', materia:'Simulado', tasks:['Realizar 1 Simulado Completo na aba Mais','Revisar questões erradas','Checar índices do TAF PRF'] }
 ];
-var TEORIA=[
-{s:"CTB — Velocidades Máximas (Art. 61)",r:"Sem sinalização:\n• Urbanas: Trânsito Rápido 80 | Arterial 60 | Coletora 40 | Local 30 km/h.\n• Rodovia Pista Dupla: 110 km/h (leves/motos) e 90 km/h (demais).\n• Rodovia Pista Simples: 100 km/h (leves/motos) e 90 km/h (demais).\n• Estrada: 60 km/h.",tr:"Velocidade mínima nunca pode ser inferior à metade (50%) da máxima."},
-{s:"CTB — Art. 162 (Habilitação)",r:"• Inc. I (Sem CNH): Gravíssima 3x + Retenção.\n• Inc. II (Cassada/Suspensa): Gravíssima 3x + Retenção + Recolhimento.\n• Inc. III (Categoria diferente): Gravíssima 2x + Retenção.\n• Inc. V (Vencida > 30 dias): Gravíssima 1x + Retenção + Recolhimento.",tr:"Sem CNH ou categoria diferente só é CRIME (Art. 309) se gerar perigo de dano!"},
-{s:"Inviolabilidade Domiciliar (Art. 5º, XI)",r:"Sem consentimento do morador:\n• Qualquer hora (dia/noite): Flagrante delito, desastre ou prestar socorro.\n• Somente de dia (5h às 21h): Determinação judicial.",tr:"CPI, Delegado e MP NÃO expedem mandado de busca domiciliar."},
-{s:"Artigo 37 CF — Princípios LIMPE",r:"• Legalidade: fazer só o que a lei autoriza.\n• Impessoalidade: vedada promoção pessoal.\n• Moralidade: ética e probidade.\n• Publicidade: transparência.\n• Eficiência: rendimento e presteza (EC 19/98).",tr:"Eficiência entrou pela EC 19/1998."},
-{s:"Negação Lógica — Regra do MANÉ",r:"• Negação de (Se P, então Q): Mantém P E Nega Q.\n• Equivalências de (P -> Q): Contrapositiva (~Q -> ~P) ou NEYMAR (~P ou Q).",tr:"Nunca negue um Se...então usando outro Se...então!"},
-{s:"CTB — Crimes de Trânsito & Embriaguez",r:"• Art. 306 (Embriaguez): >= 0,34 mg/L no etilômetro ou >= 6 dg/L no sangue ou sinais notórios. Pena: detenção 6m a 3a + multa + suspensão.\n• Art. 303 (Lesão corporal culposa sob influência de álcool): Reclusão de 2 a 5 anos (não cabe fiança pelo delegado).",tr:"Recusa ao bafômetro (Art. 165-A) é infração gravíssima (10x = R$ 2.934,70), mas por si só não configura o crime do Art. 306."},
-{s:"Português Cebraspe — Crase & Reescritura",r:"• Crase proibida: antes de verbo, palavra masculina, artigo indefinido (uma), pronomes pessoais/tratamento (exceto senhora, senhorita, dona) e entre palavras repetidas (dia a dia).\n• Crase facultativa: antes de pronome possessivo feminino singular, nome próprio feminino e após 'até'.",tr:"Substituição de 'onde' só é correta para lugar físico fixo (equivalente a 'em que')."}
+
+const QUESTIONS_DB = [
+  { id:1, banca:'CEBRASPE', materia:'CTB', type:'CE', enunc:'Em rodovia de pista simples fora de área urbana, sem sinalização de velocidade, o limite máximo para automóveis e camionetas é de 100 km/h.', ans:'C', exp:'CORRETO. Art. 61, § 1º, II, "a" do CTB: 100 km/h em pista simples e 110 km/h em pista dupla para automóveis, camionetas e motocicletas.' },
+  { id:2, banca:'CEBRASPE', materia:'CTB', type:'CE', enunc:'A velocidade mínima nas vias terrestres abertas à circulação não poderá ser inferior à metade da velocidade máxima estabelecida, respeitadas as condições operacionais.', ans:'C', exp:'CORRETO. Literalidade do Art. 62 do CTB.' },
+  { id:3, banca:'CEBRASPE', materia:'CTB', type:'CE', enunc:'Compete à PRF, nas rodovias e estradas federais, aplicar e arrecadar multas por infrações de trânsito e efetuar a remoção de veículos abandonados ou acidentados.', ans:'C', exp:'CORRETO. Art. 20, incisos III e IV do CTB.' },
+  { id:4, banca:'CEBRASPE', materia:'CTB', type:'CE', enunc:'A retenção do veículo consiste na transferência para depósito fixado pelo órgão de trânsito, enquanto a remoção permite liberação imediata no local.', ans:'E', exp:'ERRADO. Conceitos invertidos: Retenção (Art. 270) = imobilização no local; Remoção (Art. 271) = deslocamento para o depósito.' },
+  { id:5, banca:'CEBRASPE', materia:'CTB', type:'CE', enunc:'O crime de racha (Art. 308 CTB) exige dano efetivo a terceiro para sua consumação.', ans:'E', exp:'ERRADO. O Art. 308 é crime de PERIGO CONCRETO, dispensando dano efetivo.' },
+  { id:6, banca:'CEBRASPE', materia:'CTB', type:'CE', enunc:'Afastar-se o condutor do local do acidente para fugir à responsabilidade penal ou civil constitui crime previsto no Art. 305 do CTB, julgado constitucional pelo STF.', ans:'C', exp:'CORRETO. STF (RE 971.959) declarou constitucional o Art. 305 do CTB.' },
+  { id:7, banca:'CEBRASPE', materia:'CTB', type:'CE', enunc:'Trafegar em velocidade incompatível perto de escolas ou hospitais configura crime de trânsito mesmo sem gerar perigo de dano.', ans:'E', exp:'ERRADO. O Art. 311 exige expressamente o elemento normativo "gerando perigo de dano".' },
+  { id:8, banca:'FGV', materia:'CTB', type:'MC', enunc:'(Estilo FGV) Condutor registra 0,25 mg/L no etilômetro sem sinais de alteração psicomotora. Qual a consequência jurídica?', opts:['A) Crime do Art. 306 e infração gravíssima.','B) Apenas infração administrativa gravíssima (multa 10x + suspensão 12 meses).','C) Fato atípico e sem multa.','D) Crime de menor potencial ofensivo.','E) Cassação imediata da CNH.'], ans:1, exp:'GABARITO B. Infração adm. (Art. 165) >= 0,05 mg/L. Crime (Art. 306) exige >= 0,34 mg/L ou sinais de alteração.' },
+  { id:9, banca:'FCC', materia:'CTB', type:'MC', enunc:'(Estilo FCC) Sobre a validade do exame de aptidão física e mental para renovação da CNH:', opts:['A) 10 anos para condutores com menos de 50 anos.','B) 5 anos para idade igual ou superior a 70 anos.','C) 3 anos para idade entre 50 e 69 anos.','D) 10 anos para qualquer idade.','E) 2 anos para maiores de 65 anos.'], ans:0, exp:'GABARITO A. Art. 147, § 2º CTB: 10 anos (<50 anos), 5 anos (50 a 69 anos) e 3 anos (>=70 anos).' },
+  { id:10, banca:'VUNESP', materia:'CONTRAN', type:'MC', enunc:'(Estilo VUNESP) Na hierarquia da sinalização de trânsito, prevalecem sobre todas as demais normas e sinais:', opts:['A) Indicações do semáforo.','B) Placas de parada obrigatória.','C) Ordens do agente de trânsito.','D) Marcas viárias no solo.','E) Dispositivos auxiliares.'], ans:2, exp:'GABARITO C. Art. 89 CTB: 1º Ordens do agente > 2º Semáforo > 3º Demais sinais > 4º Normas gerais.' },
+  { id:11, banca:'IBFC/AOCP', materia:'CONTRAN', type:'MC', enunc:'(Estilo IBFC/AOCP) Conforme a Res. CONTRAN 996/2023, sobre ciclomotores e bicicletas elétricas:', opts:['A) Bicicleta elétrica com pedal assistido até 1000W exige placa e CNH A.','B) Ciclomotores exigem registro, licenciamento, capacete e ACC ou CNH A.','C) Patinetes podem circular em rodovias federais.','D) Autopropelidos podem andar a 60 km/h em ciclovias.','E) Ciclomotor dispensa capacete.'], ans:1, exp:'GABARITO B. Ciclomotores exigem registro, emplacamento e ACC ou CNH categoria A.' },
+  { id:12, banca:'CEBRASPE', materia:'Constitucional', type:'CE', enunc:'A PRF destina-se ao patrulhamento ostensivo das rodovias e ferrovias federais.', ans:'E', exp:'ERRADO. Art. 144, § 2º CF/88: apenas RODOVIAS federais (ferrovias é Polícia Ferroviária Federal).' },
+  { id:13, banca:'CEBRASPE', materia:'Constitucional', type:'CE', enunc:'A busca pessoal dispensa mandado judicial quando houver fundada suspeita de posse de arma proibida ou corpo de delito.', ans:'C', exp:'CORRETO. Art. 244 do CPP recepcionado pela CF/88.' },
+  { id:14, banca:'FGV', materia:'Constitucional', type:'MC', enunc:'(Estilo FGV) Quanto aos direitos fundamentais no Art. 5º da CF/88, assinale a correta:', opts:['A) Pode-se entrar na casa à noite com ordem judicial.','B) É garantido o anonimato na manifestação do pensamento.','C) Cabe habeas data para conhecer informações pessoais em bancos governamentais.','D) Racismo é crime afiançável.','E) A pena passa aos herdeiros ilimitadamente.'], ans:2, exp:'GABARITO C. Art. 5º, LXXII, "a" CF/88. Ordem judicial só permite ingresso durante o DIA.' },
+  { id:15, banca:'CEBRASPE', materia:'Administrativo', type:'CE', enunc:'A revogação de ato administrativo válido produz efeitos retroativos (ex tunc).', ans:'E', exp:'ERRADO. Revogação produz efeitos EX NUNC (daqui para frente); Anulação produz EX TUNC.' }
 ];
-var QUESTOES=[
-{id:1,b:"CEBRASPE",m:"CTB",e:"(CEBRASPE) Condutor habilitado apenas na categoria B que dirige motocicleta sem gerar perigo de dano comete infração gravíssima sujeita à remoção do veículo e crime do art. 309 do CTB.",o:["Certo","Errado"],c:1,cm:"ERRADO. No Art. 162, III a medida é RETENÇÃO (não remoção) e sem perigo de dano não há crime do Art. 309."},
-{id:2,b:"CEBRASPE",m:"CTB",e:"(CEBRASPE) As ordens do agente de trânsito prevalecem sobre as normas de circulação e outros sinais, inclusive sobre as indicações do semáforo.",o:["Certo","Errado"],c:0,cm:"CERTO. Art. 89 do CTB: Ordem do agente > indicações do semáforo > demais sinais > normas gerais."},
-{id:3,b:"CEBRASPE",m:"CTB",e:"(CEBRASPE) Em uma via urbana arterial desprovida de sinalização regulamentadora de velocidade, a velocidade máxima permitida é de 80 km/h.",o:["Certo","Errado"],c:1,cm:"ERRADO. Art. 61, § 1º, I do CTB: Via arterial = 60 km/h. 80 km/h é para via de trânsito rápido."},
-{id:4,b:"CEBRASPE",m:"CTB",e:"(CEBRASPE) A velocidade mínima permitida em uma via não poderá ser inferior à metade da velocidade máxima estabelecida, respeitadas as condições operacionais de trânsito e da via.",o:["Certo","Errado"],c:0,cm:"CERTO. Literalidade do Art. 62 do CTB."},
-{id:5,b:"CEBRASPE",m:"CTB",e:"(CEBRASPE) Compete à Polícia Rodoviária Federal realizar o patrulhamento ostensivo das rodovias federais, podendo aplicar penalidades de multa por infrações cometidas nessas vias.",o:["Certo","Errado"],c:0,cm:"CERTO. Art. 20, II e III do CTB c/c Art. 144, § 2º da CF/88."},
-{id:6,b:"CEBRASPE",m:"CTB",e:"(CEBRASPE) A simples recusa do condutor em se submeter ao teste do etilômetro configura automaticamente o crime de embriaguez ao volante previsto no art. 306 do CTB.",o:["Certo","Errado"],c:1,cm:"ERRADO. A recusa gera infração administrativa (Art. 165-A). O crime do Art. 306 exige prova da alteração psicomotora."},
-{id:7,b:"CEBRASPE",m:"CTB",e:"(CEBRASPE) Ao condutor que deixar de prestar socorro à vítima de acidente de trânsito em que não teve culpa, podendo fazê-lo sem risco pessoal, imputa-se o crime de omissão de socorro previsto no CTB.",o:["Certo","Errado"],c:0,cm:"CERTO. Art. 304 do CTB: crime próprio de condutor envolvido em acidente, mesmo sem culpa."},
-{id:8,b:"CEBRASPE",m:"CTB",e:"(CEBRASPE) O exame de aptidão física e mental para renovação da CNH será realizado a cada 5 anos para condutores com idade igual ou superior a 50 anos e inferior a 70 anos.",o:["Certo","Errado"],c:0,cm:"CERTO. Art. 147, § 2º CTB: <50 anos (10 anos); 50 a 69 anos (5 anos); >=70 anos (3 anos)."},
-{id:9,b:"CEBRASPE",m:"CTB",e:"(CEBRASPE) Dirigir veículo com validade da Carteira Nacional de Habilitação vencida há mais de 30 dias sujeita o infrator à penalidade de multa gravíssima e à medida administrativa de remoção do veículo.",o:["Certo","Errado"],c:1,cm:"ERRADO. Art. 162, V CTB: a medida é RETENÇÃO do veículo e RECOLHIMENTO da CNH (não remoção)."},
-{id:10,b:"CEBRASPE",m:"CTB",e:"(CEBRASPE) De acordo com a Resolução CONTRAN nº 996/2023, o condutor de ciclomotor deve possuir Autorização para Conduzir Ciclomotor (ACC) ou CNH na categoria A.",o:["Certo","Errado"],c:0,cm:"CERTO. Ciclomotor exige ACC ou categoria A; categoria B não habilita para ciclomotor."},
-{id:11,b:"CEBRASPE",m:"Constitucional",e:"(CEBRASPE) O cumprimento de mandado judicial de busca domiciliar sem consentimento do morador realizado às 22h é ilegal, mesmo com autorização expressa do juiz.",o:["Certo","Errado"],c:0,cm:"CERTO. Art. 5º, XI CF/88 limita mandado judicial ao dia (5h às 21h, Lei 13.869/2019)."},
-{id:12,b:"CEBRASPE",m:"Constitucional",e:"(CEBRASPE) A casa é asilo inviolável do indivíduo, ninguém nela podendo penetrar sem consentimento do morador, salvo em caso de flagrante delito ou desastre, ou para prestar socorro, a qualquer hora do dia ou da noite.",o:["Certo","Errado"],c:0,cm:"CERTO. Literalidade do Art. 5º, XI da Constituição Federal."},
-{id:13,b:"CEBRASPE",m:"Constitucional",e:"(CEBRASPE) À Polícia Rodoviária Federal incumbe, além do patrulhamento ostensivo das rodovias federais, o exercício das funções de polícia judiciária da União.",o:["Certo","Errado"],c:1,cm:"ERRADO. Polícia judiciária da União é atribuição exclusiva da Polícia Federal (Art. 144, § 1º, IV)."},
-{id:14,b:"CEBRASPE",m:"Constitucional",e:"(CEBRASPE) O brasileiro naturalizado poderá ser extraditado em caso de crime comum praticado antes da naturalização, ou de comprovado envolvimento em tráfico ilícito de entorpecentes e drogas afins.",o:["Certo","Errado"],c:0,cm:"CERTO. Art. 5º, LI CF/88. Brasileiro nato nunca será extraditado."},
-{id:15,b:"CEBRASPE",m:"Administrativo",e:"(CEBRASPE) Em decorrência do princípio da autotutela, a Administração Pública pode anular seus próprios atos, quando eivados de vícios que os tornem ilegais, ou revogá-los, por motivo de conveniência ou oportunidade.",o:["Certo","Errado"],c:0,cm:"CERTO. Súmula 473 do STF e Art. 53 da Lei 9.784/1999."},
-{id:16,b:"CEBRASPE",m:"Administrativo",e:"(CEBRASPE) A responsabilidade civil das pessoas jurídicas de direito público pelos danos que seus agentes, nessa qualidade, causarem a terceiros é subjetiva, exigindo comprovação de dolo ou culpa do agente.",o:["Certo","Errado"],c:1,cm:"ERRADO. Art. 37, § 6º CF/88: a responsabilidade do Estado é OBJETIVA. Dolo/culpa só no regresso."},
-{id:17,b:"CEBRASPE",m:"RLM",e:"(CEBRASPE) A negação lógica de 'Se o motorista está alcoolizado, então o veículo será retido' é 'O motorista está alcoolizado e o veículo não será retido'.",o:["Certo","Errado"],c:0,cm:"CERTO. Regra do MANÉ: Mantém P ('está alcoolizado') E Nega Q ('e não será retido')."},
-{id:18,b:"CEBRASPE",m:"RLM",e:"(CEBRASPE) A proposição 'Se chove, então a pista fica molhada' é logicamente equivalente a 'Se a pista não fica molhada, então não chove'.",o:["Certo","Errado"],c:0,cm:"CERTO. Equivalência contrapositiva: P -> Q equivale a ~Q -> ~P (nega tudo e inverte)."},
-{id:19,b:"CEBRASPE",m:"Português",e:"(CEBRASPE) Na frase 'O policial dirigiu-se à viatura para iniciar a ronda', o emprego do sinal indicativo de crase é obrigatório.",o:["Certo","Errado"],c:0,cm:"CERTO. Dirigir-se A (preposição) + A viatura (artigo feminino) = crase obrigatória."},
-{id:20,b:"CEBRASPE",m:"Português",e:"(CEBRASPE) No trecho 'O motorista passou a dirigir com cautela após a abordagem', o emprego do acento grave em 'a dirigir' tornaria a frase gramaticalmente incorreta.",o:["Certo","Errado"],c:0,cm:"CERTO. Não ocorre crase antes de verbo no infinitivo ('dirigir')."},
-{id:21,b:"FGV",m:"Administrativo",e:"(FGV) Prefeito inseriu seu nome pessoal e slogan na placa de obra pública. Tal conduta viola diretamente o princípio do caput do Art. 37 da CF/88:",o:["Autotutela","Impessoalidade","Presunção de legitimidade","Especialidade"],c:1,cm:"Impessoalidade (Art. 37, § 1º): vedada promoção pessoal em publicidade oficial."},
-{id:22,b:"FGV",m:"Constitucional",e:"(FGV) De acordo com a Constituição Federal de 1988, o remédio constitucional cabível para proteger direito líquido e certo não amparado por habeas corpus ou habeas data é o:",o:["Mandado de injunção","Mandado de segurança","Ação popular","Habeas corpus preventivo"],c:1,cm:"Art. 5º, LXIX CF/88: Mandado de segurança protege direito líquido e certo não amparado por HC ou HD."},
-{id:23,b:"FGV",m:"Português",e:"(FGV) Assinale a alternativa em que o emprego do sinal indicativo de crase está rigorosamente correto:",o:["Entregamos o auto de infração à Vossa Senhoria.","O agente voltou à pé para o posto policial.","A fiscalização ocorrerá de segunda à sexta-feira.","A equipe chegou à rodovia antes do amanhecer."],c:3,cm:"Chegar A + A rodovia = à rodovia. Antes de Vossa Senhoria, palavra masculina ('pé') e de segunda a sexta não há crase."},
-{id:24,b:"FGV",m:"Administrativo",e:"(FGV) O poder administrativo que faculta à Administração Pública punir internamente as infrações funcionais de seus servidores denomina-se poder:",o:["Hierárquico","Disciplinar","Regulamentar","De polícia"],c:1,cm:"Poder Disciplinar: apurar infrações e aplicar penalidades aos servidores e sujeitos à disciplina interna."},
-{id:25,b:"FCC",m:"CTB",e:"(FCC) Em rodovia rural de pista simples sem sinalização, a velocidade máxima para automóveis e caminhões é, respectivamente:",o:["110 km/h e 90 km/h","100 km/h e 90 km/h","100 km/h e 80 km/h","90 km/h e 80 km/h"],c:1,cm:"Art. 61 CTB: Pista simples sem sinalização = 100 km/h (leves/motos) e 90 km/h (demais)."},
-{id:26,b:"FCC",m:"CTB",e:"(FCC) A suspensão do direito de dirigir será aplicada sempre que o infrator atingir, no período de 12 meses, a contagem de 20 pontos caso constem na pontuação:",o:["Nenhuma infração gravíssima","Apenas uma infração gravíssima","Duas ou mais infrações gravíssimas","Apenas infrações graves e médias"],c:2,cm:"Art. 261, I CTB: 20 pts (2+ gravíssimas); 30 pts (1 gravíssima); 40 pts (nenhuma gravíssima)."},
-{id:27,b:"FCC",m:"Constitucional",e:"(FCC) São cargos privativos de brasileiro nato, EXCETO o de:",o:["Presidente e Vice-Presidente da República","Ministro do Supremo Tribunal Federal","Oficial das Forças Armadas","Diretor-Geral da Polícia Rodoviária Federal"],c:3,cm:"Art. 12, § 3º CF/88: Diretor-Geral da PRF não está no rol taxativo de cargos privativos de brasileiro nato."},
-{id:28,b:"VUNESP",m:"Constitucional",e:"(VUNESP) Conforme o Art. 144 da CF/88, à Polícia Rodoviária Federal destina-se, na forma da lei, ao:",o:["Patrulhamento ostensivo das rodovias federais","Policiamento ostensivo estadual","Polícia judiciária da União","Patrulhamento de ferrovias federais"],c:0,cm:"Art. 144, § 2º CF/88: Patrulhamento ostensivo das rodovias federais."},
-{id:29,b:"VUNESP",m:"CTB",e:"(VUNESP) Nas interseções e suas proximidades, o condutor:",o:["Poderá efetuar ultrapassagem se não houver faixa contínua","Não poderá efetuar ultrapassagem","Poderá ultrapassar apenas veículos de duas rodas","Terá preferência se vier pela esquerda"],c:1,cm:"Art. 33 CTB: Nas interseções e suas proximidades, o condutor não poderá efetuar ultrapassagem."},
-{id:30,b:"VUNESP",m:"RLM",e:"(VUNESP) Negando-se corretamente a proposição 'Todos os candidatos estudam trânsito e alguns passam', obtém-se:",o:["Nenhum candidato estuda trânsito ou ninguém passa","Algum candidato não estuda trânsito ou ninguém passa","Todos os candidatos não estudam trânsito e ninguém passa","Algum candidato não estuda trânsito e ninguém passa"],c:1,cm:"De Morgan + Quantificadores: Nega 'Todos estudam' ('Algum não estuda'), troca 'E' por 'OU', nega 'Alguns passam' ('Ninguém passa')."}
+  QUESTIONS_DB.push(
+  { id:16, banca:'FCC', materia:'Administrativo', type:'MC', enunc:'(Estilo FCC) Sobre funções de confiança e cargos em comissão no Art. 37 da CF/88:', opts:['A) Ambos são exclusivos de servidores efetivos.','B) Ambos são livres para qualquer cidadão sem concurso.','C) Funções de confiança são exclusivas de efetivos; cargos em comissão destinam-se apenas a direção, chefia e assessoramento.','D) Cargos em comissão não podem ser ocupados por efetivos.','E) Exigem concurso específico para cada nomeação.'], ans:2, exp:'GABARITO C. Art. 37, V da CF/88.' },
+  { id:17, banca:'CEBRASPE', materia:'Português', type:'CE', enunc:'No período "O condutor foi autuado, porquanto avançou o sinal vermelho", a conjunção "porquanto" equivale a "portanto".', ans:'E', exp:'ERRADO. "Porquanto" = porque (causal/explicativo); "Portanto" = logo (conclusivo).' },
+  { id:18, banca:'FGV', materia:'Português', type:'MC', enunc:'(Estilo FGV) Assinale a alternativa em que o uso da crase está correto:', opts:['A) Dirigiu-se à ela com respeito.','B) Chegou à tempo da abordagem.','C) Submeteu-se à uma inspeção.','D) O motorista obedecia à sinalização vertical.','E) Começou à fiscalizar os veículos.'], ans:3, exp:'GABARITO D. Quem obedece, obedece A + artigo feminino "a" de sinalização.' },
+  { id:19, banca:'CEBRASPE', materia:'RLM', type:'CE', enunc:'A negação lógica de "Se o condutor beber, então não dirigirá" é equivalente a "O condutor bebe e dirige".', ans:'C', exp:'CORRETO. Regra do MANÉ para negar P -> Q: Mantém P e Nega Q.' },
+  { id:20, banca:'VUNESP', materia:'RLM', type:'MC', enunc:'(Estilo VUNESP) De 100 veículos abordados, 60 tinham falha nos pneus, 50 na iluminação e 10 nenhuma falha. Quantos tinham ambas as falhas?', opts:['A) 10','B) 15','C) 20','D) 25','E) 30'], ans:2, exp:'GABARITO C. 60 + 50 - Interseção = 90 -> Interseção = 20.' },
+  { id:21, banca:'CEBRASPE', materia:'Física', type:'CE', enunc:'Com desaceleração constante até parar, se a velocidade inicial dobrar, a distância de frenagem também dobrará.', ans:'E', exp:'ERRADO. Pela Equação de Torricelli (ΔS = v₀²/2a), dobrando a velocidade, a distância quadruplica (4x).' },
+  { id:22, banca:'CEBRASPE', materia:'Informática', type:'CE', enunc:'O worm propaga-se automaticamente pelas redes explorando vulnerabilidades, sem precisar de arquivo hospedeiro.', ans:'C', exp:'CORRETO. Diferente do vírus, o worm é autônomo e não precisa de hospedeiro.' },
+  { id:23, banca:'CEBRASPE', materia:'Ética/Geo', type:'CE', enunc:'A pena aplicável ao servidor público pela Comissão de Ética (Decreto 1.171/94) é a censura.', ans:'C', exp:'CORRETO. Inciso XXII do Decreto 1.171/94: apenas CENSURA.' },
+  { id:24, banca:'CEBRASPE', materia:'Legislação', type:'CE', enunc:'Na Lei de Abuso de Autoridade (13.869/2019), a divergência na interpretação de lei configura crime de abuso.', ans:'E', exp:'ERRADO. Art. 1º, § 2º: divergência interpretativa NÃO configura abuso de autoridade.' },
+  { id:25, banca:'IBFC/AOCP', materia:'Penal', type:'MC', enunc:'(Estilo IBFC/AOCP) Constitui causa excludente de ilicitude no Art. 23 do Código Penal:', opts:['A) Coação moral irresistível.','B) Obediência hierárquica.','C) Estrito cumprimento de dever legal.','D) Embriaguez fortuita completa.','E) Erro de proibição inevitável.'], ans:2, exp:'GABARITO C. Art. 23 CP: Legítima defesa, estado de necessidade, estrito cumprimento de dever legal e exercício regular de direito.' }
+);
+
+const THEORY_DB = [
+  { cat:'CTB', title:'Velocidades Máximas & Mínimas (Arts. 61 e 62)', body:'Sem sinalização: Urbanas -> Trânsito Rápido 80, Arterial 60, Coletora 40, Local 30 km/h. Rurais -> Rodovia Pista Dupla: 110 (leves) / 90 (demais); Pista Simples: 100 (leves) / 90 (demais); Estrada: 60 km/h. Mínima = metade da máxima.' },
+  { cat:'CTB', title:'Competências da PRF (Art. 20 CTB)', body:'Patrulhamento ostensivo das rodovias e estradas federais; aplicar e arrecadar multas; remoção e retenção; perícia administrativa em acidentes; escoltas e fiscalização de peso e produtos perigosos.' },
+  { cat:'CTB', title:'Crimes de Trânsito (Arts. 302 a 312-B)', body:'Art. 305 (Fuga): constitucional (STF). Art. 306 (Embriaguez): >= 0,34 mg/L ar ou sinais. Art. 308 (Racha): perigo concreto. Art. 311 (Velocidade incompatível perto de escola/hospital): exige perigo de dano.' },
+  { cat:'CONTRAN', title:'Hierarquia & Resoluções Chave', body:'1º Agente > 2º Semáforo > 3º Demais sinais > 4º Normas gerais. Res. 432: etilômetro. Res. 996: ciclomotor exige placa e ACC/CNH A; bicicleta elétrica até 1000W com pedal assistido dispensa.' },
+  { cat:'Constitucional', title:'Art. 5º e Art. 144 (Segurança Pública)', body:'PRF = órgão permanente da União, carreira única, patrulhamento ostensivo das RODOVIAS federais (ferrovias é PFF). Busca pessoal dispensa mandado diante de fundada suspeita (Art. 244 CPP).' },
+  { cat:'Administrativo', title:'Atos Administrativos & Art. 37 CF', body:'LIMPE. Anulação = ilegalidade (ex tunc). Revogação = mérito/conveniência (ex nunc). Funções de confiança = exclusivas de efetivos.' },
+  { cat:'Português', title:'Conectivos, Crase e Reescritura', body:'Porquanto = porque (causal). Portanto = logo (conclusivo). Conquanto = embora (concessivo). Sem crase antes de verbo, pronome pessoal, artigo indefinido e palavra masculina.' },
+  { cat:'RLM', title:'Proposições Lógicas & Conjuntos', body:'Negação de P -> Q: MANÉ (Mantém P e Nega Q). Equivalência de P -> Q: Contrapositiva (~Q -> ~P) ou NEYMAR (~P ou Q).' },
+  { cat:'Informática', title:'Malwares & Segurança', body:'Vírus = precisa de hospedeiro. Worm = propaga-se sozinho pela rede. Trojan = presente de grego. Ransomware = sequestra dados e pede resgate.' },
+  { cat:'Física', title:'Cinemática & Frenagem', body:'Torricelli: v² = v₀² + 2·a·ΔS. Se a velocidade inicial dobra, a distância de frenagem quadruplica (4x).' },
+  { cat:'Penal', title:'Excludentes de Ilicitude (Art. 23 CP)', body:'Legítima defesa, Estado de necessidade, Estrito cumprimento do dever legal e Exercício regular de direito.' },
+  { cat:'Legislação', title:'Abuso de Autoridade (Lei 13.869/2019)', body:'Exige dolo específico. Divergência na interpretação de lei ou avaliação de provas NÃO configura abuso.' },
+  { cat:'Ética/Geo', title:'Decreto 1.171/94 & Rodovias Federais', body:'Comissão de Ética aplica APENAS CENSURA. BR-0xx (Radiais), BR-1xx (Longitudinais), BR-2xx (Transversais), BR-3xx (Diagonais), BR-4xx (Ligação).' }
 ];
-var PLANO=[
-{s:"Semanas 1 a 4",f:"Base Forte: CTB (Normas, Velocidades, Sinalização) + Português + RLM",m:"Concluir Fases 1 e 2 + 30 questões/dia"},
-{s:"Semanas 5 a 8",f:"Aprofundamento: Infrações/Crimes CTB + Constitucional + Administrativo + Física",m:"Concluir Fase 3 + 45 questões/dia"},
-{s:"Semanas 9 a 12",f:"Reta Final Cebraspe: Resoluções CONTRAN + Simulados + Caderno de Erros",m:"1 Simulado/semana + revisão de erros"}
+
+const FLASHCARDS_DB = [
+  { f:'Qual a pena aplicada pela Comissão de Ética (Dec. 1.171/94)?', b:'Apenas CENSURA (nunca aplica suspensão ou demissão).' },
+  { f:'Se a velocidade de um carro dobra, o que ocorre com a distância de frenagem?', b:'QUADRUPLICA (4x), pois ΔS = v₀² / 2a.' },
+  { f:'Diferença entre Retenção e Remoção no CTB?', b:'Retenção = imobiliza no local. Remoção = recolhe ao depósito.' },
+  { f:'Negação lógica de "Se estudo, então passo"?', b:'"Estudo E não passo" (Regra do MANÉ).' },
+  { f:'Velocidade máxima em rodovia de pista simples sem placa para automóvel?', b:'100 km/h (e 110 km/h em pista dupla).' }
 ];
-var KEY="mprf_v5",st={t:"ini",done:[],bf:"TODAS",mf:"TODAS",onlyErr:false,qi:0,ok:0,err:0,w:[],ak:"",msgs:[{r:"b",tx:"Olá, futuro PRF! 🚔 Agora com 30 questões comentadas (Cebraspe, FGV, FCC e Vunesp), filtro por matéria, Caderno de Erros e Tutor Voz IA!"}]};
-try{var saved=localStorage.getItem(KEY);if(saved){var p=JSON.parse(saved);if(p&&typeof p==="object"){if(p.t)st.t=p.t;if(Array.isArray(p.done))st.done=p.done;if(p.bf)st.bf=p.bf;if(p.mf)st.mf=p.mf;if(typeof p.onlyErr==="boolean")st.onlyErr=p.onlyErr;if(typeof p.qi==="number")st.qi=p.qi;if(typeof p.ok==="number")st.ok=p.ok;if(typeof p.err==="number")st.err=p.err;if(Array.isArray(p.w))st.w=p.w;if(p.ak)st.ak=p.ak;if(Array.isArray(p.msgs)&&p.msgs.length)st.msgs=p.msgs}}}catch(e){}
-function sv(){try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}}
-function tst(m){var e=document.getElementById("tst");if(!e)return;e.textContent=m;e.style.display="block";clearTimeout(window._t);window._t=setTimeout(function(){e.style.display="none"},2400)}
-function curS(){for(var i=0;i<STEPS.length;i++){if(st.done.indexOf(STEPS[i].id)<0)return{s:STEPS[i],i:i}}return{s:STEPS[STEPS.length-1],i:STEPS.length-1}}
-function doneS(idx){var id=STEPS[idx].id;if(st.done.indexOf(id)<0){st.done.push(id);sv();tst("✅ Passo "+id+" concluído!")}ren()}
-function goCur(){st.t="dz";sv();ren()}
-function setT(t){st.t=t;sv();ren()}
-function openM(id){document.getElementById(id).classList.add("on");if(id==="iam")renIa()}
-function closeM(id){document.getElementById(id).classList.remove("on");if(window.speechSynthesis)speechSynthesis.cancel()}
-var BANCAS=["TODAS","CEBRASPE","FGV","FCC","VUNESP"],MATERIAS=["TODAS","CTB","Constitucional","Administrativo","RLM","Português"];
-function setB(idx){st.bf=BANCAS[idx];st.onlyErr=false;st.qi=0;st._la=null;sv();ren()}
-function setMat(idx){st.mf=MATERIAS[idx];st.onlyErr=false;st.qi=0;st._la=null;sv();ren()}
-function togErrMode(){if(!st.onlyErr&&st.w.length===0){tst("✅ Nenhum erro pendente no Caderno de Erros!");return}st.onlyErr=!st.onlyErr;st.qi=0;st._la=null;sv();ren()}
-function fQ(){if(st.onlyErr){var el=QUESTOES.filter(function(q){return st.w.indexOf(q.id)>-1});if(el.length>0)return el;st.onlyErr=false}return QUESTOES.filter(function(q){return(st.bf==="TODAS"||q.b===st.bf)&&(st.mf==="TODAS"||q.m===st.mf)})}
-function ansQ(id,idx){var q=QUESTOES.find(function(x){return x.id===id});if(!q)return;if(idx===q.c){st.ok++;st.w=st.w.filter(function(x){return x!==id});tst("🎯 Certa! (+1 líq.)")}else{st.err++;if(st.w.indexOf(id)<0)st.w.push(id);tst("❌ Errada! Salva no Caderno de Erros")}st._la={id:id,ch:idx};sv();ren()}
-function nxtQ(){var l=fQ();st._la=null;if(l.length>0)st.qi=(st.qi+1)%l.length;sv();ren()}
-function resetPlacar(){st.ok=0;st.err=0;st.w=[];st.onlyErr=false;st._la=null;sv();tst("🔄 Placar e Caderno de Erros zerados!");ren()}
-var voz=true,rec=null,ouv=false;
-function togVoz(){voz=!voz;document.getElementById("vozb").textContent=voz?"🔊":"🔇";if(!voz&&window.speechSynthesis)speechSynthesis.cancel();tst(voz?"🔊 Voz ativada":"🔇 Voz muda")}
-function falarIdx(i){var t=TEORIA[i];if(t)falar(t.s+". "+t.r)}
-function falar(txt){if(!voz||!("speechSynthesis" in window)||!txt)return;try{speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(txt.replace(/[*#_`>]/g,""));u.lang="pt-BR";u.rate=1.05;speechSynthesis.speak(u)}catch(e){}}
-function ouvir(){var SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){tst("⚠️ Use o microfone do teclado do iPhone.");return}var b=document.getElementById("micb");if(ouv&&rec){rec.stop();return}rec=new SR();rec.lang="pt-BR";rec.onstart=function(){ouv=true;b.textContent="⏹️";b.classList.add("mic");tst("🎙️ Pode falar...")};rec.onresult=function(e){document.getElementById("iain").value=e.results[0][0].transcript;sendIa()};rec.onerror=function(){tst("⚠️ Verifique permissão do microfone no Safari")};rec.onend=function(){ouv=false;b.textContent="🎤";b.classList.remove("mic")};rec.start()}
-function renIa(){var b=document.getElementById("cbox");b.innerHTML=st.msgs.map(function(m){return'<div class="'+(m.r==="u"?"mu":"mb")+'">'+String(m.tx).replace(/</g,"&lt;")+'</div>'}).join("");b.scrollTop=b.scrollHeight;if(st.ak)document.getElementById("iakey").value=st.ak}
-function saveKey(){st.ak=document.getElementById("iakey").value.trim();sv();tst(st.ak?"🔑 Chave salva!":"Chave removida")}
-function qIa(q){document.getElementById("iain").value=q;sendIa()}
-function offAi(q){var s=q.toLowerCase();if(s.indexOf("37")>-1||s.indexOf("limpe")>-1)return"📚 Art. 37 CF/88 (LIMPE): Legalidade, Impessoalidade, Moralidade, Publicidade e Eficiência (EC 19/98). Vedada promoção pessoal.";if(s.indexOf("casa")>-1||s.indexOf("domicil")>-1)return"📚 Casa (Art. 5º, XI): Qualquer hora em flagrante, desastre ou socorro. Mandado judicial só de dia (5h às 21h).";if(s.indexOf("veloc")>-1||s.indexOf("61")>-1)return"📚 Velocidades (Art. 61 CTB): Urbanas 80/60/40/30. Rodovia Dupla 110/90. Simples 100/90. Estrada 60 km/h.";if(s.indexOf("mané")>-1||s.indexOf("mane")>-1||s.indexOf("nega")>-1)return"📚 Negação Se...Então (MANÉ): Mantém a primeira E Nega a segunda.";if(s.indexOf("144")>-1||s.indexOf("prf")>-1)return"📚 PRF (Art. 144, § 2º CF): Patrulhamento ostensivo das rodovias federais.";if(s.indexOf("162")>-1||s.indexOf("cnh")>-1)return"📚 Art. 162 CTB: Sem CNH (3x) ou categoria diferente (2x) geram retenção. Só é crime (Art. 309) com perigo de dano.";if(s.indexOf("306")>-1||s.indexOf("alcool")>-1||s.indexOf("embriag")>-1)return"📚 Art. 306 CTB: Crime com >= 0,34 mg/L no etilômetro ou sinais notórios. Recusa ao teste é infração administrativa (Art. 165-A).";return"🤖 Modo Offline: Consulte a aba Teoria ou insira sua chave API Gemini em ⚙️ para respostas ilimitadas!"}
-function sendIa(){var inp=document.getElementById("iain"),q=inp.value.trim();if(!q)return;inp.value="";st.msgs.push({r:"u",tx:q});renIa();if(st.ak){st.msgs.push({r:"b",tx:"⏳ Consultando IA..."});renIa();fetch("https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key="+encodeURIComponent(st.ak),{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({contents:[{parts:[{text:"Professor PRF Cebraspe, seja objetivo e cite pegadinhas para: "+q}]}]})}).then(function(r){return r.json()}).then(function(d){st.msgs.pop();var tx=(d&&d.candidates&&d.candidates[0]&&d.candidates[0].content&&d.candidates[0].content.parts[0].text)||offAi(q);st.msgs.push({r:"b",tx:tx});falar(tx);sv();renIa()}).catch(function(){st.msgs.pop();var o=offAi(q);st.msgs.push({r:"b",tx:o});falar(o);sv();renIa()})}else{var a=offAi(q);st.msgs.push({r:"b",tx:a});falar(a);sv();renIa()}}
-function ren(){var c=curS();document.getElementById("gps").textContent="📍 Fase "+c.s.p+" • Passo "+c.s.id+": "+c.s.t;var nbs=document.querySelectorAll(".nb");for(var n=0;n<nbs.length;n++){if(nbs[n].getAttribute("data-t")===st.t)nbs[n].classList.add("on");else nbs[n].classList.remove("on")}var mc=document.getElementById("mc"),pct=Math.round((st.done.length/STEPS.length)*100);if(st.t==="ini"){mc.innerHTML='<div class="cardg"><div style="display:flex;justify-content:space-between"><span style="font-size:11px;font-weight:800;color:var(--gd)">PROGRESSO DO ZERO</span><span style="font-weight:900;color:var(--gr)">'+pct+'%</span></div><div class="pw"><div class="pf" style="width:'+pct+'%"></div></div><div style="font-size:12px;color:var(--mt);margin-top:6px">'+st.done.length+' de '+STEPS.length+' passos concluídos</div></div><div class="card"><div style="font-size:11px;font-weight:800;color:var(--gd)">PRÓXIMO PASSO</div><h3 style="margin:6px 0;font-size:16px">Passo '+c.s.id+': '+c.s.t+'</h3><p style="margin:0 0 12px;font-size:13px;color:var(--mt)">'+c.s.d+'</p><div style="display:flex;gap:8px"><button class="btng" style="flex:1" onclick="goCur()">Estudar Passo '+c.s.id+'</button><button class="btnd" onclick="openM(\'iam\')">🎤 Perguntar IA</button></div></div><div class="card"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><span style="font-size:11px;font-weight:800;color:var(--mt)">PLACAR CEBRASPE ('+QUESTOES.length+' QUESTÕES)</span><button class="btnd" style="padding:3px 8px;font-size:10px" onclick="resetPlacar()">Zerar</button></div><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center"><div style="background:#091322;padding:10px;border-radius:10px"><div style="color:var(--gr);font-size:18px;font-weight:900">'+st.ok+'</div><div style="font-size:11px;color:var(--mt)">Certas</div></div><div style="background:#091322;padding:10px;border-radius:10px"><div style="color:var(--rd);font-size:18px;font-weight:900">'+st.err+'</div><div style="font-size:11px;color:var(--mt)">Erradas</div></div><div style="background:#091322;padding:10px;border-radius:10px"><div style="color:var(--gd);font-size:18px;font-weight:900">'+(st.ok-st.err)+'</div><div style="font-size:11px;color:var(--mt)">Líq.</div></div></div><button class="btnd" style="width:100%;margin-top:10px" onclick="setT(\'qst\')">🎯 Treinar Banco de 30 Questões →</button></div>'}else if(st.t==="dz"){mc.innerHTML='<div class="card"><strong style="color:var(--gd)">🧭 TRILHA SEQUENCIAL DO ZERO</strong></div>'+STEPS.map(function(s,i){var dn=st.done.indexOf(s.id)>-1,un=i===0||st.done.indexOf(STEPS[i-1].id)>-1;return'<div class="card '+(un?'':'lk')+'"><div style="display:flex;justify-content:space-between;font-size:11px;font-weight:800"><span style="color:'+(dn?'var(--gr)':'var(--gd)')+'">FASE '+s.p+' • PASSO '+s.id+'</span><span>'+(dn?'✅ Concluído':(un?'🔓 Liberado':'🔒 Bloqueado'))+'</span></div><div style="font-weight:800;font-size:15px;margin:5px 0">'+s.t+'</div><div style="font-size:13px;color:var(--mt)">'+s.d+'</div>'+(un?'<div style="background:#091322;border-left:3px solid var(--gd);padding:8px;margin-top:8px;font-size:12px;color:var(--gdl)">💡 '+s.tip+'</div>':'')+(un&&!dn?'<button class="btng" style="width:100%;margin-top:10px" onclick="doneS('+i+')">Concluir Passo '+s.id+' →</button>':'')+'</div>'}).join("")}else if(st.t==="qst"){var l=fQ(),fh='<div class="row">'+BANCAS.map(function(b,idx){return'<button class="pill '+(!st.onlyErr&&st.bf===b?'on':'')+'" onclick="setB('+idx+')">'+b+'</button>'}).join("")+'<button class="pill '+(st.onlyErr?'on':'')+'" style="'+(st.w.length?'border-color:var(--rd);color:#FCA5A5':'')+'" onclick="togErrMode()">📕 Erros ('+st.w.length+')</button></div><div class="row">'+MATERIAS.map(function(m,idx){return'<button class="pill '+(!st.onlyErr&&st.mf===m?'on':'')+'" onclick="setMat('+idx+')">'+m+'</button>'}).join("")+'</div>';if(l.length===0){mc.innerHTML=fh+'<div class="card"><div style="font-size:13px;color:var(--mt)">Nenhuma questão encontrada para essa combinação. Toque em <strong>TODAS</strong> acima.</div></div>';return}var q=l[st.qi%l.length],a=st._la&&st._la.id===q.id?st._la:null;mc.innerHTML=fh+'<div class="card"><div style="display:flex;justify-content:space-between;font-size:11px;color:var(--gd);font-weight:800"><span>'+q.b+' • '+q.m+' (#'+q.id+')</span><span>Questão '+((st.qi%l.length)+1)+' de '+l.length+'</span></div><p style="font-size:14px;line-height:1.5;margin:10px 0">'+q.e+'</p>'+q.o.map(function(op,j){var cl="btnd";if(a){if(j===q.c)cl="btngr";else if(j===a.ch)cl="btnrd"}return'<button class="'+cl+'" style="width:100%;text-align:left;margin-top:8px" onclick="ansQ('+q.id+','+j+')">'+op+'</button>'}).join("")+(a?'<div style="background:#091322;border:1px solid var(--bd);border-radius:10px;padding:10px;margin-top:10px;font-size:13px;line-height:1.45">'+q.cm+'</div><button class="btng" style="width:100%;margin-top:10px" onclick="nxtQ()">Próxima Questão →</button>':'')+'</div>'}else if(st.t==="teo"){mc.innerHTML='<div class="card"><strong style="color:var(--gd)">📚 FICHAS DE TEORIA & MNEMÔNICOS</strong></div>'+TEORIA.map(function(t,idx){return'<div class="card"><div style="display:flex;justify-content:space-between;align-items:center"><strong style="color:var(--gdl);font-size:14px">'+t.s+'</strong><button class="btnd" style="padding:4px 8px;font-size:11px" onclick="falarIdx('+idx+')">🔊</button></div><div style="font-size:13px;line-height:1.5;margin-top:8px;white-space:pre-wrap">'+t.r+'</div><div style="background:#091322;border-left:3px solid var(--rd);padding:8px;margin-top:8px;font-size:12px;color:#FCA5A5">⚠️ '+t.tr+'</div></div>'}).join("")}else{mc.innerHTML='<div class="card"><strong style="color:var(--gd)">📅 CRONOGRAMA PRF 90 DIAS</strong></div>'+PLANO.map(function(p){return'<div class="card"><div style="font-size:12px;font-weight:800;color:var(--gd)">'+p.s+'</div><div style="font-size:14px;font-weight:700;margin:4px 0">'+p.f+'</div><div style="font-size:12px;color:var(--gr)">🎯 '+p.m+'</div></div>'}).join("")+'<div class="card"><strong style="color:var(--rd);font-size:13px">📕 CADERNO DE ERROS ('+st.w.length+')</strong><div style="font-size:12px;color:var(--mt);margin-top:4px">'+(st.w.length===0?'Nenhum erro pendente!':'Questões erradas para refazer: #'+st.w.join(', #'))+'</div>'+(st.w.length>0?'<button class="btng" style="width:100%;margin-top:10px" onclick="st.onlyErr=true;st.qi=0;setT(\'qst\')">Refazer Questões Erradas Agora →</button>':'')+'</div>'}}
-try{ren()}catch(err){document.getElementById("mc").innerHTML='<div class="card" style="color:#FCA5A5">Erro ao iniciar: '+err.message+'</div>'}
+  
+function getStepObj(id) { return STEPS_DATA.find(s => s.id === id) || STEPS_DATA[0]; }
+
+function updateHeaderGPS() {
+  const s = getStepObj(state.savedStepId);
+  document.getElementById('gpsBanner').textContent = `📍 ${s.fase.split('•')[0].trim()} • Passo ${s.id}: ${s.title}`;
+  document.getElementById('saveTimestamp').textContent = `Salvo às ${state.lastSavedAt} • ${state.xp} XP`;
+  const m = document.getElementById('modalCurrentStepText');
+  if (m) m.textContent = `${s.fase} — Passo ${s.id}: ${s.title}`;
+}
+
+function switchTab(tab) {
+  state.tab = tab;
+  document.querySelectorAll('.nav-item').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+  persistState(false);
+  render();
+}
+
+function goToSavedStep() { switchTab('dozero'); }
+function forceSaveCurrentStep() { persistState(true); closeModal('reminderModal'); render(); }
+function logStudySession() { state.minutesStudied += 30; state.xp += 25; persistState(false); showToast('⏱️ +30 min e +25 XP salvos!'); render(); }
+
+function toggleTask(stepId, idx) {
+  const key = stepId + '_' + idx;
+  state.completedTasks[key] = !state.completedTasks[key];
+  state.savedStepId = stepId;
+  if (state.completedTasks[key]) state.xp += 15;
+  const step = getStepObj(stepId);
+  if (step.tasks.every((_, i) => state.completedTasks[stepId + '_' + i])) {
+    const nextIdx = STEPS_DATA.findIndex(s => s.id === stepId) + 1;
+    if (nextIdx < STEPS_DATA.length) {
+      state.savedStepId = STEPS_DATA[nextIdx].id;
+      showToast('🎉 Passo concluído! Avançou para Passo ' + state.savedStepId);
+    }
+  }
+  persistState(false);
+  render();
+}
+
+function setCurrentStudyStep(stepId) { state.savedStepId = stepId; persistState(true); render(); }
+
+function render() {
+  const view = document.getElementById('mainView');
+  if (state.tab === 'inicio') return renderInicio(view);
+  if (state.tab === 'dozero') return renderDoZero(view);
+  if (state.tab === 'questoes') return renderQuestoes(view);
+  if (state.tab === 'teoria') return renderTeoria(view);
+  if (state.tab === 'mais') return renderMais(view);
+}
+
+function renderInicio(el) {
+  const s = getStepObj(state.savedStepId);
+  const totalAns = Object.keys(state.answered).length;
+  const totalCorrect = Object.values(state.answered).filter(v => v.correct).length;
+  const pct = totalAns ? Math.round((totalCorrect / totalAns) * 100) : 0;
+
+  el.innerHTML = `
+    <div class="card card-highlight">
+      <div class="section-title"><span>🎯 Onde Você Parou</span><span>${s.fase}</span></div>
+      <div style="font-size:16px;font-weight:900;margin-bottom:4px">Passo ${s.id}: ${s.title}</div>
+      <div style="font-size:12.5px;color:var(--text-muted);margin-bottom:12px">Matéria foco: <b style="color:var(--gold-light)">${s.materia}</b></div>
+      <button class="cta-big" onclick="switchTab('dozero')">CONTINUAR DO PASSO ${s.id} →</button>
+      <button class="save-step-btn" onclick="persistState(true)">💾 Salvar que estou estudando o Passo ${s.id}</button>
+    </div>
+    <div class="card">
+      <div class="section-title"><span>📊 Seu Desempenho Geral</span><span>${state.xp} XP</span></div>
+      <div class="stats-grid">
+        <div class="stat-box"><div class="stat-val">${(state.minutesStudied/60).toFixed(1)}h</div><div class="stat-lbl">Horas Líquidas</div></div>
+        <div class="stat-box"><div class="stat-val">${totalAns}</div><div class="stat-lbl">Questões</div></div>
+        <div class="stat-box"><div class="stat-val" style="color:var(--green)">${pct}%</div><div class="stat-lbl">Acertos</div></div>
+      </div>
+    </div>
+    <div class="section-title"><span>⚡ Acesso Rápido</span><span>Multi-Bancas</span></div>
+    <div class="modules-grid">
+      <button class="mod-btn" onclick="switchTab('dozero')"><span class="mod-ico">🧭</span><div class="mod-name">Trilha 18 Passos</div><div class="mod-desc">Dinâmica + auto-save</div></button>
+      <button class="mod-btn" onclick="switchTab('questoes')"><span class="mod-ico">✅</span><div class="mod-name">Simulados & Bancas</div><div class="mod-desc">Cebraspe, FGV, FCC, Vunesp</div></button>
+      <button class="mod-btn" onclick="switchTab('teoria')"><span class="mod-ico">📚</span><div class="mod-name">13 Matérias PRF</div><div class="mod-desc">Fichas diretas ao ponto</div></button>
+      <button class="mod-btn" onclick="extraSubView='simulado';switchTab('mais')"><span class="mod-ico">⏱️</span><div class="mod-name">Simulado Oficial</div><div class="mod-desc">Nota líquida</div></button>
+      <button class="mod-btn" onclick="extraSubView='redacao';switchTab('mais')"><span class="mod-ico">✍️</span><div class="mod-name">Oficina Redação</div><div class="mod-desc">Temas + rascunho</div></button>
+      <button class="mod-btn" onclick="extraSubView='flashcards';switchTab('mais')"><span class="mod-ico">🃏</span><div class="mod-name">Flashcards</div><div class="mod-desc">Memorização ativa</div></button>
+    </div>
+  `;
+}
+
+function renderDoZero(el) {
+  const curIdx = STEPS_DATA.findIndex(s => s.id === state.savedStepId);
+  let html = `
+    <div class="card card-highlight">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+        <div>
+          <div style="font-size:12px;color:var(--gold);font-weight:800">TRILHA DINÂMICA DO ZERO</div>
+          <div style="font-size:12.5px;color:var(--text-muted)">Toque nas tarefas ou marque seu passo</div>
+        </div>
+        <button class="icon-btn" onclick="state.freeMode=!state.freeMode;persistState(false);render()">${state.freeMode ? '🔓 Livre' : '🔒 Guiado'}</button>
+      </div>
+    </div>
+  `;
+  STEPS_DATA.forEach((step, idx) => {
+    const isCurrent = step.id === state.savedStepId;
+    const isLocked = !state.freeMode && idx > curIdx + 1;
+    const doneCount = step.tasks.filter((_, i) => state.completedTasks[step.id + '_' + i]).length;
+    html += `
+      <div class="step-card ${isCurrent ? 'current' : ''} ${isLocked ? 'locked' : ''}">
+        <div class="step-head">
+          <div><span class="step-tag">${step.fase}</span><div style="font-weight:800;font-size:14px;margin-top:6px">Passo ${step.id}: ${step.title}</div></div>
+          <span style="font-size:12px;font-weight:800;color:var(--gold)">${doneCount}/${step.tasks.length}</span>
+        </div>
+        <div style="margin-top:8px">
+          ${step.tasks.map((t, i) => {
+            const done = !!state.completedTasks[step.id + '_' + i];
+            return `<div class="task-item" onclick="${isLocked ? '' : `toggleTask('${step.id}',${i})`}">
+              <div class="chk ${done ? 'done' : ''}">${done ? '✓' : ''}</div>
+              <div style="${done ? 'text-decoration:line-through;color:var(--text-muted)' : ''}">${t}</div>
+            </div>`;
+          }).join('')}
+        </div>
+        <div style="display:flex;gap:8px;margin-top:10px">
+          <button class="save-step-btn" style="margin-top:0;flex:1" onclick="setCurrentStudyStep('${step.id}')">${isCurrent ? '📍 Passo Atual Salvo' : '💾 Marcar como Passo Atual'}</button>
+          <button class="icon-btn" onclick="state.filterMateria='${step.materia}';switchTab('questoes')">Questões →</button>
+        </div>
+      </div>
+    `;
+  });
+  el.innerHTML = html;
+}
+
+function renderQuestoes(el) {
+  const bancas = ['TODAS', 'CEBRASPE', 'FGV', 'FCC', 'VUNESP', 'IBFC/AOCP'];
+  const materias = ['TODAS', 'CTB', 'CONTRAN', 'Constitucional', 'Administrativo', 'Português', 'RLM', 'Física', 'Informática', 'Penal', 'Legislação', 'Ética/Geo'];
+  const filtered = QUESTIONS_DB.filter(q => (state.filterBanca === 'TODAS' || q.banca === state.filterBanca) && (state.filterMateria === 'TODAS' || q.materia === state.filterMateria));
+  if (state.qIndex >= filtered.length) state.qIndex = 0;
+  const q = filtered[state.qIndex];
+
+  let html = `
+    <div class="section-title"><span>✅ Banco Simulados Multi-Bancas</span><span>${filtered.length} itens</span></div>
+    <div class="pill-row">${bancas.map(b => `<button class="pill ${state.filterBanca===b?'active':''}" onclick="state.filterBanca='${b}';state.qIndex=0;render()">${b}</button>`).join('')}</div>
+    <div class="pill-row">${materias.map(m => `<button class="pill ${state.filterMateria===m?'active':''}" onclick="state.filterMateria='${m}';state.qIndex=0;render()">${m}</button>`).join('')}</div>
+  `;
+  if (!q) {
+    el.innerHTML = html + `<div class="card">Nenhuma questão para este filtro. <button class="gold-btn" onclick="state.filterBanca='TODAS';state.filterMateria='TODAS';render()">Limpar</button></div>`;
+    return;
+  }
+  const userRec = state.answered[q.id];
+  html += `<div class="card"><div style="display:flex;justify-content:space-between;align-items:center"><div><span class="q-badge">🏛️ ${q.banca}</span><span class="q-badge">📘 ${q.materia}</span></div><span style="font-size:12px;color:var(--text-muted)">${state.qIndex + 1}/${filtered.length}</span></div><div class="q-enunc">${q.enunc}</div>`;
+  if (q.type === 'CE') {
+    html += `<div class="ce-grid"><button class="opt-btn ${userRec ? (q.ans==='C' ? 'correct' : (userRec.choice==='C'?'wrong':'')) : ''}" onclick="answerQuestion(${q.id}, 'C')">✅ CERTO</button><button class="opt-btn ${userRec ? (q.ans==='E' ? 'correct' : (userRec.choice==='E'?'wrong':'')) : ''}" onclick="answerQuestion(${q.id}, 'E')">❌ ERRADO</button></div>`;
+  } else {
+    html += q.opts.map((opt, idx) => `<button class="opt-btn ${userRec ? (idx===q.ans ? 'correct' : (idx===userRec.choice?'wrong':'')) : ''}" onclick="answerQuestion(${q.id}, ${idx})">${opt}</button>`).join('');
+  }
+  if (userRec) {
+    html += `<div class="gabarito-box"><div style="font-weight:900;color:${userRec.correct ? 'var(--green)' : 'var(--red)'};margin-bottom:4px">${userRec.correct ? '🎯 ACERTOU! (+10 XP)' : '⚠️ PEGADINHA DA BANCA!'}</div><div>${q.exp}</div></div>`;
+  }
+  html += `<div style="display:flex;justify-content:space-between;gap:8px;margin-top:14px"><button class="icon-btn" onclick="state.qIndex=(state.qIndex-1+${filtered.length})%${filtered.length};render()">← Anterior</button><button class="gold-btn" onclick="state.qIndex=(state.qIndex+1)%${filtered.length};render()">Próxima →</button></div></div>`;
+  el.innerHTML = html;
+}
+
+function answerQuestion(qId, choice) {
+  const q = QUESTIONS_DB.find(x => x.id === qId);
+  const isCorrect = choice === q.ans;
+  const firstTime = !state.answered[qId];
+  state.answered[qId] = { choice, correct: isCorrect };
+  if (firstTime && state.bancaStats[q.banca]) {
+    state.bancaStats[q.banca].t += 1;
+    if (isCorrect) { state.bancaStats[q.banca].c += 1; state.xp += 10; }
+  }
+  persistState(false);
+  render();
+}
+
+function renderTeoria(el) {
+  el.innerHTML = `<div class="section-title"><span>📚 Resumos (13 Matérias)</span><span>Offline</span></div>` +
+    THEORY_DB.map(t => `<div class="card"><span class="q-badge">${t.cat}</span><div style="font-weight:800;font-size:14px;margin-bottom:6px">${t.title}</div><div style="font-size:13px;line-height:1.5;color:var(--text-muted)">${t.body}</div><button class="icon-btn" style="margin-top:10px" onclick="state.filterMateria='${t.cat}';switchTab('questoes')">Questões de ${t.cat} →</button></div>`).join('');
+}
+
+let extraSubView = 'menu';
+function renderMais(el) {
+  if (extraSubView === 'simulado') return renderSimulado(el);
+  if (extraSubView === 'redacao') return renderRedacao(el);
+  if (extraSubView === 'flashcards') return renderFlashcards(el);
+
+  el.innerHTML = `
+    <div class="section-title"><span>☰ Ferramentas PRF</span><span>100% Offline</span></div>
+    <div class="modules-grid" style="margin-bottom:14px">
+      <button class="mod-btn" onclick="extraSubView='simulado';render()"><span class="mod-ico">⏱️</span><div class="mod-name">Simulado Oficial</div><div class="mod-desc">Nota líquida Cebraspe/Misto</div></button>
+      <button class="mod-btn" onclick="extraSubView='redacao';render()"><span class="mod-ico">✍️</span><div class="mod-name">Oficina Redação</div><div class="mod-desc">Rascunho + temas PRF</div></button>
+      <button class="mod-btn" onclick="extraSubView='flashcards';render()"><span class="mod-ico">🃏</span><div class="mod-name">Flashcards</div><div class="mod-desc">Vire para revisar</div></button>
+      <button class="mod-btn" onclick="openModal('reminderModal')"><span class="mod-ico">💾</span><div class="mod-name">Salvar Progresso</div><div class="mod-desc">Gravar passo no iPhone</div></button>
+    </div>
+    <div class="card"><div class="section-title"><span>🏛️ Desempenho por Banca</span></div>
+      ${Object.entries(state.bancaStats).map(([b, st]) => `<div style="display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--border);font-size:13px"><b>${b}</b><span>${st.c}/${st.t} (<b style="color:var(--gold)">${st.t?Math.round((st.c/st.t)*100):0}%</b>)</span></div>`).join('')}
+    </div>
+    <div class="card"><div class="section-title"><span>🏃 Índices TAF PRF</span></div><div style="font-size:12.5px;line-height:1.6;color:var(--text-muted)">• <b>Barra:</b> Masc 3 rep | Fem 15s isometria<br/>• <b>Impulsão:</b> Masc 1,86m | Fem 1,46m<br/>• <b>Abdominal:</b> Masc 31 | Fem 25 (1 min)<br/>• <b>Corrida 12m:</b> Masc 2.300m | Fem 1.900m</div></div>
+  `;
+}
+
+function startSimulado(mode) {
+  const pool = mode === 'CEBRASPE' ? QUESTIONS_DB.filter(q => q.banca === 'CEBRASPE') : QUESTIONS_DB;
+  state.simQuestions = pool.slice(0, 10); state.simAnswers = {}; state.simFinished = false; state.simActive = true; render();
+}
+
+function renderSimulado(el) {
+  let html = `<button class="icon-btn" style="margin-bottom:10px" onclick="extraSubView='menu';render()">← Voltar</button>`;
+  if (!state.simActive) {
+    el.innerHTML = html + `<div class="card card-highlight"><div class="section-title"><span>⏱️ Simulados de Concurso</span></div><button class="cta-big" style="margin-bottom:10px" onclick="startSimulado('CEBRASPE')">Simulado CEBRASPE (Certo/Errado)</button><button class="save-step-btn" onclick="startSimulado('MISTO')">Simulado Misto (Todas as Bancas)</button></div>`;
+    return;
+  }
+  if (state.simFinished) {
+    let c = 0, e = 0;
+    state.simQuestions.forEach(q => { const a = state.simAnswers[q.id]; if (a !== undefined) { if (a === q.ans) c++; else e++; } });
+    html += `<div class="card card-highlight"><div class="section-title"><span>🏆 Resultado</span></div><div class="stats-grid" style="margin-bottom:12px"><div class="stat-box"><div class="stat-val" style="color:var(--green)">${c}</div><div class="stat-lbl">Acertos</div></div><div class="stat-box"><div class="stat-val" style="color:var(--red)">${e}</div><div class="stat-lbl">Erros</div></div><div class="stat-box"><div class="stat-val">${Math.max(0,c-e)}</div><div class="stat-lbl">Líquida</div></div></div><button class="cta-big" onclick="state.simActive=false;render()">Novo Simulado</button></div>`;
+  }
+  state.simQuestions.forEach((q, idx) => {
+    const ch = state.simAnswers[q.id];
+    html += `<div class="card"><span class="q-badge">${idx+1}. ${q.banca}</span><div class="q-enunc">${q.enunc}</div>${q.type==='CE'?`<div class="ce-grid"><button class="opt-btn ${ch==='C'?'correct':''}" onclick="state.simAnswers[${q.id}]='C';render()">CERTO</button><button class="opt-btn ${ch==='E'?'correct':''}" onclick="state.simAnswers[${q.id}]='E';render()">ERRADO</button></div>`:q.opts.map((o,i)=>`<button class="opt-btn ${ch===i?'correct':''}" onclick="state.simAnswers[${q.id}]=${i};render()">${o}</button>`).join('')}${state.simFinished?`<div class="gabarito-box">${q.exp}</div>`:''}</div>`;
+  });
+  if (!state.simFinished) html += `<button class="cta-big" onclick="state.simFinished=true;state.xp+=40;persistState(false);render()">Corrigir Simulado</button>`;
+  el.innerHTML = html;
+}
+
+function renderRedacao(el) {
+  const temas = ['Enfrentamento aos crimes transfronteiriços nas rodovias federais.', 'Segurança viária e redução de mortes no trânsito brasileiro.', 'Direitos humanos e uso proporcional da força policial.'];
+  el.innerHTML = `<button class="icon-btn" style="margin-bottom:10px" onclick="extraSubView='menu';render()">← Voltar</button><div class="card"><div class="section-title"><span>✍️ Redação PRF</span></div><div style="font-size:12.5px;color:var(--gold-light);margin-bottom:8px"><b>Tema:</b> ${temas[state.essayTopic]}</div><button class="icon-btn" style="margin-bottom:10px" onclick="state.essayTopic=(state.essayTopic+1)%3;render()">Trocar Tema</button><textarea class="textarea-dark" rows="8" placeholder="Escreva sua redação..." oninput="state.essayDraft=this.value;persistState(false)">${state.essayDraft}</textarea></div>`;
+}
+
+function renderFlashcards(el) {
+  const fc = FLASHCARDS_DB[state.flashIdx % FLASHCARDS_DB.length];
+  el.innerHTML = `<button class="icon-btn" style="margin-bottom:10px" onclick="extraSubView='menu';render()">← Voltar</button><div class="card card-highlight" style="text-align:center;padding:26px 16px" onclick="state.flashFlipped=!state.flashFlipped;render()"><span class="step-tag">${state.flashFlipped ? 'RESPOSTA' : 'TOQUE PARA VIRAR'}</span><div style="font-size:16px;font-weight:800;margin:18px 0">${state.flashFlipped ? fc.b : fc.f}</div></div><button class="cta-big" onclick="state.flashIdx++;state.flashFlipped=false;render()">Próximo →</button>`;
+}
+
+function openModal(id) { updateHeaderGPS(); document.getElementById(id).style.display = 'flex'; }
+function closeModal(id) { document.getElementById(id).style.display = 'none'; }
+function saveStudyReminder() { state.studyTime = document.getElementById('studyTimeInput').value || '19:00'; persistState(false); showToast('🔔 Horário salvo: ' + state.studyTime); closeModal('reminderModal'); }
+
+function askTutor() {
+  const inp = document.getElementById('aiPromptInput');
+  const q = inp.value.trim(); if (!q) return;
+  const box = document.getElementById('aiChatBox');
+  box.innerHTML += `<div style="margin-top:8px"><b>Você:</b> ${q}</div>`; inp.value = '';
+  const low = q.toLowerCase();
+  let ans = 'Dica PRF: revise Arts. 20, 61, 62, 147, 256, 269 e 302 a 312-B do CTB e o Art. 144, § 2º da CF/88.';
+  if (low.includes('velocidade')) ans = 'Art. 61 CTB: Pista dupla = 110 km/h (leves) e 90 (demais). Pista simples = 100 km/h (leves) e 90 (demais). Estrada = 60 km/h.';
+  else if (low.includes('embriaguez') || low.includes('álcool')) ans = 'Art. 165 (Adm): >= 0,05 mg/L = multa 10x + suspensão 12 meses. Art. 306 (Crime): >= 0,34 mg/L ou sinais.';
+  else if (low.includes('retenção') || low.includes('remoção')) ans = 'Retenção (Art. 270) = imobiliza no local. Remoção (Art. 271) = guincho ao depósito.';
+  else if (low.includes('prf') || low.includes('144')) ans = 'Art. 144, § 2º CF/88: Patrulhamento ostensivo das RODOVIAS federais (ferrovias é PFF).';
+  box.innerHTML += `<div style="margin-top:6px;color:var(--gold-light)"><b>Tutor PRF:</b> ${ans}</div>`;
+  box.scrollTop = box.scrollHeight;
+}
+
+function startVoiceTutor() {
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!SR) { showToast('🎙️ Use o microfone do teclado do iPhone'); return; }
+  const rec = new SR(); rec.lang = 'pt-BR';
+  rec.onresult = (e) => { document.getElementById('aiPromptInput').value = e.results[0][0].transcript; askTutor(); };
+  rec.start(); showToast('🎙️ Ouvindo...');
+}
+
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js').then(() => { document.getElementById('offlineBadge').textContent = '● 100% Offline Ativo'; }).catch(() => {});
+  });
+}
+
+updateHeaderGPS();
+render();
 </script>
 </body>
 </html>
-
