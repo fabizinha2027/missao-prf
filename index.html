@@ -698,57 +698,43 @@ if ('serviceWorker' in navigator) {
 
 updateHeaderGPS();
 render();
-// CONTROLE DE PONTUAÇÃO E REINÍCIO - MISSÃO PRF
-let acertosPRF = Number(localStorage.getItem('prf_acertos') || 0);
-let errosPRF = Number(localStorage.getItem('prf_erros') || 0);
-
 function atualizarPlacarPRF() {
-  const total = acertosPRF + errosPRF;
-  const liquida = acertosPRF - errosPRF;
-  const pct = total > 0 ? Math.round((acertosPRF / total) * 100) : 0;
-
-  const elAcertos = document.getElementById('qtd-acertos');
-  const elErros = document.getElementById('qtd-erros');
-  const elLiq = document.getElementById('nota-liquida');
-  const elPct = document.getElementById('pct-acerto');
-
-  if (elAcertos) elAcertos.textContent = acertosPRF;
-  if (elErros) elErros.textContent = errosPRF;
-  if (elLiq) elLiq.textContent = liquida;
-  if (elPct) elPct.textContent = pct + '%';
-
-  localStorage.setItem('prf_acertos', acertosPRF);
-  localStorage.setItem('prf_erros', errosPRF);
-}
-
-function registrarRespostaPRF(acertou) {
-  if (acertou) acertosPRF++;
-  else errosPRF++;
-  atualizarPlacarPRF();
+if (typeof state === 'undefined' || !state.answered) return;
+const respostas = Object.values(state.answered);
+const acertos = respostas.filter(r => r && r.correct === true).length;
+const erros = respostas.filter(r => r && r.correct === false).length;
+const total = acertos + erros;
+const liquida = acertos - erros;
+const pct = total > 0 ? Math.round((acertos / total) * 100) : 0;
+const elAcertos = document.getElementById('qtd-acertos');
+const elErros = document.getElementById('qtd-erros');
+const elLiq = document.getElementById('nota-liquida');
+const elPct = document.getElementById('pct-acerto');
+if (elAcertos) elAcertos.textContent = acertos;
+if (elErros) elErros.textContent = erros;
+if (elLiq) elLiq.textContent = liquida;
+if (elPct) elPct.textContent = pct + '%';
 }
 
 function reiniciarQuestoesPRF() {
-  acertosPRF = 0;
-  errosPRF = 0;
-  localStorage.removeItem('prf_acertos');
-  localStorage.removeItem('prf_erros');
-  atualizarPlacarPRF();
-  if (typeof render === 'function') render();
+if (typeof state !== 'undefined') {
+state.answered = {};
+state.qIndex = 0;
+if (state.bancaStats) {
+Object.keys(state.bancaStats).forEach(b => { state.bancaStats[b] = { t: 0, c: 0 }; });
+}
+if (typeof persistState === 'function') persistState(false);
+if (typeof render === 'function') render();
+}
+atualizarPlacarPRF();
+if (typeof showToast === 'function') showToast('Questões e placar reiniciados!');
 }
 
-// Deteta automaticamente cliques nas opções de resposta
-document.addEventListener('click', (e) => {
-  const btn = e.target.closest('button');
-  if (!btn || btn.classList.contains('btn-reset-quiz')) return;
-  setTimeout(() => {
-    const txt = (btn.className + ' ' + (btn.parentElement?.innerText || '')).toLowerCase();
-    if (btn.classList.contains('correct') || btn.classList.contains('ok') || txt.includes('✅ correto') || txt.includes('acertou')) {
-      registrarRespostaPRF(true);
-    } else if (btn.classList.contains('wrong') || btn.classList.contains('err') || txt.includes('❌ errado') || txt.includes('errou')) {
-      registrarRespostaPRF(false);
-    }
-  }, 80);
-});
+const _renderOriginalPRF = render;
+render = function() {
+_renderOriginalPRF();
+atualizarPlacarPRF();
+};
 
 atualizarPlacarPRF();
 </script>
