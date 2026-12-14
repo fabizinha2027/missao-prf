@@ -149,6 +149,65 @@
       width: 100%; max-width: 520px; max-height: 85vh; overflow-y: auto; background: var(--bg-card);
       border-top: 2px solid var(--gold); border-radius: 20px 20px 0 0; padding: 18px 16px 28px;
     }
+    /* PLACAR E MNEMÔNICOS - MISSÃO PRF */
+.placar-box {
+  background: #0f172a;
+  color: #f8fafc;
+  border: 2px solid #eab308;
+  border-radius: 12px;
+  padding: 14px;
+  margin: 14px 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+.placar-stats {
+  display: flex;
+  gap: 12px;
+  font-size: 14px;
+  font-weight: bold;
+}
+.stat-ok { color: #4ade80; }
+.stat-err { color: #f87171; }
+.stat-liq { color: #facc15; }
+.btn-reset-quiz {
+  background: #dc2626;
+  color: #fff;
+  border: none;
+  padding: 8px 14px;
+  border-radius: 8px;
+  font-weight: bold;
+  cursor: pointer;
+}
+.mnemonico-card {
+  background: #1e293b;
+  color: #f1f5f9;
+  border-left: 5px solid #eab308;
+  border-radius: 10px;
+  padding: 14px;
+  margin: 12px 0;
+  font-size: 14px;
+  line-height: 1.5;
+}
+.mnemonico-card h4 {
+  color: #facc15;
+  margin: 0 0 8px 0;
+  font-size: 16px;
+}
+.tabela-vel {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 8px;
+  font-size: 13px;
+}
+.tabela-vel th, .tabela-vel td {
+  border: 1px solid #334155;
+  padding: 6px;
+  text-align: center;
+}
+.tabela-vel th { background: #0f172a; color: #facc15; }
   </style>
 </head>
 <body>
@@ -174,6 +233,46 @@
       <button class="gps-go" onclick="goToSavedStep()">Ir para passo →</button>
     </div>
   </header>
+  <!-- BLOCO DE MNEMÔNICOS E MEMORIZAÇÃO RÁPIDA -->
+<details class="mnemonico-card" open>
+  <summary style="font-weight:bold; color:#facc15; cursor:pointer; font-size:15px;">
+    ⚡ BIZUS E MNEMÔNICOS: VELOCIDADES (ARTS. 61 E 62 CTB)
+  </summary>
+  <div style="margin-top:10px;">
+    <h4>1. Vias Urbanas: Sigla "T-A-C-L" (80 - 60 - 40 - 30)</h4>
+    <p><b>T</b>rânsito Rápido: <b>80 km/h</b> | <b>A</b>rterial: <b>60 km/h</b> | <b>C</b>oletora: <b>40 km/h</b> | <b>L</b>ocal: <b>30 km/h</b></p>
+
+    <h4>2. Vias Rurais (Sem Sinalização)</h4>
+    <table class="tabela-vel">
+      <tr><th>Via Rural</th><th>Leves*</th><th>Demais</th><th>Mínima</th></tr>
+      <tr><td>Rodovia Pista <b>Dupla</b></td><td><b>110 km/h</b></td><td>90 km/h</td><td>55 / 45</td></tr>
+      <tr><td>Rodovia Pista <b>Simples</b></td><td><b>100 km/h</b></td><td>90 km/h</td><td>50 / 45</td></tr>
+      <tr><td><b>Estrada</b> (não pav.)</td><td colspan="2"><b>60 km/h</b> (todos)</td><td>30 km/h</td></tr>
+    </table>
+    <p style="font-size:12px; margin-top:6px;">
+      *<b>Leves (4):</b> Automóveis, Camionetas, Caminhonetes e Motocicletas.<br>
+      *<b>Mínima (Art. 62):</b> Sempre a <b>metade</b> da máxima (não é infração se estiver na faixa da direita ou por clima/trânsito).
+    </p>
+
+    <h4>3. Mnemônicos Extras PRF (CTB)</h4>
+    <ul style="padding-left:18px; margin:4px 0;">
+      <li><b>Preferência (Art. 29, III):</b> <b>RO-RO-DI</b> → <b>RO</b>dovia &gt; <b>RO</b>tatória &gt; <b>DI</b>reita.</li>
+      <li><b>Ultrapassar pela Direita (Art. 29, IX):</b> Só se o da frente sinalizar que vai entrar à <b>ESQUERDA</b>.</li>
+      <li><b>Distância de Ciclista (Art. 201):</b> <b>1,50 m</b> (Infração Média).</li>
+      <li><b>Forçar Passagem (Art. 191):</b> Gravíssima <b>10x</b> + Suspensão da CNH.</li>
+    </ul>
+  </div>
+</details>
+
+<!-- PLACAR DE PONTUAÇÃO + BOTÃO REINICIAR -->
+<div class="placar-box" id="placar-prf">
+  <div class="placar-stats">
+    <span class="stat-ok">✅ Acertos: <span id="qtd-acertos">0</span></span>
+    <span class="stat-err">❌ Erros: <span id="qtd-erros">0</span></span>
+    <span class="stat-liq">🎯 Líquida: <span id="nota-liquida">0</span> (<span id="pct-acerto">0%</span>)</span>
+  </div>
+  <button type="button" class="btn-reset-quiz" onclick="reiniciarQuestoesPRF()">🔄 Reiniciar Questões</button>
+</div>
   <main class="content" id="mainView"></main>
   <nav class="bottom-nav">
     <button class="nav-item active" data-tab="inicio" onclick="switchTab('inicio')"><span class="nav-ico">🏠</span>Início</button>
@@ -599,6 +698,59 @@ if ('serviceWorker' in navigator) {
 
 updateHeaderGPS();
 render();
+// CONTROLE DE PONTUAÇÃO E REINÍCIO - MISSÃO PRF
+let acertosPRF = Number(localStorage.getItem('prf_acertos') || 0);
+let errosPRF = Number(localStorage.getItem('prf_erros') || 0);
+
+function atualizarPlacarPRF() {
+  const total = acertosPRF + errosPRF;
+  const liquida = acertosPRF - errosPRF;
+  const pct = total > 0 ? Math.round((acertosPRF / total) * 100) : 0;
+
+  const elAcertos = document.getElementById('qtd-acertos');
+  const elErros = document.getElementById('qtd-erros');
+  const elLiq = document.getElementById('nota-liquida');
+  const elPct = document.getElementById('pct-acerto');
+
+  if (elAcertos) elAcertos.textContent = acertosPRF;
+  if (elErros) elErros.textContent = errosPRF;
+  if (elLiq) elLiq.textContent = liquida;
+  if (elPct) elPct.textContent = pct + '%';
+
+  localStorage.setItem('prf_acertos', acertosPRF);
+  localStorage.setItem('prf_erros', errosPRF);
+}
+
+function registrarRespostaPRF(acertou) {
+  if (acertou) acertosPRF++;
+  else errosPRF++;
+  atualizarPlacarPRF();
+}
+
+function reiniciarQuestoesPRF() {
+  acertosPRF = 0;
+  errosPRF = 0;
+  localStorage.removeItem('prf_acertos');
+  localStorage.removeItem('prf_erros');
+  atualizarPlacarPRF();
+  if (typeof render === 'function') render();
+}
+
+// Deteta automaticamente cliques nas opções de resposta
+document.addEventListener('click', (e) => {
+  const btn = e.target.closest('button');
+  if (!btn || btn.classList.contains('btn-reset-quiz')) return;
+  setTimeout(() => {
+    const txt = (btn.className + ' ' + (btn.parentElement?.innerText || '')).toLowerCase();
+    if (btn.classList.contains('correct') || btn.classList.contains('ok') || txt.includes('✅ correto') || txt.includes('acertou')) {
+      registrarRespostaPRF(true);
+    } else if (btn.classList.contains('wrong') || btn.classList.contains('err') || txt.includes('❌ errado') || txt.includes('errou')) {
+      registrarRespostaPRF(false);
+    }
+  }, 80);
+});
+
+atualizarPlacarPRF();
 </script>
 </body>
 </html>
