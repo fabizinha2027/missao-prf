@@ -208,6 +208,79 @@
   text-align: center;
 }
 .tabela-vel th { background: #0f172a; color: #facc15; }
+    /* MÓDULOS RÁPIDOS + ÁUDIO INSTRUTOR (ESTILO TENENTE BRUTUS) */
+.brutus-box {
+  background: linear-gradient(145deg, #0b1911, #132a1c);
+  border: 2px solid #22c55e;
+  border-radius: 14px;
+  padding: 14px;
+  margin: 12px 0;
+  color: #f8fafc;
+}
+.brutus-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+.brutus-title {
+  color: #facc15;
+  font-weight: 800;
+  font-size: 15px;
+  letter-spacing: 0.5px;
+}
+.brutus-sub {
+  font-size: 11px;
+  color: #86efac;
+  font-weight: bold;
+}
+.modulos-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.modulo-btn {
+  background: #0f2418;
+  border: 1px solid #eab308;
+  color: #fef08a;
+  border-radius: 10px;
+  padding: 10px 8px;
+  text-align: left;
+  font-size: 12px;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+}
+.modulo-btn:active { background: #1e3a29; }
+.btn-iniciar-treino {
+  width: 100%;
+  background: linear-gradient(90deg, #22c55e, #16a34a);
+  color: #052e16;
+  border: none;
+  border-radius: 10px;
+  padding: 12px;
+  font-weight: 900;
+  font-size: 14px;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(34, 197, 94, 0.35);
+}
+.btn-audio-comentario {
+  background: #facc15;
+  color: #0f172a;
+  border: none;
+  border-radius: 8px;
+  padding: 8px 12px;
+  font-weight: 800;
+  font-size: 12px;
+  margin-top: 8px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
   </style>
 </head>
 <body>
@@ -272,6 +345,20 @@
     <span class="stat-liq">🎯 Líquida: <span id="nota-liquida">0</span> (<span id="pct-acerto">0%</span>)</span>
   </div>
   <button type="button" class="btn-reset-quiz" onclick="reiniciarQuestoesPRF()">🔄 Reiniciar Questões</button>
+</div> <div class="brutus-box">
+<div class="brutus-header">
+<div>
+<div class="brutus-title">🐕‍🦺 INSTRUTOR PRF • ZERO PACIÊNCIA COM CHUTE</div>
+<div class="brutus-sub">🔊 100% Comentado em Áudio Offline • 5 Módulos Essenciais</div>
+</div>
+</div>
+<div class="modulos-grid">
+<button type="button" class="modulo-btn" onclick="abrirModuloPRF('CTB')"><span>🚦 CTB &amp; Velocidades</span><span>&gt;</span></button>
+<button type="button" class="modulo-btn" onclick="abrirModuloPRF('Constitucional')"><span>⚖️ Art. 5º e Estado</span><span>&gt;</span></button>
+<button type="button" class="modulo-btn" onclick="abrirModuloPRF('Administrativo')"><span>🏛️ Princípios LIMPE</span><span>&gt;</span></button>
+<button type="button" class="modulo-btn" onclick="abrirModuloPRF('Administrativo')"><span>⚙️ Poderes Adm.</span><span>&gt;</span></button>
+</div>
+<button type="button" class="btn-iniciar-treino" onclick="abrirModuloPRF('TODAS')">▶ INICIAR TREINO COMPLETO</button>
 </div>
   <main class="content" id="mainView"></main>
   <nav class="bottom-nav">
@@ -737,6 +824,47 @@ atualizarPlacarPRF();
 };
 
 atualizarPlacarPRF();
+  function abrirModuloPRF(materia) {
+if (typeof state !== 'undefined') {
+state.qMateria = materia;
+state.qBanca = 'TODAS';
+state.qIndex = 0;
+state.tab = 'questoes';
+if (typeof render === 'function') render();
+}
+const mainEl = document.getElementById('mainView');
+if (mainEl) mainEl.scrollIntoView({ behavior: 'smooth' });
+if (typeof showToast === 'function') showToast('Treino iniciado: ' + materia);
+}
+
+function narrarComentarioPRF(texto) {
+if (!('speechSynthesis' in window)) {
+if (typeof showToast === 'function') showToast('Áudio não suportado neste navegador.');
+return;
+}
+window.speechSynthesis.cancel();
+const fala = new SpeechSynthesisUtterance(texto);
+fala.lang = 'pt-BR';
+fala.rate = 1.05;
+window.speechSynthesis.speak(fala);
+if (typeof showToast === 'function') showToast('🔊 Ouvindo comentário do instrutor...');
+}
+
+const _renderComAudioPRF = render;
+render = function() {
+_renderComAudioPRF();
+document.querySelectorAll('.gabarito-box').forEach(box => {
+if (box.querySelector('.btn-audio-comentario')) return;
+const btn = document.createElement('button');
+btn.type = 'button';
+btn.className = 'btn-audio-comentario';
+btn.innerHTML = '🔊 Ouvir Comentário em Áudio';
+btn.onclick = () => narrarComentarioPRF(box.innerText.replace('🔊 Ouvir Comentário em Áudio', ''));
+box.appendChild(btn);
+});
+};
+
+render();
 </script>
 </body>
 </html>
