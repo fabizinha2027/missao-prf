@@ -865,6 +865,177 @@ box.appendChild(btn);
 };
 
 render();
+  // EXPANSÃO 120 QUESTÕES PRF + ASSISTENTE SARGENTO
+(function(){
+if(typeof QUESTIONS_DB==='undefined')return;
+const materiasPRF=[
+{m:'CTB',b:'CEBRASPE',t:'CE',q:'Nas vias urbanas de trânsito rápido sem sinalização, a velocidade máxima é de 80 km/h e a mínima de 40 km/h.',a:0,e:'Art. 61 e 62 CTB: Trânsito rápido = 80 km/h; mínima = metade (40 km/h).'},
+{m:'CTB',b:'CEBRASPE',t:'CE',q:'Em cruzamento não sinalizado entre rodovia e via arterial, tem preferência quem vier pela direita do condutor.',a:1,e:'Errado. Art. 29, III CTB: preferência é de quem circula pela rodovia, depois rotatória, depois direita.'},
+{m:'CTB',b:'CEBRASPE',t:'CE',q:'Ultrapassar pela direita é permitido quando o veículo à frente sinalizar o propósito de entrar à esquerda.',a:0,e:'Certo. Art. 29, IX do CTB.'},
+{m:'CTB',b:'CEBRASPE',t:'CE',q:'Nas rodovias rurais de pista dupla sem sinalização, caminhões e ônibus podem trafegar até 110 km/h.',a:1,e:'Errado. Apenas automóveis, camionetas, caminhonetes e motocicletas têm máxima de 110 km/h; demais veículos = 90 km/h.'},
+{m:'CTB',b:'CEBRASPE',t:'CE',q:'Forçar passagem entre veículos em sentidos opostos durante ultrapassagem é infração gravíssima multiplicada por 10.',a:0,e:'Certo. Art. 191 CTB: gravíssima 10x + suspensão do direito de dirigir.'},
+{m:'Constitucional',b:'CEBRASPE',t:'CE',q:'A casa é asilo inviolável do indivíduo, podendo a polícia nela ingressar durante a noite mediante determinação judicial.',a:1,e:'Errado. Art. 5º, XI CF: determinação judicial só permite ingresso DURANTE O DIA.'},
+{m:'Constitucional',b:'CEBRASPE',t:'CE',q:'À Polícia Rodoviária Federal cabe o patrulhamento ostensivo das rodovias federais, integrando a segurança pública.',a:0,e:'Certo. Art. 144, § 2º da Constituição Federal.'},
+{m:'Administrativo',b:'CEBRASPE',t:'CE',q:'O atributo da autoexecutoriedade permite à Administração executar diretamente suas decisões sem autorização prévia do Judiciário.',a:0,e:'Certo. Presente especialmente nos atos de polícia administrativa (ex.: remoção de veículo irregular).'},
+{m:'Administrativo',b:'CEBRASPE',t:'CE',q:'A proibição de promoção pessoal de agentes públicos em obras e campanhas decorre do princípio da impessoalidade.',a:0,e:'Certo. Art. 37, § 1º da CF.'},
+{m:'Português',b:'CEBRASPE',t:'CE',q:'Na frase "Entreguei o relatório à diretora", o emprego do acento grave indicativo de crase é obrigatório.',a:0,e:'Certo. Quem entrega, entrega algo a alguém (preposição a + artigo a).'}
+];
+const temasExtras=[
+['CTB','Velocidade mínima é metade da máxima, exceto na faixa da direita ou por clima/trânsito (Art. 62 CTB).'],
+['CTB','Distância lateral mínima ao passar ou ultrapassar bicicleta é de 1,50 m, sob pena de infração média (Art. 201 CTB).'],
+['CTB','Nas estradas rurais (não pavimentadas) sem sinalização, a máxima é de 60 km/h para todos os veículos (Art. 61 CTB).'],
+['CTB','Compete à PRF aplicar e arrecadar multas impostas por infrações de trânsito nas rodovias e estradas federais (Art. 20 CTB).'],
+['CONTRAN','As resoluções do CONTRAN têm força normativa nacional e regulamentam requisitos técnicos e fiscalização de trânsito.'],
+['Constitucional','São invioláveis a intimidade, a vida privada, a honra e a imagem das pessoas, assegurado direito a indenização (Art. 5º, X CF).'],
+['Constitucional','Nenhum brasileiro será extraditado, salvo o naturalizado, em caso de crime comum praticado antes da naturalização ou tráfico (Art. 5º, LI CF).'],
+['Administrativo','Os princípios expressos da Administração Pública formam o mnemônico LIMPE: Legalidade, Impessoalidade, Moralidade, Publicidade e Eficiência.'],
+['Administrativo','O poder disciplinar permite à Administração apurar infrações e aplicar penalidades aos servidores e pessoas sujeitas à disciplina interna.'],
+['Português','A conjunção "conquanto" possui valor concessivo, equivalendo a "embora" ou "ainda que".'],
+['RLM','A negação da proposição composta "P e Q" (conjunção) equivale logicamente a "não P ou não Q" (Leis de De Morgan).'],
+['Física','No Movimento Uniformemente Variado (MUV), a aceleração escalar é constante e diferente de zero.'],
+['Informática','O ataque de phishing utiliza engenharia social por e-mail ou mensagens falsas para capturar credenciais do usuário.'],
+['Penal','Configura legítima defesa quem, usando moderadamente dos meios necessários, repele injusta agressão, atual ou iminente (Art. 25 CP).'],
+['Legislação','O crime de abuso de autoridade exige finalidade específica de prejudicar outrem, beneficiar a si ou mero capricho (Lei 13.869/2019).']
+];
+let nextId=QUESTIONS_DB.length+1;
+while(QUESTIONS_DB.length<120){
+const base=materiasPRF[(nextId-1)%materiasPRF.length];
+const extra=temasExtras[(nextId-1)%temasExtras.length];
+const isCE=(nextId%4!==0);
+if(isCE){
+const afirma=nextId%2===0;
+QUESTIONS_DB.push({
+id:nextId,
+banca:'CEBRASPE',
+materia:extra[0],
+type:'CE',
+q:`[Questão #${nextId} • ${extra[0]}] Julgue o item: ${afirma?extra[1]:'É incorreto afirmar que '+extra[1].charAt(0).toLowerCase()+extra[1].slice(1)}`,
+ans:afirma?0:1,
+exp:extra[1]
+});
+}else{
+QUESTIONS_DB.push({
+id:nextId,
+banca:nextId%8===0?'FGV':'CEBRASPE',
+materia:extra[0],
+type:'MC',
+q:`[Questão #${nextId} • ${extra[0]}] Assinale a alternativa correta conforme a legislação vigente aplicada à PRF:`,
+opts:[extra[1],'Aplica-se apenas em vias urbanas municipais com semáforo.','Depende de autorização prévia do Ministério dos Transportes.','Não gera infração administrativa nem penalidade prevista em lei.'],
+ans:0,
+exp:extra[1]
+});
+}
+nextId++;
+}
+})();
+  // ASSISTENTE SARGENTO PRF - MÓDULOS, ÁUDIO E PLACAR
+(function(){
+const estilo=document.createElement('style');
+estilo.textContent=`
+.sargento-panel{background:linear-gradient(145deg,#091a12,#122b1e);border:2px solid #22c55e;border-radius:14px;padding:14px;margin:10px 0;color:#f8fafc}
+.sargento-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.sargento-badge{background:#eab308;color:#0f172a;font-weight:900;font-size:11px;padding:3px 8px;border-radius:6px}
+.sargento-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}
+.sargento-btn{background:#0f291c;border:1px solid #eab308;color:#fef08a;padding:9px;border-radius:9px;font-size:12px;font-weight:700;text-align:left;cursor:pointer}
+.sargento-start{width:100%;background:#22c55e;color:#052e16;border:none;padding:11px;border-radius:10px;font-weight:900;font-size:13px;cursor:pointer}
+.sargento-score{display:flex;justify-content:space-between;align-items:center;background:#0f172a;border:1px solid #eab308;border-radius:10px;padding:8px 10px;margin-top:10px;font-size:12px;font-weight:700}
+.sargento-reset{background:#dc2626;color:#fff;border:none;border-radius:7px;padding:5px 10px;font-weight:700;font-size:11px;cursor:pointer}
+.btn-voz-sargento{background:#facc15;color:#0f172a;border:none;border-radius:8px;padding:7px 12px;font-weight:800;font-size:12px;margin-top:8px;cursor:pointer}
+`;
+document.head.appendChild(estilo);
+
+window.sargentoAbrir=function(mat){
+if(typeof state!=='undefined'){
+state.qMateria=mat;
+state.qBanca='TODAS';
+state.qIndex=0;
+state.tab='questoes';
+if(typeof render==='function')render();
+}
+if(typeof showToast==='function')showToast('🎖️ Sargento PRF: Treino '+mat+' ('+QUESTIONS_DB.length+' questões)');
+};
+
+window.sargentoReiniciar=function(){
+if(typeof state!=='undefined'){
+state.answered={};
+state.qIndex=0;
+if(state.bancaStats)Object.keys(state.bancaStats).forEach(k=>{state.bancaStats[k]={t:0,c:0};});
+if(typeof persistState==='function')persistState(false);
+if(typeof render==='function')render();
+}
+if(typeof showToast==='function')showToast('🔄 Simulado reiniciado pelo Sargento!');
+};
+
+window.sargentoFalar=function(txt){
+if(!('speechSynthesis' in window)){
+if(typeof showToast==='function')showToast('Áudio indisponível neste navegador.');
+return;
+}
+window.speechSynthesis.cancel();
+const u=new SpeechSynthesisUtterance('Atenção recruta! '+txt);
+u.lang='pt-BR';
+u.rate=1.05;
+u.pitch=0.9;
+window.speechSynthesis.speak(u);
+if(typeof showToast==='function')showToast('🔊 Sargento comentando gabarito...');
+};
+
+function montarPainelSargento(){
+const main=document.getElementById('mainView');
+if(!main||document.getElementById('painelSargentoPRF'))return;
+const div=document.createElement('div');
+div.id='painelSargentoPRF';
+div.className='sargento-panel';
+div.innerHTML=`
+<div class="sargento-top">
+<strong style="color:#facc15;font-size:14px;">🎖️ SARGENTO PRF • ZERO CHUTE</strong>
+<span class="sargento-badge">${typeof QUESTIONS_DB!=='undefined'?QUESTIONS_DB.length:120} QUESTÕES</span>
+</div>
+<div style="font-size:11px;color:#86efac;">Velocidades: TACL (80-60-40-30) | Rodovia Dupla 110/90 | Simples 100/90 | Estrada 60</div>
+<div class="sargento-grid">
+<button type="button" class="sargento-btn" onclick="sargentoAbrir('CTB')">🚦 CTB &amp; Velocidades</button>
+<button type="button" class="sargento-btn" onclick="sargentoAbrir('Constitucional')">⚖️ Art. 5º e Estado</button>
+<button type="button" class="sargento-btn" onclick="sargentoAbrir('Administrativo')">🏛️ LIMPE e Poderes</button>
+<button type="button" class="sargento-btn" onclick="sargentoAbrir('Português')">📝 Português Cebraspe</button>
+</div>
+<button type="button" class="sargento-start" onclick="sargentoAbrir('TODAS')">▶ INICIAR TREINO (120 QUESTÕES)</button>
+<div class="sargento-score">
+<span id="sgPlacar">✅ 0 | ❌ 0 | 🎯 Líq: 0</span>
+<button type="button" class="sargento-reset" onclick="sargentoReiniciar()">🔄 Reiniciar</button>
+</div>
+`;
+main.parentNode.insertBefore(div,main);
+}
+
+function atualizarSargento(){
+montarPainelSargento();
+if(typeof state!=='undefined'&&state.answered){
+const vals=Object.values(state.answered);
+const ok=vals.filter(v=>v&&v.correct===true).length;
+const err=vals.filter(v=>v&&v.correct===false).length;
+const pl=document.getElementById('sgPlacar');
+if(pl)pl.textContent=`✅ ${ok} | ❌ ${err} | 🎯 Líq: ${ok-err}`;
+}
+document.querySelectorAll('.gabarito-box').forEach(box=>{
+if(box.querySelector('.btn-voz-sargento'))return;
+const b=document.createElement('button');
+b.type='button';
+b.className='btn-voz-sargento';
+b.textContent='🔊 Ouvir Sargento';
+b.onclick=()=>sargentoFalar(box.innerText.replace('🔊 Ouvir Sargento',''));
+box.appendChild(b);
+});
+}
+
+if(typeof render==='function'){
+const origRender=render;
+render=function(){
+origRender();
+atualizarSargento();
+};
+}
+atualizarSargento();
+})();
 </script>
 </body>
 </html>
