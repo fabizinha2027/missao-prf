@@ -9,7 +9,28 @@
   <meta name="theme-color" content="#071024" />
   <title>Missão PRF Premium • Método Gafanhoto</title>
   <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='40' fill='%23071024'/%3E%3Cpath d='M90 24L142 46V88C142 122 120 148 90 158C60 148 38 122 38 88V46L90 24Z' fill='%23F5B82E'/%3E%3Ctext x='90' y='103' font-family='Arial,sans-serif' font-weight='900' font-size='34' fill='%23071024' text-anchor='middle'%3EPRF%3C/text%3E%3C/svg%3E" />
-  <style>
+  <style>/* === ARSENAL TÁTICO (ACRÉSCIMO) === */
+#btn-arsenal-float {
+  position: fixed; bottom: 16px; right: 16px; z-index: 9998;
+  background: #18a558; color: #fff; border: 2px solid #e5b842;
+  padding: 12px 16px; border-radius: 30px; font-weight: 800;
+  font-size: 13px; box-shadow: 0 4px 14px rgba(0,0,0,0.5); cursor: pointer;
+}
+#modal-arsenal {
+  display: none; position: fixed; inset: 0; z-index: 9999;
+  background: #0b1610; color: #f0f5f2; overflow-y: auto; padding: 16px 14px 40px;
+}
+.ars-top { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #233d2f; padding-bottom: 10px; margin-bottom: 12px; }
+.ars-close { background: #d9383a; color: #fff; border: none; padding: 6px 12px; border-radius: 8px; font-weight: 800; }
+.ars-tabs { display: flex; gap: 6px; overflow-x: auto; margin-bottom: 12px; }
+.ars-tab { background: #13241b; color: #fff; border: 1px solid #233d2f; padding: 8px 12px; border-radius: 8px; font-size: 12px; font-weight: 700; white-space: nowrap; }
+.ars-tab.ativo { background: #18a558; border-color: #18a558; }
+.ars-sec { display: none; }
+.ars-sec.ativo { display: block; }
+.ars-card { background: #13241b; border: 1px solid #233d2f; border-radius: 12px; padding: 14px; margin-bottom: 10px; font-size: 13px; line-height: 1.45; }
+.ars-card h4 { color: #e5b842; margin-bottom: 6px; font-size: 14px; }
+.ars-peg { background: rgba(217,56,58,0.15); border-left: 3px solid #d9383a; padding: 8px; margin-top: 8px; border-radius: 4px; }
+.ars-btn { padding: 12px; border: none; border-radius: 8px; font-weight: 800; color: #fff; width: 48%; font-size: 13px; }
     :root {
       --bg-outer: #040914; --bg-navy: #071024; --bg-card: #0E1C3A; --bg-card-alt: #152850;
       --border: #1E3A6E; --gold: #F5B82E; --gold-light: #FFD66B; --gold-soft: rgba(245,184,46,0.14);
@@ -1036,6 +1057,123 @@ atualizarSargento();
 }
 atualizarSargento();
 })();
+</script>
+  <!-- === ARSENAL TÁTICO (DISPOSITIVOS EXTRAS) === -->
+<button id="btn-arsenal-float" onclick="document.getElementById('modal-arsenal').style.display='block'">🎖️ Arsenal Tático</button>
+
+<div id="modal-arsenal">
+  <div class="ars-top">
+    <strong style="color:#e5b842;font-size:15px;">🎖️ INSTRUTOR TÁTICO • BÔNUS</strong>
+    <button class="ars-close" onclick="document.getElementById('modal-arsenal').style.display='none';window.speechSynthesis.cancel();">✕ Voltar</button>
+  </div>
+
+  <div class="ars-tabs">
+    <button class="ars-tab ativo" onclick="mudarAbaArs('ars-sim', this)">⏱️ Reta Final</button>
+    <button class="ars-tab" onclick="mudarAbaArs('ars-res', this)">⚡ Resumão 10m</button>
+    <button class="ars-tab" onclick="mudarAbaArs('ars-peg', this)">⚠️ Pegadinhas</button>
+    <button class="ars-tab" onclick="mudarAbaArs('ars-gui', this)">🛡️ Guia de Bolso</button>
+  </div>
+
+  <!-- 1. SIMULADO CRONOMETRADO + CORREÇÃO FALADA -->
+  <div id="ars-sim" class="ars-sec ativo">
+    <div class="ars-card">
+      <div style="display:flex;justify-content:space-between;color:#e5b842;font-weight:700;font-size:11px;margin-bottom:8px;">
+        <span id="ars-mat">DIREITO CONSTITUCIONAL</span>
+        <span id="ars-timer">⏱️ 60s</span>
+      </div>
+      <p id="ars-enunc" style="font-size:14px;margin-bottom:14px;"></p>
+      <div style="display:flex;justify-content:space-between;">
+        <button class="ars-btn" style="background:#18a558;" onclick="respArs(true)">✅ CERTO</button>
+        <button class="ars-btn" style="background:#d9383a;" onclick="respArs(false)">❌ ERRADO</button>
+      </div>
+      <div id="ars-fb" style="display:none;margin-top:12px;padding-top:10px;border-top:1px solid #233d2f;">
+        <strong id="ars-res-tit"></strong>
+        <p id="ars-bronca" style="color:#e5b842;font-style:italic;margin:6px 0;"></p>
+        <p id="ars-regra"></p>
+        <button onclick="falarArs()" style="margin-top:8px;background:#18a558;color:#fff;border:none;padding:8px 12px;border-radius:20px;font-weight:700;">🔊 Ouvir Correção Falada</button>
+        <button onclick="proxArs()" style="margin-top:8px;margin-left:6px;background:#e5b842;color:#000;border:none;padding:8px 12px;border-radius:20px;font-weight:800;">Próxima ➔</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. RESUMÃO 10 MINUTOS -->
+  <div id="ars-res" class="ars-sec">
+    <div class="ars-card">
+      <h4>⚡ Resumão Esquematizado (Revisão 10 min)</h4>
+      <p>• <strong>Velocidades CTB:</strong> Urbana (80-60-40-30) | Rodovia Dupla (110/90) | Simples (100/90) | Estrada (60). Mínima = metade da máxima.</p>
+      <p style="margin-top:6px;">• <strong>Art. 144 CF:</strong> PF (judiciária da União/fronteiras) | PRF (patrulhamento ostensivo rodovias federais, NÃO investiga) | PC (judiciária estadual) | PM (ostensiva).</p>
+      <p style="margin-top:6px;">• <strong>LIMPE (Art. 37):</strong> Legalidade, Impessoalidade, Moralidade, Publicidade, Eficiência.</p>
+    </div>
+  </div>
+
+  <!-- 3. CADERNO DE PEGADINHAS MORTAIS -->
+  <div id="ars-peg" class="ars-sec">
+    <div class="ars-card">
+      <h4>⚠️ Caderno de Pegadinhas Mortais (Cebraspe)</h4>
+      <div class="ars-peg"><strong>Mandado à Noite:</strong> Ordem judicial SÓ entra DE DIA. À noite só flagrante, desastre ou socorro (Art. 5º, XI).</div>
+      <div class="ars-peg"><strong>Poder de Polícia x Disciplinar:</strong> Multar motorista na BR = Polícia. Punir servidor público = Disciplinar.</div>
+      <div class="ars-peg"><strong>Cruzamento sem Placa:</strong> 1º Rodovia | 2º Rotatória | 3º Quem vem pela DIREITA.</div>
+    </div>
+  </div>
+
+  <!-- 4. GUIA DE BOLSO (A LEI NA REALIDADE) -->
+  <div id="ars-gui" class="ars-sec">
+    <div class="ars-card">
+      <h4>🛡️ Guia de Bolso: A Lei na Realidade</h4>
+      <p>• <strong>Carona na Viatura:</strong> Usar viatura para fim particular fere Legalidade, Impessoalidade e Moralidade de uma vez só.</p>
+      <p style="margin-top:6px;">• <strong>Inquérito Policial:</strong> Delegado NÃO pode mandar arquivar inquérito (Art. 17 CPP).</p>
+      <p style="margin-top:6px;">• <strong>Bafômetro:</strong> Qualquer álcool = infração (Art. 165). Igual ou acima de 0,34 mg/L = CRIME (Art. 306).</p>
+    </div>
+  </div>
+</div>
+
+<script>
+const qArs = [
+  { mat: "ART. 5º • CONSTITUCIONAL", txt: "Com mandado judicial, o policial pode entrar na casa do investigado às 23h sem autorização do morador.", gab: false, bronca: "01, presta atenção! Mandado judicial às 23h?! Ordem do juiz só abre porta DE DIA! À noite é só flagrante, desastre ou socorro!", reg: "ERRADO (Art. 5º, XI, CF)." },
+  { mat: "PODERES • ADMINISTRATIVO", txt: "Aplicar multa de trânsito a motorista particular na rodovia caracteriza exercício do Poder Disciplinar.", gab: false, bronca: "Que chute foi esse, aspira?! Disciplinar pune servidor! Fiscalizar e multar na rua é PODER DE POLÍCIA!", reg: "ERRADO. É Poder de Polícia." },
+  { mat: "LIMPE • ADMINISTRATIVO", txt: "Usar viatura oficial fora de serviço para dar carona particular viola a impessoalidade e a moralidade.", gab: true, bronca: "Na mosca! Viatura não é Uber particular. Rasgou Legalidade, Impessoalidade e Moralidade!", reg: "CERTO (Art. 37, CF)." },
+  { mat: "CTB • VELOCIDADES", txt: "Em rodovia de pista simples sem sinalização, a máxima para automóveis é de 110 km/h.", gab: false, bronca: "Caiu na pegadinha! 110 é pista DUPLA! Pista SIMPLES sem placa cai para 100 km/h!", reg: "ERRADO (Art. 61, CTB)." }
+];
+let idxArs = 0, falaArsTxt = "", tArs = null, segArs = 60;
+
+function carregarArs() {
+  const q = qArs[idxArs % qArs.length];
+  document.getElementById('ars-mat').innerText = q.mat;
+  document.getElementById('ars-enunc').innerText = q.txt;
+  document.getElementById('ars-fb').style.display = 'none';
+  clearInterval(tArs); segArs = 60;
+  document.getElementById('ars-timer').innerText = "⏱️ 60s";
+  tArs = setInterval(() => {
+    segArs--;
+    document.getElementById('ars-timer').innerText = "⏱️ " + segArs + "s";
+    if (segArs <= 0) clearInterval(tArs);
+  }, 1000);
+}
+function respArs(esc) {
+  clearInterval(tArs);
+  const q = qArs[idxArs % qArs.length];
+  const ok = (esc === q.gab);
+  document.getElementById('ars-res-tit').innerText = ok ? "✅ ACERTOU!" : "❌ ERROU (-1 Cebraspe)";
+  document.getElementById('ars-res-tit').style.color = ok ? "#2ecc71" : "#ff5e5e";
+  document.getElementById('ars-bronca').innerText = '"' + q.bronca + '"';
+  document.getElementById('ars-regra').innerText = q.reg;
+  document.getElementById('ars-fb').style.display = 'block';
+  falaArsTxt = q.bronca;
+}
+function falarArs() {
+  window.speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(falaArsTxt);
+  u.lang = 'pt-BR'; u.pitch = 0.85;
+  window.speechSynthesis.speak(u);
+}
+function proxArs() { idxArs++; carregarArs(); }
+function mudarAbaArs(id, btn) {
+  document.querySelectorAll('.ars-sec').forEach(s => s.classList.remove('ativo'));
+  document.querySelectorAll('.ars-tab').forEach(b => b.classList.remove('ativo'));
+  document.getElementById(id).classList.add('ativo');
+  btn.classList.add('ativo');
+}
+carregarArs();
 </script>
 </body>
 </html>
